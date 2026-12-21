@@ -3,6 +3,7 @@ using SiNan.Domain.Audit;
 using SiNan.Domain.Configuration;
 using SiNan.Domain.Governance;
 using SiNan.Domain.Identity;
+using SiNan.Domain.Registry;
 
 namespace SiNan.Infrastructure.Persistence.Stores;
 
@@ -135,6 +136,29 @@ internal sealed class DisabledConfigStore : IConfigStore
     public Task<IReadOnlyList<ConfigGrayRule>> ListGrayRulesAsync(Guid scopeId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
     public Task AddGrayRuleAsync(ConfigGrayRule rule, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+}
+
+internal sealed class DisabledServiceStore : IServiceStore
+{
+    public Task<ServiceDefinition?> FindServiceAsync(Guid id, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task<ServiceDefinition?> FindServiceAsync(string namespaceId, string groupName, string serviceName, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task<IReadOnlyList<ServiceDefinition>> ListServicesAsync(string? namespaceId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task AddServiceAsync(ServiceDefinition service, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task RemoveServiceAsync(ServiceDefinition service, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task<IReadOnlyList<ServiceInstance>> ListPersistentInstancesAsync(Guid serviceId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task<ServiceInstance?> FindPersistentInstanceAsync(Guid serviceId, string ip, int port, string clusterName, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task AddPersistentInstanceAsync(ServiceInstance instance, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task RemovePersistentInstanceAsync(ServiceInstance instance, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
     public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 }

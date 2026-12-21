@@ -7,7 +7,7 @@ Cloud Native Configuration & Service Discovery Platform
 
 ## 当前状态
 
-**Phase 4（Apollo 兼容）已完成**；Phase 0–3 已交付。官方 Apollo .NET SDK 可零改动接入（已实测）。
+**Phase 5（Registry 领域）已完成**；Phase 0–4 已交付。官方 Apollo .NET SDK 可零改动接入（已实测）。
 
 - 开发状态：`docs/project/development-status.md`
 - 调研报告：`docs/project/phase0-report.md`

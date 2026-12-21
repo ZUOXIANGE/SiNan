@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using SiNan.Application.Abstractions;
+using SiNan.Application.Registry;
 using SiNan.Infrastructure.Caching;
 using SiNan.Infrastructure.HealthChecks;
 using SiNan.Infrastructure.Messaging;
@@ -11,6 +12,7 @@ using SiNan.Infrastructure.Options;
 using SiNan.Infrastructure.Outbox;
 using SiNan.Infrastructure.Persistence;
 using SiNan.Infrastructure.Persistence.Stores;
+using SiNan.Infrastructure.Registry;
 using SiNan.Infrastructure.Security;
 using StackExchange.Redis;
 
@@ -36,6 +38,13 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<INodeIdentity, NodeIdentity>();
         services.AddSingleton<IConfigCache, InMemoryConfigCache>();
         services.AddSingleton<IConfigChangeNotifier, InMemoryConfigChangeNotifier>();
+        services.AddSingleton<IInstanceChangeNotifier, InMemoryInstanceChangeNotifier>();
+        services.AddScoped<IInstanceChangePublisher, InstanceChangePublisher>();
+
+        var registryOptions = configuration.GetSection(RegistryOptions.SectionName).Get<RegistryOptions>()
+                               ?? new RegistryOptions();
+        services.AddSingleton(registryOptions);
+        services.AddHostedService<EphemeralInstanceExpiryHostedService>();
 
         var options = configuration.GetSection(InfrastructureOptions.SectionName).Get<InfrastructureOptions>()
                       ?? new InfrastructureOptions();
@@ -51,6 +60,8 @@ public static class ServiceCollectionExtensions
             services.AddScoped<IGrantStore, GrantStore>();
             services.AddScoped<IAuditStore, AuditStore>();
             services.AddScoped<IConfigStore, ConfigStore>();
+            services.AddScoped<IServiceStore, ServiceStore>();
+            services.AddHostedService<InstanceHealthCheckHostedService>();
         }
         else
         {
@@ -61,6 +72,7 @@ public static class ServiceCollectionExtensions
             services.AddScoped<IGrantStore, DisabledGrantStore>();
             services.AddScoped<IAuditStore, DisabledAuditStore>();
             services.AddScoped<IConfigStore, DisabledConfigStore>();
+            services.AddScoped<IServiceStore, DisabledServiceStore>();
         }
 
         if (options.Redis.Enabled)
@@ -69,11 +81,14 @@ public static class ServiceCollectionExtensions
             services.AddSingleton<IConnectionMultiplexer>(provider =>
                 provider.GetRequiredService<RedisConnectionProvider>().GetConnectionAsync().GetAwaiter().GetResult());
             services.AddSingleton<IEventBus, RedisEventBus>();
+            services.AddSingleton<IEphemeralInstanceStore, RedisEphemeralInstanceStore>();
             services.AddHostedService<ConfigurationEventSubscriberHostedService>();
+            services.AddHostedService<RegistryEventSubscriberHostedService>();
         }
         else
         {
             services.AddSingleton<IEventBus, InMemoryEventBus>();
+            services.AddSingleton<IEphemeralInstanceStore, InMemoryEphemeralInstanceStore>();
         }
 
         if (options.Outbox.Enabled && options.Database.Enabled)

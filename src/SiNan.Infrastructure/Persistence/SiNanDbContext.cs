@@ -4,6 +4,7 @@ using SiNan.Domain.Configuration;
 using SiNan.Domain.Governance;
 using SiNan.Domain.Identity;
 using SiNan.Infrastructure.Persistence.Entities;
+using SiNan.Domain.Registry;
 
 namespace SiNan.Infrastructure.Persistence;
 
@@ -22,6 +23,8 @@ public sealed class SiNanDbContext(DbContextOptions<SiNanDbContext> options) : D
     public const string AuditSchema = "audit";
 
     public const string ConfigurationSchema = "config";
+
+    public const string RegistrySchema = "registry";
 
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
 
@@ -50,6 +53,10 @@ public sealed class SiNanDbContext(DbContextOptions<SiNanDbContext> options) : D
     public DbSet<ConfigReleaseHistory> ConfigReleaseHistory => Set<ConfigReleaseHistory>();
 
     public DbSet<ConfigGrayRule> ConfigGrayRules => Set<ConfigGrayRule>();
+
+    public DbSet<ServiceDefinition> Services => Set<ServiceDefinition>();
+
+    public DbSet<ServiceInstance> ServiceInstances => Set<ServiceInstance>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

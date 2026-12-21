@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using SiNan.Application.Registry;
 using SiNan.Shared.Modules;
 
 namespace SiNan.Registry;
@@ -10,10 +11,11 @@ namespace SiNan.Registry;
 /// </summary>
 public static class RegistryModule
 {
-    public static ModuleInfo Info { get; } = new("Registry", "Service registry and discovery domain.", "scaffold");
+    public static ModuleInfo Info { get; } = new("Registry", "Service registry and discovery domain.", "implemented");
 
     public static IServiceCollection AddRegistryModule(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddScoped<RegistryService>();
         return services;
     }
 }

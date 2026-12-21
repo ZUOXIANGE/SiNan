@@ -46,6 +46,10 @@ public sealed class PostgresIdentityFactory : IAsyncLifetime
             builder.UseSetting("Jwt:SigningKey", "integration-tests-signing-key-0123456789abcdef");
             builder.UseSetting("Apollo:DefaultEnvironment", "DEV");
             builder.UseSetting("Apollo:LongPollingTimeoutSeconds", "1");
+            builder.UseSetting("Registry:EphemeralInstanceTtlSeconds", "2");
+            builder.UseSetting("Registry:ExpiryScanIntervalSeconds", "1");
+            builder.UseSetting("Registry:HealthCheckIntervalSeconds", "1");
+            builder.UseSetting("Registry:HealthCheckTimeoutMilliseconds", "300");
         });
     }
 

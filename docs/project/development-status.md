@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-**Phase 4（Apollo 兼容）已完成**；Phase 0–3 已交付并提交。
+**Phase 5（Registry 领域）已完成**；Phase 0–4 已交付并提交。
 
 ## 已交付（Phase 0）
 
@@ -118,10 +118,31 @@ ADR-0001 ~ ADR-0010（模块化单体、协议隔离、存储策略、Nacos/Apol
 2. **核心功能通过集成测试**：发布后长轮询推送、回滚、按 label 命中灰度、集群回退、公共 namespace、304/404/400 语义。
 3. **兼容性报告完整**：`docs/compatibility/apollo-compatibility-matrix.md` 标注已实测、部分支持、未实现与有意差异。
 
+## Phase 5 已交付
+
+| 项 | 内容 |
+| --- | --- |
+| 领域模型 | `ServiceDefinition`（命名空间/分组/服务名、服务级 ephemeral、健康保护阈值）、`ServiceInstance`（权重、启停、健康、集群、元数据、Nacos 风格实例 ID）、`InstanceChangeEvent` |
+| 应用层 | `RegistryService`（服务 CRUD、实例注册/注销/心跳/更新、实例列表、服务发现）、`InstanceChangePublisher`、状态存储与通知端口 |
+| 状态策略 | 临时实例：Redis（hash + 过期 sorted set）/内存实现，心跳只刷新 TTL；持久实例：PostgreSQL + 主动 TCP 健康探测，仅状态变化时写库（ADR-0016） |
+| 事件与订阅 | 进程内按服务键通知器 + Outbox/Redis `registry` 事件通道（节点标识防回环）；过期清理与健康变化均发布变更 |
+| 管理 API | `/api/v1/registry/services/**`（服务、实例注册/注销/心跳/更新、实例列表、发现），按 `registry:view/manage` 与命名空间资源授权强制 |
+| 测试 | 单元 61、架构 6、集成 19（含 4 个 registry 流程），全部通过 |
+| 文档 | ADR-0016 |
+
+验收结果（设计文档 Phase 5）：
+
+1. **实例注册 / 注销**：注册返回 201，注销后实例从发现结果消失。
+2. **心跳续约**：仅续约的实例存活，未续约实例到期被清理。
+3. **实例过期**：TTL 到期后由后台任务移除并发布 `Expired` 变更。
+4. **服务发现**：发现排除禁用实例；持久实例经主动探测后转为健康。
+5. **服务订阅与变更推送**：订阅者实时收到 `Registered` / `Deregistered` 变更。
+6. **多节点状态同步**：状态存于共享 Redis，变更经事件通道广播；自动化多节点验证在 Phase 8。
+
 ## 未开始
 
-Phase 5–9 未开始（Registry 领域、Nacos 兼容、Web Portal、Cloud Native、MCP/AI）。
+Phase 6–9 未开始（Nacos 兼容、Web Portal、Cloud Native、MCP/AI）。
 
 ## 下一步
 
-进入 Phase 5（Registry 领域），见 `docs/project/implementation-plan.md`。
+进入 Phase 6（Nacos 兼容），见 `docs/project/implementation-plan.md`。

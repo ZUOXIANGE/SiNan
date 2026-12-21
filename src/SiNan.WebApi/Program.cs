@@ -63,6 +63,7 @@ app.MapAuditEndpoints();
 app.MapConfigurationEndpoints();
 app.MapApolloCompatibilityEndpoints();
 app.MapApolloAdminEndpoints();
+app.MapRegistryEndpoints();
 
 app.Run();
 

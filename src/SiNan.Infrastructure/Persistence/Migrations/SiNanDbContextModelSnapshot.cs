@@ -16,7 +16,7 @@ partial class SiNanDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261221071620_ApolloGrayAndPublicNamespaces";
+    public override string LastMigrationId => "20261221074111_RegistryDomain";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -617,6 +617,101 @@ partial class SiNanDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("RoleId");
 
                 b.ToTable("user_roles", "identity");
+            });
+
+        modelBuilder.Entity("SiNan.Domain.Registry.ServiceDefinition", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<DateTimeOffset>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("GroupName")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("character varying(128)");
+
+                b.Property<bool>("IsEphemeral")
+                    .HasColumnType("boolean");
+
+                b.Property<string>("NamespaceId")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("character varying(128)");
+
+                b.Property<double>("ProtectionThreshold")
+                    .HasColumnType("double precision");
+
+                b.Property<string>("ServiceName")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("character varying(256)");
+
+                b.Property<DateTimeOffset>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id");
+
+                b.HasIndex("NamespaceId", "GroupName", "ServiceName")
+                    .IsUnique();
+
+                b.ToTable("services", "registry");
+            });
+
+        modelBuilder.Entity("SiNan.Domain.Registry.ServiceInstance", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<string>("ClusterName")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("character varying(128)");
+
+                b.Property<DateTimeOffset>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<bool>("Enabled")
+                    .HasColumnType("boolean");
+
+                b.Property<bool>("Ephemeral")
+                    .HasColumnType("boolean");
+
+                b.Property<bool>("Healthy")
+                    .HasColumnType("boolean");
+
+                b.Property<string>("Ip")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
+
+                b.Property<string>("Metadata")
+                    .IsRequired()
+                    .HasColumnType("jsonb");
+
+                b.Property<int>("Port")
+                    .HasColumnType("integer");
+
+                b.Property<Guid>("ServiceId")
+                    .HasColumnType("uuid");
+
+                b.Property<DateTimeOffset>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<double>("Weight")
+                    .HasColumnType("double precision");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ServiceId");
+
+                b.HasIndex("ServiceId", "Ip", "Port", "ClusterName")
+                    .IsUnique();
+
+                b.ToTable("instances", "registry");
             });
 
         modelBuilder.Entity("SiNan.Infrastructure.Persistence.Entities.OutboxMessage", b =>
