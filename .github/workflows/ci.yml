@@ -11,6 +11,22 @@ permissions:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:19.0
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: sinan
+          POSTGRES_PASSWORD: sinan
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      SINAN_TEST_DATABASE: Host=127.0.0.1;Port=5432;Database=postgres;Username=sinan;Password=sinan
     steps:
       - uses: actions/checkout@v4
 

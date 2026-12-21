@@ -1,4 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using SiNan.Domain.Audit;
+using SiNan.Domain.Governance;
+using SiNan.Domain.Identity;
 using SiNan.Infrastructure.Persistence.Entities;
 
 namespace SiNan.Infrastructure.Persistence;
@@ -11,7 +14,27 @@ public sealed class SiNanDbContext(DbContextOptions<SiNanDbContext> options) : D
 {
     public const string PlatformSchema = "platform";
 
+    public const string IdentitySchema = "identity";
+
+    public const string GovernanceSchema = "governance";
+
+    public const string AuditSchema = "audit";
+
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
+
+    public DbSet<User> Users => Set<User>();
+
+    public DbSet<Role> Roles => Set<Role>();
+
+    public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
+
+    public DbSet<UserRole> UserRoles => Set<UserRole>();
+
+    public DbSet<AccessKey> AccessKeys => Set<AccessKey>();
+
+    public DbSet<ResourceGrant> ResourceGrants => Set<ResourceGrant>();
+
+    public DbSet<AuditEntry> AuditEntries => Set<AuditEntry>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

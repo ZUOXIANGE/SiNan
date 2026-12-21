@@ -1,0 +1,69 @@
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Npgsql;
+using Xunit;
+
+namespace SiNan.IntegrationTests.Identity;
+
+/// <summary>
+/// Creates an isolated PostgreSQL database per test class, applies the migrations
+/// through the host and drops the database afterwards.
+/// </summary>
+public sealed class PostgresIdentityFactory : IAsyncLifetime
+{
+    private WebApplicationFactory<Program>? _factory;
+    private string? _databaseName;
+
+    public async Task InitializeAsync()
+    {
+        var adminConnectionString = Environment.GetEnvironmentVariable("SINAN_TEST_DATABASE");
+        if (string.IsNullOrWhiteSpace(adminConnectionString))
+        {
+            return;
+        }
+
+        _databaseName = $"sinan_test_{Guid.NewGuid():n}";
+
+        var adminBuilder = new NpgsqlConnectionStringBuilder(adminConnectionString) { Database = "postgres" };
+        await using (var connection = new NpgsqlConnection(adminBuilder.ConnectionString))
+        {
+            await connection.OpenAsync();
+            await using var command = new NpgsqlCommand($"CREATE DATABASE \"{_databaseName}\"", connection);
+            await command.ExecuteNonQueryAsync();
+        }
+
+        var testBuilder = new NpgsqlConnectionStringBuilder(adminConnectionString) { Database = _databaseName };
+
+        _factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+        {
+            builder.UseSetting("Infrastructure:Database:Enabled", "true");
+            builder.UseSetting("Infrastructure:Database:ConnectionString", testBuilder.ConnectionString);
+            builder.UseSetting("Infrastructure:Database:MigrateOnStartup", "true");
+            builder.UseSetting("Infrastructure:Redis:Enabled", "false");
+            builder.UseSetting("Infrastructure:Outbox:Enabled", "false");
+            builder.UseSetting("Jwt:Issuer", "sinan-tests");
+            builder.UseSetting("Jwt:Audience", "sinan-tests");
+            builder.UseSetting("Jwt:SigningKey", "integration-tests-signing-key-0123456789abcdef");
+        });
+    }
+
+    public HttpClient CreateClient() =>
+        _factory?.CreateClient() ?? throw new InvalidOperationException("PostgreSQL is not configured for tests.");
+
+    public async Task DisposeAsync()
+    {
+        _factory?.Dispose();
+
+        var adminConnectionString = Environment.GetEnvironmentVariable("SINAN_TEST_DATABASE");
+        if (string.IsNullOrWhiteSpace(adminConnectionString) || _databaseName is null)
+        {
+            return;
+        }
+
+        var adminBuilder = new NpgsqlConnectionStringBuilder(adminConnectionString) { Database = "postgres" };
+        await using var connection = new NpgsqlConnection(adminBuilder.ConnectionString);
+        await connection.OpenAsync();
+        await using var command = new NpgsqlCommand($"DROP DATABASE IF EXISTS \"{_databaseName}\" WITH (FORCE)", connection);
+        await command.ExecuteNonQueryAsync();
+    }
+}

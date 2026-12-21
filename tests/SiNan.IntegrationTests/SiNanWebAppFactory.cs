@@ -13,7 +13,11 @@ public sealed class SiNanWebAppFactory : WebApplicationFactory<Program>
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseSetting("Infrastructure:Database:Enabled", "false");
+        builder.UseSetting("Infrastructure:Database:MigrateOnStartup", "false");
         builder.UseSetting("Infrastructure:Redis:Enabled", "false");
         builder.UseSetting("Infrastructure:Outbox:Enabled", "false");
+        builder.UseSetting("Jwt:Issuer", "sinan-tests");
+        builder.UseSetting("Jwt:Audience", "sinan-tests");
+        builder.UseSetting("Jwt:SigningKey", "integration-tests-signing-key-0123456789abcdef");
     }
 }

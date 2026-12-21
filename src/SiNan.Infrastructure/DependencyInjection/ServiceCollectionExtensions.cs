@@ -9,6 +9,8 @@ using SiNan.Infrastructure.Messaging;
 using SiNan.Infrastructure.Options;
 using SiNan.Infrastructure.Outbox;
 using SiNan.Infrastructure.Persistence;
+using SiNan.Infrastructure.Persistence.Stores;
+using SiNan.Infrastructure.Security;
 using StackExchange.Redis;
 
 namespace SiNan.Infrastructure.DependencyInjection;
@@ -25,7 +27,11 @@ public static class ServiceCollectionExtensions
         IConfiguration configuration)
     {
         services.Configure<InfrastructureOptions>(configuration.GetSection(InfrastructureOptions.SectionName));
+        services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
         services.AddSingleton(TimeProvider.System);
+
+        services.AddSingleton<IPasswordHasher, Pbkdf2PasswordHasher>();
+        services.AddSingleton<ITokenIssuer, JwtTokenIssuer>();
 
         var options = configuration.GetSection(InfrastructureOptions.SectionName).Get<InfrastructureOptions>()
                       ?? new InfrastructureOptions();
@@ -35,10 +41,20 @@ public static class ServiceCollectionExtensions
             services.AddDbContext<SiNanDbContext>(builder =>
                 builder.UseNpgsql(options.Database.ConnectionString));
             services.AddScoped<IOutboxWriter, OutboxWriter>();
+            services.AddScoped<IUserStore, UserStore>();
+            services.AddScoped<IRoleStore, RoleStore>();
+            services.AddScoped<IAccessKeyStore, AccessKeyStore>();
+            services.AddScoped<IGrantStore, GrantStore>();
+            services.AddScoped<IAuditStore, AuditStore>();
         }
         else
         {
             services.AddScoped<IOutboxWriter, NullOutboxWriter>();
+            services.AddScoped<IUserStore, DisabledUserStore>();
+            services.AddScoped<IRoleStore, DisabledRoleStore>();
+            services.AddScoped<IAccessKeyStore, DisabledAccessKeyStore>();
+            services.AddScoped<IGrantStore, DisabledGrantStore>();
+            services.AddScoped<IAuditStore, DisabledAuditStore>();
         }
 
         if (options.Redis.Enabled)

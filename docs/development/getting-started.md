@@ -61,6 +61,31 @@ dotnet test SiNan.slnx
 
 测试包含：单元测试、架构测试（模块依赖约束）、集成测试（WebApplicationFactory 冒烟）。
 
+基于真实 PostgreSQL 的身份与审计集成测试需要设置连接串（未设置时自动跳过）：
+
+```powershell
+$env:SINAN_TEST_DATABASE='Host=127.0.0.1;Port=5432;Database=postgres;Username=sinan;Password=sinan'
+dotnet test tests/SiNan.IntegrationTests
+```
+
+每个测试类会创建独立数据库、应用迁移并在结束时删除。
+
+## 4.1 首次管理员与登录
+
+```powershell
+# 仅当系统内没有任何用户时可用
+curl -X POST http://127.0.0.1:5080/api/v1/auth/bootstrap `
+  -H "Content-Type: application/json" `
+  -d '{"username":"root","password":"Root#Password1","displayName":"Root","email":"root@example.com"}'
+
+curl -X POST http://127.0.0.1:5080/api/v1/auth/login `
+  -H "Content-Type: application/json" `
+  -d '{"username":"root","password":"Root#Password1"}'
+```
+
+登录响应为扁平对象（`accessToken`、`tokenTtl`、`globalAdmin`、`username`），与 Nacos 3.3 一致。
+开发环境的签名密钥来自 `appsettings.Development.json`，生产环境必须通过配置或密钥管理注入。
+
 ## 5. 可观测性
 
 - 三类信号（logs、traces、metrics）统一走 OTLP/HTTP：`Observability:OtlpEndpoint`（默认 `http://127.0.0.1:4318`）。

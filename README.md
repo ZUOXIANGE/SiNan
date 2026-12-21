@@ -7,7 +7,7 @@ Cloud Native Configuration & Service Discovery Platform
 
 ## 当前状态
 
-**Phase 1（项目基础设施）已完成**；Phase 0（技术调研与可行性验证）已交付。
+**Phase 2（Identity 与 Governance）已完成**；Phase 0 与 Phase 1 已交付。
 
 - 开发状态：`docs/project/development-status.md`
 - 调研报告：`docs/project/phase0-report.md`

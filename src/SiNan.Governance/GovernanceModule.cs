@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using SiNan.Application.Governance;
 using SiNan.Shared.Modules;
 
 namespace SiNan.Governance;
@@ -9,10 +10,11 @@ namespace SiNan.Governance;
 /// </summary>
 public static class GovernanceModule
 {
-    public static ModuleInfo Info { get; } = new("Governance", "Resource authorization, approvals and change control.", "scaffold");
+    public static ModuleInfo Info { get; } = new("Governance", "Resource authorization, approvals and change control.", "implemented");
 
     public static IServiceCollection AddGovernanceModule(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddScoped<GovernanceService>();
         return services;
     }
 }

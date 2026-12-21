@@ -27,6 +27,8 @@
 | FluentValidation.DependencyInjectionExtensions | 12.2.0 | 校验 | 构建通过 | 构建 |
 | xunit / xunit.runner.visualstudio / Microsoft.NET.Test.Sdk | 2.9.3 / 4.0.2 / 18.13.0 | 测试 | 18 个测试通过（单元 10、架构 6、集成 2） | `dotnet test` |
 | Microsoft.AspNetCore.Mvc.Testing | 11.0.1 | 集成测试宿主 | 通过 | `dotnet test` |
+| Microsoft.AspNetCore.Authentication.JwtBearer | 11.0.1 | 管理 API 令牌校验 | 构建与运行正常（登录、鉴权、401/403） | 运行时验证 |
+| System.IdentityModel.Tokens.Jwt | 8.25.0 | 令牌签发 | 单元测试覆盖签发与校验 | `SiNan.UnitTests` |
 
 构建状态：`dotnet build SiNan.slnx` 为 0 警告 / 0 错误（NU1507 通过仓库内 `NuGet.config` 单包源消除；EF Core 版本冲突通过显式引用 `Microsoft.EntityFrameworkCore.Relational` 消除）。
 

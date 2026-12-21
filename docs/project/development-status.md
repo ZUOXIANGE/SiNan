@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-**Phase 1（项目基础设施）已完成**；Phase 0（技术调研与可行性验证）已交付并提交。
+**Phase 2（Identity 与 Governance）已完成**；Phase 0 与 Phase 1 已交付并提交。
 
 ## 已交付（Phase 0）
 
@@ -63,10 +63,28 @@ ADR-0001 ~ ADR-0010（模块化单体、协议隔离、存储策略、Nacos/Apol
 
 运行时验证（真实容器）：`/health/live`、`/health/ready`、`/api/v1/platform/info` 返回 200；Outbox 记录从 `Pending` 被调度为 `Processed`；日志、Trace、指标均可在 OpenObserve 中检索。
 
+## Phase 2 已交付
+
+| 项 | 内容 |
+| --- | --- |
+| 领域模型 | `User`、`Role`（含 `RolePermission`）、`UserRole`、`AccessKey`、`ResourceGrant`、`AuditEntry` |
+| 应用层 | `IdentityService`（bootstrap/login/用户/角色/访问密钥）、`GovernanceService`（资源授权）、`AuditService`（查询）、`AuthorizationEvaluator`（全局权限 + 资源授权） |
+| 基础设施 | identity/governance/audit 三套 schema 与迁移、EF 存储实现、PBKDF2 密码哈希、JWT 签发、数据库禁用时的显式失败实现 |
+| 管理 API | `/api/v1/auth/{bootstrap,login,me}`、`/api/v1/users`、`/api/v1/roles`、`/api/v1/grants`、`/api/v1/audit` |
+| 强制点 | `RequirePermissionFilter`（401/403）、`AuditEndpointFilter`（成功/失败/被拒均记录，含前后数据、来源、TraceId） |
+| 测试 | 单元 29、架构 6、集成 3（其中 1 个基于真实 PostgreSQL 的身份与审计全流程），全部通过 |
+| 文档 | ADR-0013、CI 增加 PostgreSQL 服务与 `SINAN_TEST_DATABASE` |
+
+验收结果（设计文档 Phase 2）：
+
+1. **不同角色权限隔离**：viewer 角色访问身份管理接口返回 403；`Edit` 授权不蕴含 `Publish`（单元 + 集成测试）。
+2. **未授权请求被拒绝**：未认证返回 401，权限不足返回 403。
+3. **管理操作能够被审计**：审计包含 bootstrap、login、用户创建、角色分配以及被拒绝的请求。
+
 ## 未开始
 
-Phase 2–9 未开始（Identity/Governance、Configuration 领域、Apollo 兼容、Registry 领域、Nacos 兼容、Web Portal、Cloud Native、MCP/AI）。
+Phase 3–9 未开始（Configuration 领域、Apollo 兼容、Registry 领域、Nacos 兼容、Web Portal、Cloud Native、MCP/AI）。
 
 ## 下一步
 
-进入 Phase 2（Identity 与 Governance），见 `docs/project/implementation-plan.md`。
+进入 Phase 3（Configuration 领域），见 `docs/project/implementation-plan.md`。
