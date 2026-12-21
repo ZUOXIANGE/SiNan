@@ -1,0 +1,42 @@
+# Nacos 3.3.1 reference server used ONLY as a compatibility test dependency.
+# It is not part of a SiNan deployment; SiNan implements the Nacos protocol itself.
+#
+# Pinned baseline (Phase 0):
+#   image    : nacos/nacos-server:v3.3.1
+#   digest   : sha256:f37c5f42e99156229e765d9881c12f41af6d6bbf0a61b1ff69357658879c1cd8
+#   git tag  : 3.3.1
+#   commit   : a82b95acd29f0a69c6701b4c7d9e68d423c58458
+#
+# Auth is left at the 3.3.1 defaults (enabled for SDK/gRPC, /v3/admin/*, /v3/console/*).
+# The credentials below are test-only values and must never be reused in production.
+name: sinan-verify-nacos
+
+services:
+  nacos:
+    image: nacos/nacos-server:v3.3.1
+    container_name: sinan-verify-nacos
+    environment:
+      MODE: standalone
+      NACOS_AUTH_ENABLE: "true"
+      NACOS_AUTH_ADMIN_ENABLE: "true"
+      NACOS_AUTH_CONSOLE_ENABLE: "true"
+      # Base64 secret; Nacos requires >= 32 bytes after decoding.
+      NACOS_AUTH_TOKEN: VGhpc0lzTXlDdXN0b21TZWNyZXRLZXkwMTIzNDU2Nzg=
+      NACOS_AUTH_IDENTITY_KEY: sinanVerifyIdentityKey
+      NACOS_AUTH_IDENTITY_VALUE: sinanVerifyIdentityValue
+      JVM_XMS: 512m
+      JVM_XMX: 512m
+      JVM_XMN: 256m
+      TIME_ZONE: UTC
+    ports:
+      # Host ports are offset by 10000 to stay clear of SiNan's own listeners
+      # and of stale host port reservations on the verification machine.
+      - "18848:8848"   # client API (HTTP)
+      - "19848:9848"   # client gRPC (8848 + 1000)
+      - "18080:8080"   # console
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/v3/console/health/readiness"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 90s

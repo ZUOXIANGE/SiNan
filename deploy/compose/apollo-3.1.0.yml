@@ -1,0 +1,60 @@
+# Apollo 3.1.0 reference server used ONLY as a compatibility test dependency.
+# It is not part of a SiNan deployment; SiNan implements the Apollo protocol itself.
+#
+# Pinned baseline (Phase 0):
+#   image    : apolloconfig/apollo-configservice:3.1.0
+#   git tag  : v3.1.0
+#   commit   : 5849bdc9edc45a1323eafba5ee022ffdb5f32d91
+#   sql      : scripts/sql/profiles/mysql-default/*.sql from the same tag (copied to ./apollo-sql)
+#
+# Scope: config service only. The official .NET client can be pointed at the
+# config service directly (ConfigServer), so Phase 0 SDK verification does not
+# need portal/admin. Admin + portal are added in Phase 4, when SiNan has to
+# implement the Apollo admin/OpenAPI surface.
+name: sinan-verify-apollo
+
+services:
+  apollo-mysql:
+    image: mysql:8.4
+    container_name: sinan-verify-apollo-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: apollo
+      TZ: UTC
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "13306:3306"
+    volumes:
+      - apollo-mysql-data:/var/lib/mysql
+      - ./apollo-sql/apolloconfigdb.sql:/docker-entrypoint-initdb.d/01-apolloconfigdb.sql:ro
+      - ./apollo-sql/apolloportaldb.sql:/docker-entrypoint-initdb.d/02-apolloportaldb.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" -e 'SELECT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  apollo-configservice:
+    image: apolloconfig/apollo-configservice:3.1.0
+    container_name: sinan-verify-apollo-configservice
+    depends_on:
+      apollo-mysql:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://apollo-mysql:3306/ApolloConfigDB?characterEncoding=utf8&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: apollo
+      TZ: UTC
+    ports:
+      - "18081:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS 'http://localhost:8080/services/config?appId=sinan-probe&ip=127.0.0.1' >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+volumes:
+  apollo-mysql-data:

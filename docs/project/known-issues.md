@@ -1,0 +1,30 @@
+# 已知问题与限制
+
+## 协议兼容（必须在产品文档中声明）
+
+| # | 问题 | 影响 | 状态 |
+| --- | --- | --- | --- |
+| 1 | Nacos 3.3.0 起 `ConfigQueryResponse` 支持 304（md5 未变） | 旧 SDK 可能不识别 | 需兼容策略（Phase 6） |
+| 2 | Nacos 心跳参数名 `heartBeat`（服务端）与部分 SDK 的 `beat` 不一致 | HTTP 心跳可能失效 | 已记录；Phase 6 实测并决定兼容策略 |
+| 3 | Nacos HTTP 不支持配置监听与服务订阅（与官方一致） | 仅 gRPC 可用 | 已在矩阵标注 |
+| 4 | Nacos 临时服务拒绝持久实例注册 | 需服务级 ephemeral 约束 | 已实测；Phase 5 实现 |
+| 5 | Nacos 持久实例初始 `healthy=false`，需主动健康检查 | 需实现健康检查 | Phase 5 |
+| 6 | 配置发布后读后写存在可见性窗口（实测 120–140ms） | 客户端可能读到旧值或空值 | 需定义一致性语义（Phase 3） |
+| 7 | Apollo 长轮询 200 响应必须含非空 `messages.details`，否则 .NET 客户端静默丢弃通知（延迟至 5 分钟） | 兼容层必须精确实现 | 已在 ADR-0009 记录 |
+| 8 | Apollo 首次请求（无 releaseKey）返回 304 会导致客户端致命异常 | 兼容层必须避免 | Phase 4 |
+| 9 | Apollo AccessKey 签名必须使用未解码原始 query string | 签名校验失败 | Phase 4 |
+| 10 | Apollo 增量同步依赖历史 Release，而 3.0 起历史 Release 会被物理删除 | 增量同步可能不可用 | Phase 4 决策 |
+| 11 | Apollo 官方仅支持 MySQL，SiNan 使用 PostgreSQL | 数据模型不等价，需要迁移工具 | Phase 3/4 |
+| 12 | 不实现 Nacos 1.x/2.x、不实现 Console API、不实现 AI Registry | 部分客户端或工具不可用 | 设计文档要求，已在矩阵标注 |
+
+## 环境相关
+
+| # | 问题 | 说明 |
+| --- | --- | --- |
+| E1 | 宿主机 `localhost` 可能先解析到 `::1`，而容器端口仅 IPv4 可达 | 客户端与探针应使用可达地址（如 `127.0.0.1`）；部分 SDK 的 HTTP 传输 `ConnectTimeout=Infinite`，会一直挂到超时 |
+| E2 | Docker 宿主机端口 9848 曾出现残留占用 | 测试环境改用 18848/19848/18080 映射 |
+
+## 未验证项（不得宣称兼容）
+
+- Nacos：CAS、加密配置、tag/beta/gray、Fuzzy Watch、持久实例心跳、多节点一致性。
+- Apollo：Meta Server 端到端、灰度发布、回滚、Release History、Admin/OpenAPI、AccessKey 签名、增量同步。

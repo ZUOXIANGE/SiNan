@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SiNan.Verification.ApolloNet</RootNamespace>
+    <AssemblyName>SiNan.Verification.ApolloNet</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <!--
+    Phase 0 compatibility probe: the OFFICIAL Apollo .NET client is used unmodified
+    against a real Apollo 3.1.0 config service. MySqlConnector is used only to seed
+    and publish configuration rows, standing in for the admin service.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Com.Ctrip.Framework.Apollo" Version="3.0.0" />
+    <PackageReference Include="Com.Ctrip.Framework.Apollo.Configuration" Version="3.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="11.0.1" />
+    <PackageReference Include="MySqlConnector" Version="2.6.2" />
+  </ItemGroup>
+
+</Project>

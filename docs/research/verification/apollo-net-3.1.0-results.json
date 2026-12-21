@@ -1,0 +1,128 @@
+{
+  "probe": "apollo-net",
+  "generatedAtUtc": "2026-12-21T05:43:41.5180237+00:00",
+  "runId": "20261221054339",
+  "apollo": {
+    "image": "apolloconfig/apollo-configservice:3.1.0",
+    "digest": "sha256:5feceece749fdc05f763d47172339d53fabbc8896b60794956809e3c94eaa941",
+    "gitTag": "v3.1.0",
+    "commit": "5849bdc9edc45a1323eafba5ee022ffdb5f32d91",
+    "configServer": "http://127.0.0.1:18081",
+    "appId": "sinan-probe",
+    "cluster": "default",
+    "namespace": "application"
+  },
+  "sdk": {
+    "packages": "Com.Ctrip.Framework.Apollo 3.0.0 \u002B Com.Ctrip.Framework.Apollo.Configuration 3.0.0",
+    "gitTag": "v3.0.0",
+    "commit": "e81d542ed3bde91245ea3294957716709b61913b"
+  },
+  "summary": {
+    "pass": 5,
+    "fail": 0,
+    "info": 2
+  },
+  "results": [
+    {
+      "Name": "environment",
+      "Status": "pass",
+      "DurationMs": 2.4,
+      "Detail": "runtime=.NET 11.0.1; os=Microsoft Windows 10.0.26300; core=[Com.Ctrip.Framework.Apollo.Configuration 3.0.0\u002Ba44e3fe9832c96b45cdaeb321db168cc313accfd assetTFM=.NETCoreApp,Version=v8.0]; integration=[Com.Ctrip.Framework.Apollo.Configuration 3.0.0\u002Ba44e3fe9832c96b45cdaeb321db168cc313accfd assetTFM=.NETCoreApp,Version=v8.0]; probeTFM=.NETCoreApp,Version=v11.0",
+      "Error": null
+    },
+    {
+      "Name": "seed_database",
+      "Status": "pass",
+      "DurationMs": 383,
+      "Detail": "seeded app=\u0027sinan-probe\u0027, namespaceId=1, message=\u0027sinan-probe\u002Bdefault\u002Bapplication\u0027, releaseKey=\u0027sinan-probe\u002Bdefault\u002Bapplication\u002B1797831819891\u0027",
+      "Error": null
+    },
+    {
+      "Name": "client_initial_load",
+      "Status": "pass",
+      "DurationMs": 191.4,
+      "Detail": "initial value loaded in 0 ms; exchanges=1",
+      "Error": null
+    },
+    {
+      "Name": "long_poll_push",
+      "Status": "pass",
+      "DurationMs": 36.1,
+      "Detail": "change pushed and applied in 35 ms; exchanges=3",
+      "Error": null
+    },
+    {
+      "Name": "local_cache_file",
+      "Status": "pass",
+      "DurationMs": 316.1,
+      "Detail": "cacheDir=C:\\Users\\zuoxi\\AppData\\Local\\Temp\\sinan-apollo-probe-20261221054339; files=[sinan-probe\u002Bdefault\u002Bapplication.json=contains-key]",
+      "Error": null
+    },
+    {
+      "Name": "missing_namespace_behaviour",
+      "Status": "info",
+      "DurationMs": 1019.6,
+      "Detail": "missing namespace loaded without error; value=\u0027\u003Cnull\u003E\u0027",
+      "Error": null
+    },
+    {
+      "Name": "http_trace_summary",
+      "Status": "info",
+      "DurationMs": 6.9,
+      "Detail": "total=5; GET /configs/sinan-probe/default/application x3 (status: 200/304, maxDuration=89ms) | GET /notifications/v2 x2 (status: 200, maxDuration=766ms)",
+      "Error": null
+    }
+  ],
+  "httpExchanges": [
+    {
+      "At": "2026-12-21T05:43:40.0936305+00:00",
+      "Method": "GET",
+      "Path": "/configs/sinan-probe/default/application",
+      "Query": "?ip=192.168.1.108",
+      "RequestBody": null,
+      "Status": 200,
+      "ResponseBody": "{\u0022appId\u0022:\u0022sinan-probe\u0022,\u0022cluster\u0022:\u0022default\u0022,\u0022namespaceName\u0022:\u0022application\u0022,\u0022configurations\u0022:{\u0022sinan.probe\u0022:\u0022v1-20261221054339\u0022},\u0022releaseKey\u0022:\u0022sinan-probe\u002Bdefault\u002Bapplication\u002B1797831819891\u0022}",
+      "DurationMs": 89.2
+    },
+    {
+      "At": "2026-12-21T05:43:40.1494422+00:00",
+      "Method": "GET",
+      "Path": "/notifications/v2",
+      "Query": "?appId=sinan-probe\u0026cluster=default\u0026notifications=%5b%7b%22namespaceName%22%3a%22application%22%2c%22notificationId%22%3a-1%7d%5d\u0026ip=192.168.1.108",
+      "RequestBody": null,
+      "Status": 200,
+      "ResponseBody": "[{\u0022namespaceName\u0022:\u0022application\u0022,\u0022notificationId\u0022:1,\u0022messages\u0022:{\u0022details\u0022:{\u0022sinan-probe\u002Bdefault\u002Bapplication\u0022:1}}}]",
+      "DurationMs": 25.9
+    },
+    {
+      "At": "2026-12-21T05:43:40.1683794+00:00",
+      "Method": "GET",
+      "Path": "/configs/sinan-probe/default/application",
+      "Query": "?releaseKey=sinan-probe%2bdefault%2bapplication%2b1797831819891\u0026ip=192.168.1.108\u0026messages=%7b%22details%22%3a%7b%22sinan-probe%5cu002Bdefault%5cu002Bapplication%22%3a1%7d%7d",
+      "RequestBody": null,
+      "Status": 200,
+      "ResponseBody": "{\u0022appId\u0022:\u0022sinan-probe\u0022,\u0022cluster\u0022:\u0022default\u0022,\u0022namespaceName\u0022:\u0022application\u0022,\u0022configurations\u0022:{\u0022sinan.probe\u0022:\u0022v2-20261221054339\u0022},\u0022releaseKey\u0022:\u0022sinan-probe\u002Bdefault\u002Bapplication\u002B1797831820143\u0022}",
+      "DurationMs": 8.3
+    },
+    {
+      "At": "2026-12-21T05:43:41.0016367+00:00",
+      "Method": "GET",
+      "Path": "/notifications/v2",
+      "Query": "?appId=sinan-probe\u0026cluster=default\u0026notifications=%5b%7b%22namespaceName%22%3a%22application%22%2c%22notificationId%22%3a1%7d%5d\u0026ip=192.168.1.108",
+      "RequestBody": null,
+      "Status": 200,
+      "ResponseBody": "[{\u0022namespaceName\u0022:\u0022application\u0022,\u0022notificationId\u0022:2,\u0022messages\u0022:{\u0022details\u0022:{\u0022sinan-probe\u002Bdefault\u002Bapplication\u0022:2}}}]",
+      "DurationMs": 765.5
+    },
+    {
+      "At": "2026-12-21T05:43:41.0080633+00:00",
+      "Method": "GET",
+      "Path": "/configs/sinan-probe/default/application",
+      "Query": "?releaseKey=sinan-probe%2bdefault%2bapplication%2b1797831820143\u0026ip=192.168.1.108\u0026messages=%7b%22details%22%3a%7b%22sinan-probe%5cu002Bdefault%5cu002Bapplication%22%3a2%7d%7d",
+      "RequestBody": null,
+      "Status": 304,
+      "ResponseBody": "",
+      "DurationMs": 6
+    }
+  ]
+}

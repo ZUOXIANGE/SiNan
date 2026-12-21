@@ -1,0 +1,147 @@
+{
+  "probe": "rednb-nacos",
+  "generatedAtUtc": "2026-12-21T04:18:35.8277492+00:00",
+  "runId": "20261221041805",
+  "dataId": "sinan-probe-20261221041805.properties",
+  "serviceName": "sinan-probe-service-20261221041805",
+  "nacos": {
+    "image": "nacos/nacos-server:v3.3.1",
+    "digest": "sha256:f37c5f42e99156229e765d9881c12f41af6d6bbf0a61b1ff69357658879c1cd8",
+    "gitTag": "3.3.1",
+    "commit": "a82b95acd29f0a69c6701b4c7d9e68d423c58458",
+    "server": "127.0.0.1:18848",
+    "console": "127.0.0.1:18080",
+    "authEnabled": true
+  },
+  "sdk": {
+    "packages": "RedNb.Nacos / RedNb.Nacos.Grpc / RedNb.Nacos.Http 2.3.0",
+    "gitTag": "v2.3.0",
+    "commit": "124c2a24bfe98de09fc3cb00a857b682ef491f94"
+  },
+  "summary": {
+    "pass": 15,
+    "fail": 0,
+    "info": 2
+  },
+  "results": [
+    {
+      "Name": "environment",
+      "Status": "pass",
+      "DurationMs": 2,
+      "Detail": "runtime=.NET 11.0.1; os=Microsoft Windows 10.0.26300; sdk=RedNb.Nacos 2.3.0\u002B124c2a24bfe98de09fc3cb00a857b682ef491f94; sdkAssetTFM=.NETCoreApp,Version=v10.0; probeTFM=.NETCoreApp,Version=v11.0",
+      "Error": null
+    },
+    {
+      "Name": "auth_anonymous_rejected",
+      "Status": "pass",
+      "DurationMs": 253.8,
+      "Detail": "rejected as expected",
+      "Error": "NacosException: Code: 401, Message: User not found! Please check user exist or password is right!."
+    },
+    {
+      "Name": "auth_wrong_password_rejected",
+      "Status": "pass",
+      "DurationMs": 61.6,
+      "Detail": "rejected as expected",
+      "Error": "NacosException: Failed to connect to any Nacos gRPC server: Failed to login to Nacos server: "
+    },
+    {
+      "Name": "grpc_connect",
+      "Status": "pass",
+      "DurationMs": 202.2,
+      "Detail": "connected: configStatus=UP, namingStatus=UP",
+      "Error": null
+    },
+    {
+      "Name": "config_publish_and_get",
+      "Status": "pass",
+      "DurationMs": 151,
+      "Detail": "published; read-after-write converged in 124 ms (39 chars)",
+      "Error": null
+    },
+    {
+      "Name": "config_get_missing_returns_null",
+      "Status": "pass",
+      "DurationMs": 5.6,
+      "Detail": "missing dataId returned null",
+      "Error": null
+    },
+    {
+      "Name": "config_listener_push",
+      "Status": "pass",
+      "DurationMs": 669.4,
+      "Detail": "push after publish in 138 ms; md5=fba6a34a7327f703272428df82553a04; type=text; totalEvents=1",
+      "Error": null
+    },
+    {
+      "Name": "config_delete_notify",
+      "Status": "pass",
+      "DurationMs": 81,
+      "Detail": "delete callback in 80 ms; callbackContent=\u003Cnull\u003E; readAfterDelete=\u003Cnull\u003E",
+      "Error": null
+    },
+    {
+      "Name": "naming_register_and_query",
+      "Status": "pass",
+      "DurationMs": 537.7,
+      "Detail": "instances=1; ephemeral=True; healthy=True; weight=1; cluster=DEFAULT",
+      "Error": null
+    },
+    {
+      "Name": "naming_subscribe_push",
+      "Status": "pass",
+      "DurationMs": 1086.9,
+      "Detail": "push in 559 ms; instances=1; added=1; ports=[18002]",
+      "Error": null
+    },
+    {
+      "Name": "naming_deregister_push",
+      "Status": "pass",
+      "DurationMs": 555.3,
+      "Detail": "push in 554 ms; instances=0; removed=1",
+      "Error": null
+    },
+    {
+      "Name": "naming_persistent_on_ephemeral_service",
+      "Status": "info",
+      "DurationMs": 7.7,
+      "Detail": "rejected: NacosException: errCode: 400, errMsg: Current service DEFAULT_GROUP@@sinan-probe-service-20261221041805 is ephemeral service, can\u0027t register persistent instance. ",
+      "Error": null
+    },
+    {
+      "Name": "naming_persistent_instance",
+      "Status": "pass",
+      "DurationMs": 838.2,
+      "Detail": "persistent instance registered on \u0027sinan-probe-service-20261221041805-persistent\u0027; ephemeral=False; healthy=False; totalInstances=1",
+      "Error": null
+    },
+    {
+      "Name": "http_client_config",
+      "Status": "pass",
+      "DurationMs": 225.2,
+      "Detail": "http publish\u002Bget converged in 135 ms; HTTP listener rejected: NotSupportedException: HTTP config listening is unavailable in Nacos 3.2.4. Use AddNacosConfig or NacosGrpcConfigService.",
+      "Error": null
+    },
+    {
+      "Name": "grpc_connection_evidence",
+      "Status": "info",
+      "DurationMs": 106.4,
+      "Detail": "loginTokenAcquired=True | /nacos/v3/admin/core/cluster/node/list -\u003E 200 {\u0022code\u0022:0,\u0022data\u0022:[{\u0022abilities\u0022:{\u0022configAbility\u0022:{\u0022supportRemoteMetrics\u0022:false},\u0022namingAbility\u0022:{\u0022supportJraft\u0022:true},\u0022remoteAbility\u0022:{\u0022grpcReportEnabled\u0022:true,\u0022supportRemoteConnection\u0022:true}},\u0022address... | /nacos/v3/client/cs/config?dataId=sinan-probe-evidence\u0026groupName=DEFAULT_GROUP\u0026namespaceId=public -\u003E 200 {\u0022code\u0022:20004,\u0022data\u0022:null,\u0022message\u0022:\u0022resource not found\u0022} | /nacos/actuator/prometheus -\u003E 200 metrics=[# HELP grpc_server_executor ;; # TYPE grpc_server_executor gauge ;; grpc_server_executor{module=\u0022core\u0022,name=\u0022activeCount\u0022,type=\u0022grpcClusterServer\u0022} 0.0 ;; grpc_server_executor{module=\u0022core\u0022,name=\u0022activeCount\u0022,type=\u0022grpcSdkServer\u0022} 0.0 ;; grpc_server_executor{module=\u0022core\u0022,name=\u0022completedTaskCount\u0022,type=\u0022grpcClusterServer\u0022} 0.0 ;; grpc_server_executor{module=\u0022core\u0022,name=\u0022completedTaskCount\u0022,type=\u0022grpcSdkServer\u0022} 103.0 ;; grpc_server_executor{module=\u0022core\u0022,name=\u0022corePoolSize\u0022,type=\u0022grpcClusterServer\u0022} 256.0 ;; grpc_server_executor{module=\u0022core\u0022,name=\u0022corePoolSize\u0022,type=\u0022grpcSdkServer\u0022} 256.0]",
+      "Error": null
+    },
+    {
+      "Name": "reconnect_after_restart",
+      "Status": "pass",
+      "DurationMs": 25652.5,
+      "Detail": "server ready after restart; config listener recovered in 11851 ms; naming subscription recovered in 5 ms",
+      "Error": null
+    },
+    {
+      "Name": "cleanup",
+      "Status": "pass",
+      "DurationMs": 60.2,
+      "Detail": "deregistered 18001; deregistered 18002; deregistered 18004; deregistered persistent 18003; removed config; removed config listener; unsubscribed",
+      "Error": null
+    }
+  ]
+}

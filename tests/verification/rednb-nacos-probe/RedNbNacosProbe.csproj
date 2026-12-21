@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SiNan.Verification.RedNbNacos</RootNamespace>
+    <AssemblyName>SiNan.Verification.RedNbNacos</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <!--
+    Phase 0 compatibility probe: RedNb.Nacos is used ONLY as a test client.
+    SiNan server-side Nacos protocol implementation must not depend on it.
+  -->
+  <ItemGroup>
+    <PackageReference Include="RedNb.Nacos" Version="2.3.0" />
+    <PackageReference Include="RedNb.Nacos.Grpc" Version="2.3.0" />
+    <PackageReference Include="RedNb.Nacos.Http" Version="2.3.0" />
+  </ItemGroup>
+
+</Project>
