@@ -80,6 +80,7 @@ public static class SiNanWebHost
         app.MapObservabilityEndpoints();
         app.MapIdentityEndpoints();
         app.MapGovernanceEndpoints();
+        app.MapApprovalEndpoints();
         app.MapAuditEndpoints();
         app.MapConfigurationEndpoints();
         app.MapRegistryEndpoints();

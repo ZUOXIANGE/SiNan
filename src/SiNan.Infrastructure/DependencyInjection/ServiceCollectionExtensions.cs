@@ -61,6 +61,7 @@ public static class ServiceCollectionExtensions
             services.AddScoped<IRoleStore, RoleStore>();
             services.AddScoped<IAccessKeyStore, AccessKeyStore>();
             services.AddScoped<IGrantStore, GrantStore>();
+            services.AddScoped<IApprovalStore, ApprovalStore>();
             services.AddScoped<IAuditStore, AuditStore>();
             services.AddScoped<IConfigStore, ConfigStore>();
             services.AddScoped<IServiceStore, ServiceStore>();
@@ -73,6 +74,7 @@ public static class ServiceCollectionExtensions
             services.AddScoped<IRoleStore, DisabledRoleStore>();
             services.AddScoped<IAccessKeyStore, DisabledAccessKeyStore>();
             services.AddScoped<IGrantStore, DisabledGrantStore>();
+            services.AddScoped<IApprovalStore, DisabledApprovalStore>();
             services.AddScoped<IAuditStore, DisabledAuditStore>();
             services.AddScoped<IConfigStore, DisabledConfigStore>();
             services.AddScoped<IServiceStore, DisabledServiceStore>();

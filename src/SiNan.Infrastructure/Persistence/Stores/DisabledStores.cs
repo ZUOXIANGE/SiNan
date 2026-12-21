@@ -170,3 +170,14 @@ internal sealed class DisabledServiceStore : IServiceStore
 
     public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 }
+
+internal sealed class DisabledApprovalStore : IApprovalStore
+{
+    public Task<ApprovalRequest?> FindAsync(Guid id, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task<IReadOnlyList<ApprovalRequest>> ListAsync(ApprovalStatus? status, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task AddAsync(ApprovalRequest request, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+}

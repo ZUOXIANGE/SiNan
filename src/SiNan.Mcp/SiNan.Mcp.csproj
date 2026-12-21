@@ -13,4 +13,8 @@
     <ProjectReference Include="..\SiNan.Shared\SiNan.Shared.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol.AspNetCore" />
+  </ItemGroup>
+
 </Project>

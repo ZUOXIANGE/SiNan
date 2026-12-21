@@ -15,6 +15,8 @@ public static class GovernanceModule
     public static IServiceCollection AddGovernanceModule(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddScoped<GovernanceService>();
+        services.AddScoped<ApprovalService>();
+        services.AddScoped<ApprovalExecutor>();
         return services;
     }
 }

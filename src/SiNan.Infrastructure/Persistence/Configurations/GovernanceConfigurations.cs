@@ -23,3 +23,27 @@ internal sealed class ResourceGrantConfiguration : IEntityTypeConfiguration<Reso
         builder.HasIndex(grant => new { grant.ResourceType, grant.ResourceId });
     }
 }
+
+internal sealed class ApprovalRequestConfiguration : IEntityTypeConfiguration<ApprovalRequest>
+{
+    public void Configure(EntityTypeBuilder<ApprovalRequest> builder)
+    {
+        builder.ToTable("approval_requests", SiNanDbContext.GovernanceSchema);
+
+        builder.HasKey(request => request.Id);
+        builder.Ignore(request => request.DomainEvents);
+
+        builder.Property(request => request.Operation).HasConversion<string>().HasMaxLength(32).IsRequired();
+        builder.Property(request => request.ResourceType).HasConversion<string>().HasMaxLength(16).IsRequired();
+        builder.Property(request => request.ResourceId).HasMaxLength(256).IsRequired();
+        builder.Property(request => request.Status).HasConversion<string>().HasMaxLength(16).IsRequired();
+        builder.Property(request => request.PayloadJson).IsRequired();
+        builder.Property(request => request.RequestedByName).HasMaxLength(64);
+        builder.Property(request => request.Reason).HasMaxLength(1024);
+        builder.Property(request => request.DecidedByName).HasMaxLength(64);
+        builder.Property(request => request.DecisionComment).HasMaxLength(1024);
+
+        builder.HasIndex(request => request.Status);
+        builder.HasIndex(request => new { request.ResourceType, request.ResourceId });
+    }
+}

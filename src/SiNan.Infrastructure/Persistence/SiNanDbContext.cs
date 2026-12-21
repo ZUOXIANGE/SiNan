@@ -40,6 +40,8 @@ public sealed class SiNanDbContext(DbContextOptions<SiNanDbContext> options) : D
 
     public DbSet<ResourceGrant> ResourceGrants => Set<ResourceGrant>();
 
+    public DbSet<ApprovalRequest> ApprovalRequests => Set<ApprovalRequest>();
+
     public DbSet<AuditEntry> AuditEntries => Set<AuditEntry>();
 
     public DbSet<ConfigScope> ConfigScopes => Set<ConfigScope>();
