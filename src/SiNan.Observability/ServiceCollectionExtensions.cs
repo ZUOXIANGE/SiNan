@@ -4,6 +4,7 @@ using OpenTelemetry.Exporter;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
+using SiNan.Shared.Diagnostics;
 using SiNan.Observability.Options;
 
 namespace SiNan.Observability;
@@ -45,7 +46,9 @@ public static class ServiceCollectionExtensions
             {
                 tracing
                     .AddAspNetCoreInstrumentation()
-                    .AddHttpClientInstrumentation();
+                    .AddHttpClientInstrumentation()
+                    // Platform spans: publish, registry, protocol adapters, MCP tools.
+                    .AddSource(SiNanActivities.SourceName);
 
                 if (hasEndpoint)
                 {

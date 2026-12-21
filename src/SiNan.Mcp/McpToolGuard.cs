@@ -3,6 +3,7 @@ using SiNan.Application.Abstractions;
 using SiNan.Application.Authorization;
 using SiNan.Domain.Audit;
 using SiNan.Domain.Governance;
+using SiNan.Shared.Diagnostics;
 
 namespace SiNan.Mcp;
 
@@ -30,6 +31,34 @@ public sealed class McpToolGuard(
         GrantAction action,
         Func<Task<object?>> run,
         CancellationToken cancellationToken = default)
+    {
+        using var activity = SiNanActivities.StartServer($"mcp.tool.{toolName}")
+            .Tag("mcp.tool", toolName)
+            .Tag("mcp.permission", permissionCode)
+            .Tag("mcp.resource_type", resourceType?.ToString())
+            .Tag("mcp.resource_id", resourceId);
+
+        var response = await RunCoreAsync(
+            toolName,
+            permissionCode,
+            resourceType,
+            resourceId,
+            action,
+            run,
+            cancellationToken);
+
+        activity.Outcome(response.Ok, response.Error);
+        return response;
+    }
+
+    private async Task<McpToolResponse> RunCoreAsync(
+        string toolName,
+        string permissionCode,
+        ResourceType? resourceType,
+        string? resourceId,
+        GrantAction action,
+        Func<Task<object?>> run,
+        CancellationToken cancellationToken)
     {
         if (currentUser.UserId is null)
         {

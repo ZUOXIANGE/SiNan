@@ -46,9 +46,9 @@
 ## 3. 测试结果
 
 ```
-单元测试   61 通过 / 0 失败
+单元测试   65 通过 / 0 失败
 架构测试    6 通过 / 0 失败
-集成测试   31 通过 / 0 失败
+集成测试   32 通过 / 0 失败
 Release 构建 0 警告 0 错误
 ```
 
@@ -212,6 +212,15 @@ Trace（`SiNan.WebApi` 的 `GET /health/ready` span）：
 
 ![OpenObserve Trace](screenshots/23-openobserve-traces.png)
 
+平台级 span 树（一次 `POST /api/v1/assistant/ask` 下的 16 个 `registry.instance.list` 子 span，
+带 `registry_service`、`registry_group` 等领域标签与显式 `OK` 状态）：
+
+![OpenObserve Trace 详情](screenshots/24-openobserve-trace-detail.png)
+
+Trace 埋点范围与约定见 [ADR-0021](../adr/0021-platform-tracing.md)：平台活动源 `SiNan.Platform`，
+覆盖配置、注册中心、审批、Nacos gRPC、Apollo 长轮询与 MCP 工具；
+业务失败与异常统一标记为 `Error` 并带错误信息，因此可直接筛选失败操作。
+
 ---
 
 ## 6. 协议兼容性摘要
@@ -236,7 +245,7 @@ Trace（`SiNan.WebApi` 的 `GET /health/ready` span）：
 | --- | --- |
 | README | `README.md` |
 | 架构 | `docs/architecture/system-architecture.md`、`docs/architecture/database-design.md` |
-| 架构决策 | `docs/adr/`（ADR-0001 ~ ADR-0020） |
+| 架构决策 | `docs/adr/`（ADR-0001 ~ ADR-0021） |
 | API 文档 | OpenAPI：`/openapi/v1.json` |
 | 兼容性矩阵 | `docs/compatibility/`、`docs/project/compatibility-matrix.md` |
 | 部署指南 | `deploy/helm/sinan/`、`docker-compose.yml` |
@@ -297,6 +306,7 @@ powershell -File deploy/verify/cross-node.ps1
 | --- | --- |
 | `screenshots/01-13*.png` | 门户各页面、深色主题与移动端 |
 | `screenshots/20-23*.png` | OpenObserve 首页、日志、指标、Trace |
+| `screenshots/24-openobserve-trace-detail.png` | 平台 span 树与领域标签 |
 | `evidence/test-results.txt` | 后端单元 / 架构 / 集成测试完整输出 |
 | `evidence/cross-node.txt` | 双节点长轮询（本节点与跨节点）验证输出 |
 | `evidence/kubernetes.txt` | kind 集群节点、Helm 发布、Deployment、Pod、故障恢复与就绪探针 |

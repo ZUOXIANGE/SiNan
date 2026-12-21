@@ -55,6 +55,31 @@ test('capture the OpenObserve backend', async ({ page }) => {
   await page.waitForTimeout(8000);
   await page.screenshot({ path: resolve(outputDir, '23-openobserve-traces.png'), fullPage: true });
 
+  // Open a business trace so the report shows a span tree with the platform
+  // spans underneath the HTTP span, not only a health probe.
+  const rows = page.locator('table tbody tr');
+  const rowCount = await rows.count();
+  let target: typeof rows | null = null;
+
+  for (let index = 0; index < rowCount; index += 1) {
+    const text = await rows.nth(index).innerText();
+
+    if (text.includes('publish') || text.includes('registry') || text.includes('approval')) {
+      target = rows.nth(index);
+      break;
+    }
+  }
+
+  if (target === null && rowCount > 0) {
+    target = rows.first();
+  }
+
+  if (target !== null) {
+    await target.click();
+    await page.waitForTimeout(7000);
+    await page.screenshot({ path: resolve(outputDir, '24-openobserve-trace-detail.png'), fullPage: true });
+  }
+
   expect(true).toBe(true);
 });
 

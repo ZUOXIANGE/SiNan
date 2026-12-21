@@ -4,6 +4,7 @@ using SiNan.Application.Configuration;
 using SiNan.Application.Registry;
 using SiNan.Domain.Configuration;
 using SiNan.Domain.Governance;
+using SiNan.Shared.Diagnostics;
 using SiNan.Shared.Results;
 
 namespace SiNan.Application.Governance;
@@ -38,7 +39,17 @@ public sealed class ApprovalExecutor(
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
-    public async Task<Result<ApprovalSummary>> ExecuteAsync(
+    public Task<Result<ApprovalSummary>> ExecuteAsync(
+        Guid id,
+        Guid actorId,
+        string actorName,
+        CancellationToken cancellationToken = default) =>
+        SiNanActivities.TraceResultAsync(
+            "approval.execute",
+            () => ExecuteCoreAsync(id, actorId, actorName, cancellationToken),
+            ("approval.id", id));
+
+    private async Task<Result<ApprovalSummary>> ExecuteCoreAsync(
         Guid id,
         Guid actorId,
         string actorName,

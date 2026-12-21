@@ -2,6 +2,7 @@ using System.Text.Json;
 using SiNan.Application.Abstractions;
 using SiNan.Domain.Primitives;
 using SiNan.Domain.Registry;
+using SiNan.Shared.Diagnostics;
 using SiNan.Shared.Events;
 using SiNan.Shared.Results;
 
@@ -125,7 +126,19 @@ public sealed class RegistryService(
         return Result.Success();
     }
 
-    public async Task<Result<InstanceSummary>> RegisterInstanceAsync(
+    public Task<Result<InstanceSummary>> RegisterInstanceAsync(
+        RegisterInstanceRequest request,
+        CancellationToken cancellationToken = default) =>
+        SiNanActivities.TraceResultAsync(
+            "registry.instance.register",
+            () => RegisterInstanceCoreAsync(request, cancellationToken),
+            ("registry.namespace_id", request.NamespaceId),
+            ("registry.group", request.GroupName),
+            ("registry.service", request.ServiceName),
+            ("registry.instance", $"{request.Ip}:{request.Port}"),
+            ("registry.ephemeral", request.Ephemeral));
+
+    private async Task<Result<InstanceSummary>> RegisterInstanceCoreAsync(
         RegisterInstanceRequest request,
         CancellationToken cancellationToken = default)
     {
@@ -243,7 +256,23 @@ public sealed class RegistryService(
         return Result<InstanceSummary>.Success(ToSummary(instance, instanceId));
     }
 
-    public async Task<Result> DeregisterInstanceAsync(
+    public Task<Result> DeregisterInstanceAsync(
+        string namespaceId,
+        string groupName,
+        string serviceName,
+        string ip,
+        int port,
+        string clusterName,
+        CancellationToken cancellationToken = default) =>
+        SiNanActivities.TraceResultAsync(
+            "registry.instance.deregister",
+            () => DeregisterInstanceCoreAsync(namespaceId, groupName, serviceName, ip, port, clusterName, cancellationToken),
+            ("registry.namespace_id", namespaceId),
+            ("registry.group", groupName),
+            ("registry.service", serviceName),
+            ("registry.instance", $"{ip}:{port}"));
+
+    private async Task<Result> DeregisterInstanceCoreAsync(
         string namespaceId,
         string groupName,
         string serviceName,
@@ -290,7 +319,23 @@ public sealed class RegistryService(
         return Result.Success();
     }
 
-    public async Task<Result<bool>> HeartbeatAsync(
+    public Task<Result<bool>> HeartbeatAsync(
+        string namespaceId,
+        string groupName,
+        string serviceName,
+        string ip,
+        int port,
+        string clusterName,
+        CancellationToken cancellationToken = default) =>
+        SiNanActivities.TraceResultAsync(
+            "registry.instance.heartbeat",
+            () => HeartbeatCoreAsync(namespaceId, groupName, serviceName, ip, port, clusterName, cancellationToken),
+            ("registry.namespace_id", namespaceId),
+            ("registry.group", groupName),
+            ("registry.service", serviceName),
+            ("registry.instance", $"{ip}:{port}"));
+
+    private async Task<Result<bool>> HeartbeatCoreAsync(
         string namespaceId,
         string groupName,
         string serviceName,
@@ -391,7 +436,19 @@ public sealed class RegistryService(
         return Result<InstanceSummary>.Success(ToSummary(instance, instanceId));
     }
 
-    public async Task<Result<IReadOnlyList<InstanceSummary>>> ListInstancesAsync(
+    public Task<Result<IReadOnlyList<InstanceSummary>>> ListInstancesAsync(
+        string namespaceId,
+        string groupName,
+        string serviceName,
+        CancellationToken cancellationToken = default) =>
+        SiNanActivities.TraceResultAsync(
+            "registry.instance.list",
+            () => ListInstancesCoreAsync(namespaceId, groupName, serviceName, cancellationToken),
+            ("registry.namespace_id", namespaceId),
+            ("registry.group", groupName),
+            ("registry.service", serviceName));
+
+    private async Task<Result<IReadOnlyList<InstanceSummary>>> ListInstancesCoreAsync(
         string namespaceId,
         string groupName,
         string serviceName,
@@ -437,7 +494,22 @@ public sealed class RegistryService(
         return new InstanceCounts(online, offline);
     }
 
-    public async Task<Result<ServiceInfoView>> GetServiceInfoAsync(
+    public Task<Result<ServiceInfoView>> GetServiceInfoAsync(
+        string namespaceId,
+        string groupName,
+        string serviceName,
+        IReadOnlyCollection<string>? clusters,
+        bool healthyOnly,
+        CancellationToken cancellationToken = default) =>
+        SiNanActivities.TraceResultAsync(
+            "registry.discovery",
+            () => GetServiceInfoCoreAsync(namespaceId, groupName, serviceName, clusters, healthyOnly, cancellationToken),
+            ("registry.namespace_id", namespaceId),
+            ("registry.group", groupName),
+            ("registry.service", serviceName),
+            ("registry.healthy_only", healthyOnly));
+
+    private async Task<Result<ServiceInfoView>> GetServiceInfoCoreAsync(
         string namespaceId,
         string groupName,
         string serviceName,

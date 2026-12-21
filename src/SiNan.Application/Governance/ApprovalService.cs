@@ -1,6 +1,7 @@
 using SiNan.Application.Abstractions;
 using SiNan.Domain.Governance;
 using SiNan.Domain.Primitives;
+using SiNan.Shared.Diagnostics;
 using SiNan.Shared.Results;
 
 namespace SiNan.Application.Governance;
@@ -28,7 +29,23 @@ public sealed record ApprovalSummary(
 /// </summary>
 public sealed class ApprovalService(IApprovalStore store, TimeProvider timeProvider)
 {
-    public async Task<Result<Guid>> CreateAsync(
+    public Task<Result<Guid>> CreateAsync(
+        ApprovalOperation operation,
+        ResourceType resourceType,
+        string resourceId,
+        string payloadJson,
+        Guid requestedBy,
+        string requestedByName,
+        string reason,
+        CancellationToken cancellationToken = default) =>
+        SiNanActivities.TraceResultAsync(
+            "approval.create",
+            () => CreateCoreAsync(operation, resourceType, resourceId, payloadJson, requestedBy, requestedByName, reason, cancellationToken),
+            ("approval.operation", operation.ToString()),
+            ("approval.resource_type", resourceType.ToString()),
+            ("approval.resource_id", resourceId));
+
+    private async Task<Result<Guid>> CreateCoreAsync(
         ApprovalOperation operation,
         ResourceType resourceType,
         string resourceId,
@@ -159,7 +176,16 @@ public sealed class ApprovalService(IApprovalStore store, TimeProvider timeProvi
         request.DecisionComment,
         request.ResultJson);
 
-    private async Task<Result<ApprovalSummary>> DecideAsync(
+    private Task<Result<ApprovalSummary>> DecideAsync(
+        Guid id,
+        Action<ApprovalRequest, DateTimeOffset> decide,
+        CancellationToken cancellationToken) =>
+        SiNanActivities.TraceResultAsync(
+            "approval.decide",
+            () => DecideCoreAsync(id, decide, cancellationToken),
+            ("approval.id", id));
+
+    private async Task<Result<ApprovalSummary>> DecideCoreAsync(
         Guid id,
         Action<ApprovalRequest, DateTimeOffset> decide,
         CancellationToken cancellationToken)

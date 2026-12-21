@@ -7,6 +7,7 @@ using Microsoft.Extensions.Options;
 using SiNan.Application.Abstractions;
 using SiNan.Application.Configuration;
 using SiNan.Domain.Configuration;
+using SiNan.Shared.Diagnostics;
 
 namespace SiNan.Compatibility.Apollo;
 
@@ -69,6 +70,12 @@ public static class ApolloEndpoints
             var dataCenter = context.Request.Query["dataCenter"].FirstOrDefault();
             var releaseKey = context.Request.Query["releaseKey"].FirstOrDefault();
 
+            using var activity = SiNanActivities.StartServer("apollo.config.get")
+                .Tag("apollo.app_id", appId)
+                .Tag("apollo.cluster", cluster)
+                .Tag("apollo.namespace", @namespace)
+                .Tag("apollo.environment", environment);
+
             var result = await query.LoadAsync(
                 appId,
                 environment,
@@ -81,14 +88,18 @@ public static class ApolloEndpoints
 
             if (!result.Found)
             {
+                activity.Outcome(false, "namespace not found");
                 return Results.NotFound();
             }
 
             if (!string.IsNullOrEmpty(releaseKey)
                 && string.Equals(releaseKey, result.ReleaseKey, StringComparison.Ordinal))
             {
+                activity.Outcome(true).Tag("apollo.not_modified", true);
                 return Results.StatusCode(StatusCodes.Status304NotModified);
             }
+
+            activity.Outcome(true).Tag("apollo.release_key", result.ReleaseKey);
 
             return Results.Json(new
             {
@@ -113,10 +124,15 @@ public static class ApolloEndpoints
             var cluster = queryString["cluster"].FirstOrDefault();
             var notificationsRaw = queryString["notifications"].FirstOrDefault();
 
+            using var activity = SiNanActivities.StartServer("apollo.long_poll")
+                .Tag("apollo.app_id", appId)
+                .Tag("apollo.cluster", cluster);
+
             if (string.IsNullOrWhiteSpace(appId)
                 || string.IsNullOrWhiteSpace(cluster)
                 || string.IsNullOrWhiteSpace(notificationsRaw))
             {
+                activity.Outcome(false, "appId, cluster and notifications are required");
                 return Results.BadRequest(new { message = "appId, cluster and notifications are required" });
             }
 
@@ -155,6 +171,7 @@ public static class ApolloEndpoints
 
             if (deduplicated.Count == 0)
             {
+                activity.Outcome(false, "no usable namespace in notifications");
                 return Results.BadRequest(new { message = "invalid notifications format" });
             }
 
@@ -173,6 +190,7 @@ public static class ApolloEndpoints
             var changed = SelectChanged(states, deduplicated);
             if (changed.Count > 0)
             {
+                activity.Outcome(true).Tag("apollo.changed", true);
                 return Results.Json(changed);
             }
 
@@ -204,6 +222,7 @@ public static class ApolloEndpoints
                     changed = SelectChanged(states, deduplicated);
                     if (changed.Count > 0)
                     {
+                        activity.Outcome(true).Tag("apollo.changed", true);
                         return Results.Json(changed);
                     }
                 }
@@ -213,6 +232,7 @@ public static class ApolloEndpoints
                 // Long polling timeout: report "not modified".
             }
 
+            activity.Outcome(true).Tag("apollo.changed", false);
             return Results.StatusCode(StatusCodes.Status304NotModified);
         });
 

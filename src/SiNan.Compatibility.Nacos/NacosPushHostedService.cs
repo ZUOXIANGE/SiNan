@@ -5,6 +5,7 @@ using SiNan.Application.Abstractions;
 using SiNan.Application.Configuration;
 using SiNan.Application.Registry;
 using SiNan.Compatibility.Nacos.Grpc;
+using SiNan.Shared.Diagnostics;
 
 namespace SiNan.Compatibility.Nacos;
 
@@ -38,6 +39,11 @@ internal sealed class NacosPushHostedService(
 
                     try
                     {
+                        using var activity = SiNanActivities.StartProducer("nacos.push.config")
+                            .Tag("config.data_id", listener.DataId)
+                            .Tag("config.group", listener.Group)
+                            .Tag("config.tenant", listener.Tenant);
+
                         using var scope = scopeFactory.CreateScope();
                         var configuration = scope.ServiceProvider.GetRequiredService<ConfigService>();
                         var current = await configuration.GetNacosConfigAsync(
@@ -63,6 +69,7 @@ internal sealed class NacosPushHostedService(
                             });
 
                         await DeliverAsync(connection, payload, cancellationToken);
+                        activity.Outcome(true);
                     }
                     catch (Exception exception)
                     {
@@ -88,6 +95,11 @@ internal sealed class NacosPushHostedService(
 
                     try
                     {
+                        using var activity = SiNanActivities.StartProducer("nacos.push.service")
+                            .Tag("registry.namespace_id", subscription.Namespace)
+                            .Tag("registry.group", subscription.Group)
+                            .Tag("registry.service", subscription.ServiceName);
+
                         using var scope = scopeFactory.CreateScope();
                         var registry = scope.ServiceProvider.GetRequiredService<RegistryService>();
 
@@ -116,6 +128,7 @@ internal sealed class NacosPushHostedService(
                             });
 
                         await DeliverAsync(connection, payload, cancellationToken);
+                        activity.Outcome(true);
                     }
                     catch (Exception exception)
                     {

@@ -1,6 +1,7 @@
 using System.Text.Json;
 using SiNan.Application.Abstractions;
 using SiNan.Domain.Configuration;
+using SiNan.Shared.Diagnostics;
 using SiNan.Shared.Events;
 using SiNan.Shared.Results;
 
@@ -98,7 +99,23 @@ public sealed class ConfigService(
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
-    public async Task<Result<Guid>> CreateApolloScopeAsync(
+    public Task<Result<Guid>> CreateApolloScopeAsync(
+        string appId,
+        string environment,
+        string cluster,
+        string namespaceName,
+        ConfigFormat format,
+        bool isPublic = false,
+        CancellationToken cancellationToken = default) =>
+        SiNanActivities.TraceResultAsync(
+            "config.scope.create",
+            () => CreateApolloScopeCoreAsync(appId, environment, cluster, namespaceName, format, isPublic, cancellationToken),
+            ("config.protocol", "Apollo"),
+            ("config.app_id", appId),
+            ("config.environment", environment),
+            ("config.namespace", namespaceName));
+
+    private async Task<Result<Guid>> CreateApolloScopeCoreAsync(
         string appId,
         string environment,
         string cluster,
@@ -130,7 +147,21 @@ public sealed class ConfigService(
         return Result<Guid>.Success(scope.Id);
     }
 
-    public async Task<Result<Guid>> CreateNacosScopeAsync(
+    public Task<Result<Guid>> CreateNacosScopeAsync(
+        string namespaceId,
+        string group,
+        string dataId,
+        ConfigFormat format,
+        CancellationToken cancellationToken = default) =>
+        SiNanActivities.TraceResultAsync(
+            "config.scope.create",
+            () => CreateNacosScopeCoreAsync(namespaceId, group, dataId, format, cancellationToken),
+            ("config.protocol", "Nacos"),
+            ("config.namespace_id", namespaceId),
+            ("config.group", group),
+            ("config.data_id", dataId));
+
+    private async Task<Result<Guid>> CreateNacosScopeCoreAsync(
         string namespaceId,
         string group,
         string dataId,
@@ -173,7 +204,21 @@ public sealed class ConfigService(
             : Result<ConfigScopeSummary>.Success(ToSummary(scope));
     }
 
-    public async Task<Result<ConfigItemSummary>> UpsertItemAsync(
+    public Task<Result<ConfigItemSummary>> UpsertItemAsync(
+        Guid scopeId,
+        string key,
+        string value,
+        ConfigItemType type,
+        string comment,
+        string updatedBy,
+        CancellationToken cancellationToken = default) =>
+        SiNanActivities.TraceResultAsync(
+            "config.item.upsert",
+            () => UpsertItemCoreAsync(scopeId, key, value, type, comment, updatedBy, cancellationToken),
+            ("config.scope_id", scopeId),
+            ("config.key", key));
+
+    private async Task<Result<ConfigItemSummary>> UpsertItemCoreAsync(
         Guid scopeId,
         string key,
         string value,
@@ -279,7 +324,17 @@ public sealed class ConfigService(
         return items.Select(ToSummary).ToArray();
     }
 
-    public async Task<Result> SetDraftContentAsync(
+    public Task<Result> SetDraftContentAsync(
+        Guid scopeId,
+        string content,
+        CancellationToken cancellationToken = default) =>
+        SiNanActivities.TraceResultAsync(
+            "config.content.set",
+            () => SetDraftContentCoreAsync(scopeId, content, cancellationToken),
+            ("config.scope_id", scopeId),
+            ("config.content_length", content.Length));
+
+    private async Task<Result> SetDraftContentCoreAsync(
         Guid scopeId,
         string content,
         CancellationToken cancellationToken = default)
@@ -301,7 +356,21 @@ public sealed class ConfigService(
         return Result.Success();
     }
 
-    public async Task<Result<ConfigReleaseSummary>> PublishAsync(
+    public Task<Result<ConfigReleaseSummary>> PublishAsync(
+        Guid scopeId,
+        string name,
+        string comment,
+        string publishedBy,
+        string? branchName = null,
+        CancellationToken cancellationToken = default) =>
+        SiNanActivities.TraceResultAsync(
+            "config.publish",
+            () => PublishCoreAsync(scopeId, name, comment, publishedBy, branchName, cancellationToken),
+            ("config.scope_id", scopeId),
+            ("config.branch", branchName),
+            ("config.published_by", publishedBy));
+
+    private async Task<Result<ConfigReleaseSummary>> PublishCoreAsync(
         Guid scopeId,
         string name,
         string comment,
@@ -447,7 +516,19 @@ public sealed class ConfigService(
         return Result<ConfigReleaseSummary>.Success(ToSummary(release));
     }
 
-    public async Task<Result<ConfigReleaseSummary>> RollbackAsync(
+    public Task<Result<ConfigReleaseSummary>> RollbackAsync(
+        Guid scopeId,
+        long targetVersion,
+        string comment,
+        string publishedBy,
+        CancellationToken cancellationToken = default) =>
+        SiNanActivities.TraceResultAsync(
+            "config.rollback",
+            () => RollbackCoreAsync(scopeId, targetVersion, comment, publishedBy, cancellationToken),
+            ("config.scope_id", scopeId),
+            ("config.target_version", targetVersion));
+
+    private async Task<Result<ConfigReleaseSummary>> RollbackCoreAsync(
         Guid scopeId,
         long targetVersion,
         string comment,
@@ -635,7 +716,13 @@ public sealed class ConfigService(
         return Result<ConfigReleaseSummary>.Success(ToSummary(release));
     }
 
-    public async Task<Result> DeleteScopeAsync(Guid scopeId, CancellationToken cancellationToken = default)
+    public Task<Result> DeleteScopeAsync(Guid scopeId, CancellationToken cancellationToken = default) =>
+        SiNanActivities.TraceResultAsync(
+            "config.scope.delete",
+            () => DeleteScopeCoreAsync(scopeId, cancellationToken),
+            ("config.scope_id", scopeId));
+
+    private async Task<Result> DeleteScopeCoreAsync(Guid scopeId, CancellationToken cancellationToken = default)
     {
         var scope = await store.FindScopeAsync(scopeId, cancellationToken);
         if (scope is null)
@@ -682,7 +769,19 @@ public sealed class ConfigService(
         return Result.Success();
     }
 
-    public async Task<Result<NacosConfigView>> GetNacosConfigAsync(
+    public Task<Result<NacosConfigView>> GetNacosConfigAsync(
+        string namespaceId,
+        string group,
+        string dataId,
+        CancellationToken cancellationToken = default) =>
+        SiNanActivities.TraceResultAsync(
+            "config.nacos.get",
+            () => GetNacosConfigCoreAsync(namespaceId, group, dataId, cancellationToken),
+            ("config.namespace_id", namespaceId),
+            ("config.group", group),
+            ("config.data_id", dataId));
+
+    private async Task<Result<NacosConfigView>> GetNacosConfigCoreAsync(
         string namespaceId,
         string group,
         string dataId,
@@ -712,7 +811,23 @@ public sealed class ConfigService(
             release.PublishedAt.ToUnixTimeMilliseconds()));
     }
 
-    public async Task<Result<Guid>> PublishNacosConfigAsync(
+    public Task<Result<Guid>> PublishNacosConfigAsync(
+        string namespaceId,
+        string group,
+        string dataId,
+        string content,
+        string? type,
+        string publishedBy,
+        CancellationToken cancellationToken = default) =>
+        SiNanActivities.TraceResultAsync(
+            "config.nacos.publish",
+            () => PublishNacosConfigCoreAsync(namespaceId, group, dataId, content, type, publishedBy, cancellationToken),
+            ("config.namespace_id", namespaceId),
+            ("config.group", group),
+            ("config.data_id", dataId),
+            ("config.content_length", content.Length));
+
+    private async Task<Result<Guid>> PublishNacosConfigCoreAsync(
         string namespaceId,
         string group,
         string dataId,
@@ -755,7 +870,19 @@ public sealed class ConfigService(
             : Result<Guid>.Failure(publish.Error);
     }
 
-    public async Task<Result> RemoveNacosConfigAsync(
+    public Task<Result> RemoveNacosConfigAsync(
+        string namespaceId,
+        string group,
+        string dataId,
+        CancellationToken cancellationToken = default) =>
+        SiNanActivities.TraceResultAsync(
+            "config.nacos.remove",
+            () => RemoveNacosConfigCoreAsync(namespaceId, group, dataId, cancellationToken),
+            ("config.namespace_id", namespaceId),
+            ("config.group", group),
+            ("config.data_id", dataId));
+
+    private async Task<Result> RemoveNacosConfigCoreAsync(
         string namespaceId,
         string group,
         string dataId,

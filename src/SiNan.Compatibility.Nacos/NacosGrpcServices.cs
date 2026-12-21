@@ -6,6 +6,7 @@ using System.Text.Json;
 using SiNan.Application.Configuration;
 using SiNan.Application.Registry;
 using SiNan.Compatibility.Nacos.Grpc;
+using SiNan.Shared.Diagnostics;
 
 namespace SiNan.Compatibility.Nacos;
 
@@ -21,6 +22,24 @@ public sealed class NacosRequestService(
     NacosClientAuthenticator authenticator) : Request.RequestBase
 {
     public override async Task<Payload> request(Payload payload, ServerCallContext context)
+    {
+        var (type, _, _) = NacosPayloadCodec.Read(payload);
+
+        using var activity = SiNanActivities.StartServer("nacos.request")
+            .Tag("nacos.type", type)
+            .Tag("rpc.system", "grpc")
+            .Tag("rpc.service", "Request")
+            .Tag("rpc.method", "request");
+
+        var response = await HandleAsync(payload, context);
+
+        var failed = response.Metadata?.Type == NacosTypes.ErrorResponse;
+        activity.Outcome(!failed, failed ? "the server returned an error response" : null);
+
+        return response;
+    }
+
+    private async Task<Payload> HandleAsync(Payload payload, ServerCallContext context)
     {
         var (type, body, headers) = NacosPayloadCodec.Read(payload);
         var cancellationToken = context.CancellationToken;
@@ -530,8 +549,13 @@ public sealed class NacosBiStreamService(
                 switch (type)
                 {
                     case NacosTypes.ConnectionSetupRequest:
+                    {
+                        using var setupActivity = SiNanActivities.StartServer("nacos.connection.setup")
+                            .Tag("nacos.type", type);
+
                         if (!authenticator.TryAuthenticate(headers, out var principal))
                         {
+                            setupActivity.Outcome(false, "unauthenticated");
                             await connection.WriteAsync(
                                 NacosPayloadCodec.Create(
                                     NacosTypes.ErrorResponse,
@@ -550,7 +574,10 @@ public sealed class NacosBiStreamService(
                                 NacosTypes.SetupAckRequest,
                                 new { requestId = Guid.NewGuid().ToString("N") }),
                             context.CancellationToken);
+
+                        setupActivity.Outcome(true);
                         break;
+                    }
 
                     case NacosTypes.HealthCheckRequest:
                         await connection.WriteAsync(
