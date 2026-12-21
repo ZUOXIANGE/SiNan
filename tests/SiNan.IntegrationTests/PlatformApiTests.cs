@@ -29,4 +29,17 @@ public class PlatformApiTests(SiNanWebAppFactory factory) : IClassFixture<SiNanW
         Assert.Contains(info.Modules, module => module.Name == "Configuration");
         Assert.Contains(info.Modules, module => module.Name == "Compatibility.Nacos");
     }
+
+    [Fact]
+    public async Task Openapi_document_describes_the_management_api()
+    {
+        using var client = factory.CreateClient();
+
+        var response = await client.GetAsync("/openapi/v1.json");
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        var document = await response.Content.ReadAsStringAsync();
+        Assert.Contains("/api/v1/platform/info", document);
+        Assert.Contains("/api/v1/config/scopes", document);
+    }
 }

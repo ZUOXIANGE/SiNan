@@ -51,6 +51,7 @@ public static class SiNanWebHost
         builder.Services.Configure<AssistantOptions>(builder.Configuration.GetSection(AssistantOptions.SectionName));
         builder.Services.AddHttpClient("assistant");
         builder.Services.AddProblemDetails();
+        builder.Services.AddOpenApi();
         builder.Services.ConfigureHttpJsonOptions(options =>
             options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
         builder.Services.AddGrpc();
@@ -71,6 +72,9 @@ public static class SiNanWebHost
         app.UseAuthorization();
 
         app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false });
+
+        // API documentation: the OpenAPI document is served at /openapi/v1.json.
+        app.MapOpenApi();
         app.MapHealthChecks("/health/ready", new HealthCheckOptions
         {
             Predicate = check => check.Tags.Contains("ready")

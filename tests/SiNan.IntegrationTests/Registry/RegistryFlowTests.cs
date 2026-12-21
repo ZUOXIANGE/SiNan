@@ -132,10 +132,13 @@ public class RegistryFlowTests(PostgresIdentityFactory factory) : IClassFixture<
             await RegisterInstanceAsync(admin, persistentServiceId, "127.0.0.1", 1, ephemeral: false);
 
             // Persistent instances start unhealthy until the active probe succeeds.
+            // The unreachable port can never become healthy, so it is the stable
+            // assertion; the reachable one may already have been probed by the
+            // time this test reads the discovery result.
             var initial = await GetDiscoveryAsync(admin, persistentServiceId);
-            Assert.All(
-                initial.GetProperty("instances").EnumerateArray(),
-                instance => Assert.False(instance.GetProperty("healthy").GetBoolean()));
+            var initialUnreachable = initial.GetProperty("instances").EnumerateArray()
+                .Single(instance => instance.GetProperty("port").GetInt32() == 1);
+            Assert.False(initialUnreachable.GetProperty("healthy").GetBoolean());
 
             var deadline = DateTimeOffset.UtcNow.AddSeconds(15);
             JsonElement? probed = null;
