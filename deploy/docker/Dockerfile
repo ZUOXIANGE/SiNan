@@ -19,6 +19,12 @@ FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS webapi
 WORKDIR /app
 COPY --from=build /app/webapi ./
 
+# The compose health check needs an HTTP client; the base image ships neither
+# curl nor wget. Kubelet probes the endpoint directly and does not need it.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends curl \
+ && rm -rf /var/lib/apt/lists/*
+
 # Run as a non root user; the image ships with the `app` account.
 USER app
 ENV ASPNETCORE_URLS=http://+:8080 \
