@@ -6,6 +6,7 @@ using SiNan.Application.Abstractions;
 using SiNan.Infrastructure.Caching;
 using SiNan.Infrastructure.HealthChecks;
 using SiNan.Infrastructure.Messaging;
+using SiNan.Infrastructure.Node;
 using SiNan.Infrastructure.Options;
 using SiNan.Infrastructure.Outbox;
 using SiNan.Infrastructure.Persistence;
@@ -32,6 +33,9 @@ public static class ServiceCollectionExtensions
 
         services.AddSingleton<IPasswordHasher, Pbkdf2PasswordHasher>();
         services.AddSingleton<ITokenIssuer, JwtTokenIssuer>();
+        services.AddSingleton<INodeIdentity, NodeIdentity>();
+        services.AddSingleton<IConfigCache, InMemoryConfigCache>();
+        services.AddSingleton<IConfigChangeNotifier, InMemoryConfigChangeNotifier>();
 
         var options = configuration.GetSection(InfrastructureOptions.SectionName).Get<InfrastructureOptions>()
                       ?? new InfrastructureOptions();
@@ -46,6 +50,7 @@ public static class ServiceCollectionExtensions
             services.AddScoped<IAccessKeyStore, AccessKeyStore>();
             services.AddScoped<IGrantStore, GrantStore>();
             services.AddScoped<IAuditStore, AuditStore>();
+            services.AddScoped<IConfigStore, ConfigStore>();
         }
         else
         {
@@ -55,6 +60,7 @@ public static class ServiceCollectionExtensions
             services.AddScoped<IAccessKeyStore, DisabledAccessKeyStore>();
             services.AddScoped<IGrantStore, DisabledGrantStore>();
             services.AddScoped<IAuditStore, DisabledAuditStore>();
+            services.AddScoped<IConfigStore, DisabledConfigStore>();
         }
 
         if (options.Redis.Enabled)
@@ -63,6 +69,7 @@ public static class ServiceCollectionExtensions
             services.AddSingleton<IConnectionMultiplexer>(provider =>
                 provider.GetRequiredService<RedisConnectionProvider>().GetConnectionAsync().GetAwaiter().GetResult());
             services.AddSingleton<IEventBus, RedisEventBus>();
+            services.AddHostedService<ConfigurationEventSubscriberHostedService>();
         }
         else
         {

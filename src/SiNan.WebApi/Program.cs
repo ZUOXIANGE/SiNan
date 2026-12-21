@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Serilog;
+using System.Text.Json.Serialization;
 using SiNan.Infrastructure.DependencyInjection;
 using SiNan.Infrastructure.Persistence;
 using SiNan.Observability;
@@ -29,6 +30,8 @@ builder.Services.AddSiNanAuthentication(builder.Configuration);
 builder.Services.AddHealthChecks().AddSiNanInfrastructureHealthChecks(builder.Configuration);
 builder.Services.AddValidatorsFromAssemblies([typeof(Program).Assembly]);
 builder.Services.AddProblemDetails();
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 var app = builder.Build();
 
@@ -56,6 +59,7 @@ app.MapAuthEndpoints();
 app.MapIdentityEndpoints();
 app.MapGovernanceEndpoints();
 app.MapAuditEndpoints();
+app.MapConfigurationEndpoints();
 
 app.Run();
 

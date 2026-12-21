@@ -1,0 +1,159 @@
+using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+using SiNan.Application.Abstractions;
+using SiNan.Domain.Configuration;
+
+namespace SiNan.Infrastructure.Persistence.Stores;
+
+internal sealed class ConfigStore(SiNanDbContext dbContext) : IConfigStore
+{
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+
+    public Task<ConfigScope?> FindScopeAsync(Guid id, CancellationToken cancellationToken = default) =>
+        dbContext.ConfigScopes.FirstOrDefaultAsync(scope => scope.Id == id, cancellationToken);
+
+    public Task<ConfigScope?> FindApolloScopeAsync(
+        string appId,
+        string environment,
+        string cluster,
+        string namespaceName,
+        CancellationToken cancellationToken = default) =>
+        dbContext.ConfigScopes.FirstOrDefaultAsync(
+            scope => scope.Protocol == ConfigProtocol.Apollo
+                     && scope.AppId == appId
+                     && scope.Environment == environment
+                     && scope.Cluster == cluster
+                     && scope.NamespaceName == namespaceName,
+            cancellationToken);
+
+    public Task<ConfigScope?> FindNacosScopeAsync(
+        string namespaceId,
+        string group,
+        string dataId,
+        CancellationToken cancellationToken = default) =>
+        dbContext.ConfigScopes.FirstOrDefaultAsync(
+            scope => scope.Protocol == ConfigProtocol.Nacos
+                     && scope.NamespaceId == namespaceId
+                     && scope.Group == group
+                     && scope.DataId == dataId,
+            cancellationToken);
+
+    public async Task<IReadOnlyList<ConfigScope>> ListScopesAsync(CancellationToken cancellationToken = default) =>
+        await dbContext.ConfigScopes.OrderBy(scope => scope.CreatedAt).ToListAsync(cancellationToken);
+
+    public async Task AddScopeAsync(ConfigScope scope, CancellationToken cancellationToken = default) =>
+        await dbContext.ConfigScopes.AddAsync(scope, cancellationToken);
+
+    public async Task<IReadOnlyList<ConfigItem>> ListItemsAsync(Guid scopeId, CancellationToken cancellationToken = default) =>
+        await dbContext.ConfigItems
+            .Where(item => item.ScopeId == scopeId)
+            .OrderBy(item => item.LineNumber)
+            .ThenBy(item => item.Key)
+            .ToListAsync(cancellationToken);
+
+    public Task<ConfigItem?> FindItemAsync(Guid scopeId, string key, CancellationToken cancellationToken = default) =>
+        dbContext.ConfigItems.FirstOrDefaultAsync(item => item.ScopeId == scopeId && item.Key == key, cancellationToken);
+
+    public async Task AddItemAsync(ConfigItem item, CancellationToken cancellationToken = default) =>
+        await dbContext.ConfigItems.AddAsync(item, cancellationToken);
+
+    public Task RemoveItemAsync(ConfigItem item, CancellationToken cancellationToken = default)
+    {
+        dbContext.ConfigItems.Remove(item);
+        return Task.CompletedTask;
+    }
+
+    public async Task AddVersionAsync(ConfigVersion version, CancellationToken cancellationToken = default)
+    {
+        await dbContext.ConfigVersions.AddAsync(version, cancellationToken);
+        dbContext.Entry(version).Property("ItemsJson").CurrentValue = JsonSerializer.Serialize(version.Items, Json);
+    }
+
+    public async Task<IReadOnlyList<ConfigVersion>> ListVersionsAsync(Guid scopeId, CancellationToken cancellationToken = default)
+    {
+        var versions = await dbContext.ConfigVersions
+            .Where(version => version.ScopeId == scopeId)
+            .OrderByDescending(version => version.Version)
+            .ToListAsync(cancellationToken);
+
+        foreach (var version in versions)
+        {
+            Hydrate(version);
+        }
+
+        return versions;
+    }
+
+    public async Task<ConfigVersion?> FindVersionAsync(Guid scopeId, long version, CancellationToken cancellationToken = default)
+    {
+        var found = await dbContext.ConfigVersions
+            .FirstOrDefaultAsync(item => item.ScopeId == scopeId && item.Version == version, cancellationToken);
+
+        if (found is not null)
+        {
+            Hydrate(found);
+        }
+
+        return found;
+    }
+
+    public async Task AddReleaseAsync(ConfigRelease release, CancellationToken cancellationToken = default) =>
+        await dbContext.ConfigReleases.AddAsync(release, cancellationToken);
+
+    public Task<ConfigRelease?> FindLatestReleaseAsync(Guid scopeId, CancellationToken cancellationToken = default) =>
+        dbContext.ConfigReleases
+            .Where(release => release.ScopeId == scopeId && !release.IsAbandoned)
+            .OrderByDescending(release => release.Version)
+            .FirstOrDefaultAsync(cancellationToken);
+
+    public Task<ConfigRelease?> FindReleaseByKeyAsync(
+        Guid scopeId,
+        string releaseKey,
+        CancellationToken cancellationToken = default) =>
+        dbContext.ConfigReleases.FirstOrDefaultAsync(
+            release => release.ScopeId == scopeId && release.ReleaseKey == releaseKey,
+            cancellationToken);
+
+    public async Task<IReadOnlyList<ConfigRelease>> ListReleasesAsync(Guid scopeId, CancellationToken cancellationToken = default) =>
+        await dbContext.ConfigReleases
+            .Where(release => release.ScopeId == scopeId)
+            .OrderByDescending(release => release.Version)
+            .ToListAsync(cancellationToken);
+
+    public async Task AddHistoryAsync(ConfigReleaseHistory history, CancellationToken cancellationToken = default) =>
+        await dbContext.ConfigReleaseHistory.AddAsync(history, cancellationToken);
+
+    public async Task<IReadOnlyList<ConfigReleaseHistory>> ListHistoryAsync(
+        Guid scopeId,
+        CancellationToken cancellationToken = default) =>
+        await dbContext.ConfigReleaseHistory
+            .Where(history => history.ScopeId == scopeId)
+            .OrderByDescending(history => history.OccurredAt)
+            .ToListAsync(cancellationToken);
+
+    public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            return await dbContext.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateConcurrencyException exception)
+        {
+            throw new ConcurrencyConflictException("The configuration scope was modified concurrently.", exception);
+        }
+    }
+
+    private void Hydrate(ConfigVersion version)
+    {
+        var itemsJson = dbContext.Entry(version).Property("ItemsJson").CurrentValue as string;
+
+        if (string.IsNullOrWhiteSpace(itemsJson))
+        {
+            version.RestoreItems([]);
+            return;
+        }
+
+        var items = JsonSerializer.Deserialize<ConfigVersionItem[]>(itemsJson, Json) ?? [];
+        version.RestoreItems(items);
+    }
+}

@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-**Phase 2（Identity 与 Governance）已完成**；Phase 0 与 Phase 1 已交付并提交。
+**Phase 3（Configuration 领域）已完成**；Phase 0、Phase 1 与 Phase 2 已交付并提交。
 
 ## 已交付（Phase 0）
 
@@ -81,10 +81,30 @@ ADR-0001 ~ ADR-0010（模块化单体、协议隔离、存储策略、Nacos/Apol
 2. **未授权请求被拒绝**：未认证返回 401，权限不足返回 403。
 3. **管理操作能够被审计**：审计包含 bootstrap、login、用户创建、角色分配以及被拒绝的请求。
 
+## Phase 3 已交付
+
+| 项 | 内容 |
+| --- | --- |
+| 领域模型 | `ConfigScope`（协议判别 + Apollo/Nacos 原样坐标）、`ConfigItem`、`ConfigVersion`、`ConfigRelease`、`ConfigReleaseHistory` |
+| 应用层 | `ConfigService`（作用域、条目、草稿内容、发布、回滚、历史、缓存）、`IConfigChangeNotifier`、`IConfigCache`、`IConfigStore` |
+| 基础设施 | `config` schema 五张表与迁移、`xmin` 乐观并发、进程内通知器与缓存、跨节点配置事件订阅（Redis） |
+| 管理 API | `/api/v1/config/scopes/**`（作用域、条目、内容、发布、回滚、发布列表、历史），按 `config:view/edit/publish/rollback/delete` 与资源授权强制 |
+| 测试 | 单元 39、架构 6、集成 7（含 4 个基于真实 PostgreSQL 的配置流程），全部通过 |
+| 文档 | ADR-0014 |
+
+验收结果（设计文档 Phase 3）：
+
+1. **配置 CRUD**：作用域创建（重复返回 409）、条目增删改、草稿内容设置。
+2. **版本管理**：每次发布生成不可变版本，版本号单调递增。
+3. **发布和回滚**：发布生成 Release 与历史；回滚生成指向历史版本的新发布并记录 `Rollback`。
+4. **事件通知**：发布写入 Outbox 事件（`configuration.published`）并即时通知进程内订阅者；跨节点通过 Redis 事件通道转发。
+5. **数据持久化**：真实 PostgreSQL 19，迁移已应用（`config` schema）。
+6. **并发访问**：两个并发更新同一作用域时，后者返回并发冲突（`xmin` 乐观并发）。
+
 ## 未开始
 
-Phase 3–9 未开始（Configuration 领域、Apollo 兼容、Registry 领域、Nacos 兼容、Web Portal、Cloud Native、MCP/AI）。
+Phase 4–9 未开始（Apollo 兼容、Registry 领域、Nacos 兼容、Web Portal、Cloud Native、MCP/AI）。
 
 ## 下一步
 
-进入 Phase 3（Configuration 领域），见 `docs/project/implementation-plan.md`。
+进入 Phase 4（Apollo 兼容），见 `docs/project/implementation-plan.md`。

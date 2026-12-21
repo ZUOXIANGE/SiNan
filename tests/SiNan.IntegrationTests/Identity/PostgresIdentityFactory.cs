@@ -50,6 +50,9 @@ public sealed class PostgresIdentityFactory : IAsyncLifetime
     public HttpClient CreateClient() =>
         _factory?.CreateClient() ?? throw new InvalidOperationException("PostgreSQL is not configured for tests.");
 
+    public IServiceProvider Services =>
+        _factory?.Services ?? throw new InvalidOperationException("PostgreSQL is not configured for tests.");
+
     public async Task DisposeAsync()
     {
         _factory?.Dispose();

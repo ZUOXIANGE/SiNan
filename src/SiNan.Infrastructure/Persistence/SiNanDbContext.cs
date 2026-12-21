@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using SiNan.Domain.Audit;
+using SiNan.Domain.Configuration;
 using SiNan.Domain.Governance;
 using SiNan.Domain.Identity;
 using SiNan.Infrastructure.Persistence.Entities;
@@ -20,6 +21,8 @@ public sealed class SiNanDbContext(DbContextOptions<SiNanDbContext> options) : D
 
     public const string AuditSchema = "audit";
 
+    public const string ConfigurationSchema = "config";
+
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
 
     public DbSet<User> Users => Set<User>();
@@ -35,6 +38,16 @@ public sealed class SiNanDbContext(DbContextOptions<SiNanDbContext> options) : D
     public DbSet<ResourceGrant> ResourceGrants => Set<ResourceGrant>();
 
     public DbSet<AuditEntry> AuditEntries => Set<AuditEntry>();
+
+    public DbSet<ConfigScope> ConfigScopes => Set<ConfigScope>();
+
+    public DbSet<ConfigItem> ConfigItems => Set<ConfigItem>();
+
+    public DbSet<ConfigVersion> ConfigVersions => Set<ConfigVersion>();
+
+    public DbSet<ConfigRelease> ConfigReleases => Set<ConfigRelease>();
+
+    public DbSet<ConfigReleaseHistory> ConfigReleaseHistory => Set<ConfigReleaseHistory>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

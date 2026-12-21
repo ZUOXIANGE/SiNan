@@ -16,7 +16,7 @@ partial class SiNanDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261221064845_IdentityGovernanceAudit";
+    public override string LastMigrationId => "20261221070145_ConfigurationDomain";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -101,6 +101,280 @@ partial class SiNanDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("ResourceType", "ResourceId");
 
                 b.ToTable("audit_entries", "audit");
+            });
+
+        modelBuilder.Entity("SiNan.Domain.Configuration.ConfigItem", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Comment")
+                    .IsRequired()
+                    .HasMaxLength(1024)
+                    .HasColumnType("character varying(1024)");
+
+                b.Property<string>("Key")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("character varying(128)");
+
+                b.Property<int>("LineNumber")
+                    .HasColumnType("integer");
+
+                b.Property<Guid>("ScopeId")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Type")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("character varying(16)");
+
+                b.Property<DateTimeOffset>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("UpdatedBy")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
+
+                b.Property<string>("Value")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ScopeId", "Key")
+                    .IsUnique();
+
+                b.ToTable("items", "config");
+            });
+
+        modelBuilder.Entity("SiNan.Domain.Configuration.ConfigRelease", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Comment")
+                    .IsRequired()
+                    .HasMaxLength(1024)
+                    .HasColumnType("character varying(1024)");
+
+                b.Property<string>("ConfigurationsJson")
+                    .HasColumnType("jsonb");
+
+                b.Property<string>("Content")
+                    .HasColumnType("text");
+
+                b.Property<bool>("IsAbandoned")
+                    .HasColumnType("boolean");
+
+                b.Property<string>("Md5")
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("character varying(128)");
+
+                b.Property<DateTimeOffset>("PublishedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("PublishedBy")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
+
+                b.Property<string>("ReleaseKey")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("character varying(256)");
+
+                b.Property<Guid>("ScopeId")
+                    .HasColumnType("uuid");
+
+                b.Property<long>("Version")
+                    .HasColumnType("bigint");
+
+                b.Property<Guid>("VersionId")
+                    .HasColumnType("uuid");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ReleaseKey")
+                    .IsUnique();
+
+                b.HasIndex("ScopeId", "Version");
+
+                b.ToTable("releases", "config");
+            });
+
+        modelBuilder.Entity("SiNan.Domain.Configuration.ConfigReleaseHistory", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<DateTimeOffset>("OccurredAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("Operation")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("character varying(32)");
+
+                b.Property<string>("OperationContext")
+                    .IsRequired()
+                    .HasColumnType("jsonb");
+
+                b.Property<string>("Operator")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
+
+                b.Property<Guid?>("PreviousReleaseId")
+                    .HasColumnType("uuid");
+
+                b.Property<Guid>("ReleaseId")
+                    .HasColumnType("uuid");
+
+                b.Property<Guid>("ScopeId")
+                    .HasColumnType("uuid");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ScopeId", "OccurredAt");
+
+                b.ToTable("release_history", "config");
+            });
+
+        modelBuilder.Entity("SiNan.Domain.Configuration.ConfigScope", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<string>("AppId")
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
+
+                b.Property<string>("Cluster")
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
+
+                b.Property<DateTimeOffset>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("DataId")
+                    .HasMaxLength(256)
+                    .HasColumnType("character varying(256)");
+
+                b.Property<string>("DraftContent")
+                    .HasColumnType("text");
+
+                b.Property<string>("Environment")
+                    .HasMaxLength(32)
+                    .HasColumnType("character varying(32)");
+
+                b.Property<string>("Format")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("character varying(16)");
+
+                b.Property<string>("Group")
+                    .HasMaxLength(128)
+                    .HasColumnType("character varying(128)");
+
+                b.Property<long>("LatestVersion")
+                    .HasColumnType("bigint");
+
+                b.Property<string>("NamespaceId")
+                    .HasMaxLength(128)
+                    .HasColumnType("character varying(128)");
+
+                b.Property<string>("NamespaceName")
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
+
+                b.Property<string>("Protocol")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("character varying(16)");
+
+                b.Property<uint>("RowVersion")
+                    .IsConcurrencyToken()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("xid")
+                    .HasColumnName("xmin");
+
+                b.Property<DateTimeOffset>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("Id");
+
+                b.HasIndex("NamespaceId", "Group", "DataId")
+                    .IsUnique()
+                    .HasFilter("\"Protocol\" = 'Nacos'");
+
+                b.HasIndex("AppId", "Environment", "Cluster", "NamespaceName")
+                    .IsUnique()
+                    .HasFilter("\"Protocol\" = 'Apollo'");
+
+                b.ToTable("scopes", "config");
+            });
+
+        modelBuilder.Entity("SiNan.Domain.Configuration.ConfigVersion", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Comment")
+                    .IsRequired()
+                    .HasMaxLength(1024)
+                    .HasColumnType("character varying(1024)");
+
+                b.Property<string>("Content")
+                    .HasColumnType("text");
+
+                b.Property<DateTimeOffset>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("CreatedBy")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
+
+                b.Property<string>("Format")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("character varying(16)");
+
+                b.Property<string>("ItemsJson")
+                    .HasColumnType("jsonb");
+
+                b.Property<string>("Md5")
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
+
+                b.Property<Guid>("ScopeId")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Tag")
+                    .HasMaxLength(128)
+                    .HasColumnType("character varying(128)");
+
+                b.Property<long>("Version")
+                    .HasColumnType("bigint");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ScopeId", "Version")
+                    .IsUnique();
+
+                b.ToTable("versions", "config");
             });
 
         modelBuilder.Entity("SiNan.Domain.Governance.ResourceGrant", b =>
