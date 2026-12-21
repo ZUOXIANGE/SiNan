@@ -24,6 +24,7 @@ internal sealed class ConfigScopeConfiguration : IEntityTypeConfiguration<Config
         builder.Property(scope => scope.Group).HasMaxLength(128);
         builder.Property(scope => scope.DataId).HasMaxLength(256);
         builder.Property(scope => scope.DraftContent).HasColumnType("text");
+        builder.Property(scope => scope.IsPublic).HasDefaultValue(false);
 
         builder.HasIndex(scope => new { scope.AppId, scope.Environment, scope.Cluster, scope.NamespaceName })
             .IsUnique()
@@ -97,6 +98,7 @@ internal sealed class ConfigReleaseConfiguration : IEntityTypeConfiguration<Conf
         builder.Property(release => release.Content).HasColumnType("text");
         builder.Property(release => release.Md5).HasMaxLength(64);
         builder.Property(release => release.PublishedBy).HasMaxLength(64);
+        builder.Property(release => release.BranchName).HasMaxLength(64);
 
         builder.HasIndex(release => release.ReleaseKey).IsUnique();
         builder.HasIndex(release => new { release.ScopeId, release.Version });
@@ -116,5 +118,22 @@ internal sealed class ConfigReleaseHistoryConfiguration : IEntityTypeConfigurati
         builder.Property(history => history.Operator).HasMaxLength(64);
 
         builder.HasIndex(history => new { history.ScopeId, history.OccurredAt });
+    }
+}
+
+internal sealed class ConfigGrayRuleConfiguration : IEntityTypeConfiguration<ConfigGrayRule>
+{
+    public void Configure(EntityTypeBuilder<ConfigGrayRule> builder)
+    {
+        builder.ToTable("gray_rules", SiNanDbContext.ConfigurationSchema);
+
+        builder.HasKey(rule => rule.Id);
+
+        builder.Property(rule => rule.BranchName).HasMaxLength(64).IsRequired();
+        builder.Property(rule => rule.RulesJson).HasColumnType("jsonb");
+        builder.Property(rule => rule.BranchStatus).HasConversion<string>().HasMaxLength(16).IsRequired();
+        builder.Property(rule => rule.UpdatedBy).HasMaxLength(64);
+
+        builder.HasIndex(rule => new { rule.ScopeId, rule.BranchName }).IsUnique();
     }
 }

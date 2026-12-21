@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-**Phase 3（Configuration 领域）已完成**；Phase 0、Phase 1 与 Phase 2 已交付并提交。
+**Phase 4（Apollo 兼容）已完成**；Phase 0–3 已交付并提交。
 
 ## 已交付（Phase 0）
 
@@ -101,10 +101,27 @@ ADR-0001 ~ ADR-0010（模块化单体、协议隔离、存储策略、Nacos/Apol
 5. **数据持久化**：真实 PostgreSQL 19，迁移已应用（`config` schema）。
 6. **并发访问**：两个并发更新同一作用域时，后者返回并发冲突（`xmin` 乐观并发）。
 
+## Phase 4 已交付
+
+| 项 | 内容 |
+| --- | --- |
+| 客户端端点 | `/services/config`（Meta）、`/configs/{appId}/{cluster}/{namespace}`、`/notifications/v2`、`/notifications`（v1），均提供 `/apollo/{env}` 前缀与默认环境根路径 |
+| 语义实现 | 集群回退链、公共 namespace 解析与合并、灰度分支与规则（IP/label OR）、`releaseKey` 304、未知命名空间 404、先注册后检查的长轮询（1..90s 钳制） |
+| 管理兼容子集 | apps、namespaces、items、releases（发布含灰度分支、latest、all、histories）、`PUT /releases/{id}/rollback`、branches（创建/列表/规则/放弃） |
+| 领域扩展 | `ConfigScope.IsPublic`、`ConfigRelease.BranchName`、`ConfigGrayRule`（分支状态与规则匹配），迁移已应用 |
+| 测试 | 单元 47、架构 6、集成 15（含 5 个 Apollo 协议测试与 3 个官方 SDK 测试），全部通过 |
+| 文档 | ADR-0015、Apollo 兼容性矩阵更新 |
+
+验收结果（设计文档 Phase 4）：
+
+1. **官方 SDK 无需修改即可接入**：`Com.Ctrip.Framework.Apollo` 3.0.0 通过 ConfigServer 与 MetaServer 两种方式成功加载配置。
+2. **核心功能通过集成测试**：发布后长轮询推送、回滚、按 label 命中灰度、集群回退、公共 namespace、304/404/400 语义。
+3. **兼容性报告完整**：`docs/compatibility/apollo-compatibility-matrix.md` 标注已实测、部分支持、未实现与有意差异。
+
 ## 未开始
 
-Phase 4–9 未开始（Apollo 兼容、Registry 领域、Nacos 兼容、Web Portal、Cloud Native、MCP/AI）。
+Phase 5–9 未开始（Registry 领域、Nacos 兼容、Web Portal、Cloud Native、MCP/AI）。
 
 ## 下一步
 
-进入 Phase 4（Apollo 兼容），见 `docs/project/implementation-plan.md`。
+进入 Phase 5（Registry 领域），见 `docs/project/implementation-plan.md`。

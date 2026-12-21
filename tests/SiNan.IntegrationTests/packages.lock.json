@@ -2,6 +2,23 @@
   "version": 2,
   "dependencies": {
     "net11.0": {
+      "Com.Ctrip.Framework.Apollo": {
+        "type": "Direct",
+        "requested": "[3.0.0, )",
+        "resolved": "3.0.0",
+        "contentHash": "XgO0YEL8TRk4fImQOmJtGenM1ZnLKtdAL5J0fttwZKSZnHObNu9wOJIxEN2dRPMg0LhaQ/MrlcvyBB4XcFgScQ=="
+      },
+      "Com.Ctrip.Framework.Apollo.Configuration": {
+        "type": "Direct",
+        "requested": "[3.0.0, )",
+        "resolved": "3.0.0",
+        "contentHash": "3E8hs7yTOQsvQlxKNLSz2YufUVfSgWnCZ7ybCtV2vnF6iukpT7Fo6EVSR5mQ/PADXkpWqRuOGEmPDX5hhtsYdQ==",
+        "dependencies": {
+          "Com.Ctrip.Framework.Apollo": "3.0.0",
+          "Microsoft.Extensions.Configuration": "8.0.0",
+          "Microsoft.Extensions.Configuration.Binder": "8.0.0"
+        }
+      },
       "Microsoft.AspNetCore.Mvc.Testing": {
         "type": "Direct",
         "requested": "[11.0.1, )",

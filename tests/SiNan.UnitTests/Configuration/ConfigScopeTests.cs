@@ -24,7 +24,10 @@ public class ConfigScopeTests
         Assert.Equal("orders+shanghai+application", scope.NotificationKey);
         Assert.Equal(
             ["orders+shanghai+application", "orders+default+application"],
-            scope.GetWatchKeys().ToArray());
+            scope.GetApolloWatchKeys().ToArray());
+        Assert.Equal(
+            ["apollo:PRO:orders+shanghai+application", "apollo:PRO:orders+default+application"],
+            scope.GetNotificationKeys().ToArray());
         Assert.Equal((ResourceType.App, "orders"), scope.GetAuthorizationResource());
     }
 
@@ -41,7 +44,7 @@ public class ConfigScopeTests
             Now);
 
         Assert.Equal(ConfigScope.DefaultCluster, scope.Cluster);
-        Assert.Equal(["orders+default+application"], scope.GetWatchKeys().ToArray());
+        Assert.Equal(["orders+default+application"], scope.GetApolloWatchKeys().ToArray());
     }
 
     [Fact]
@@ -58,7 +61,8 @@ public class ConfigScopeTests
         Assert.Equal(ConfigScope.PublicNamespaceId, scope.NamespaceId);
         Assert.Equal(ConfigScope.DefaultGroup, scope.Group);
         Assert.Equal("app.yaml+DEFAULT_GROUP+public", scope.NotificationKey);
-        Assert.Equal(["app.yaml+DEFAULT_GROUP+public"], scope.GetWatchKeys().ToArray());
+        Assert.Equal(["app.yaml+DEFAULT_GROUP+public"], scope.GetApolloWatchKeys().ToArray());
+        Assert.Equal(["app.yaml+DEFAULT_GROUP+public"], scope.GetNotificationKeys().ToArray());
         Assert.Equal((ResourceType.Namespace, ConfigScope.PublicNamespaceId), scope.GetAuthorizationResource());
     }
 

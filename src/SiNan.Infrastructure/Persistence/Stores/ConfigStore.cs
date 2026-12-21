@@ -23,7 +23,24 @@ internal sealed class ConfigStore(SiNanDbContext dbContext) : IConfigStore
                      && scope.AppId == appId
                      && scope.Environment == environment
                      && scope.Cluster == cluster
-                     && scope.NamespaceName == namespaceName,
+                     && scope.NamespaceName != null
+                     && scope.NamespaceName.ToLower() == namespaceName.ToLower(),
+            cancellationToken);
+
+    public Task<ConfigScope?> FindPublicApolloScopeAsync(
+        string environment,
+        string cluster,
+        string namespaceName,
+        string excludeAppId,
+        CancellationToken cancellationToken = default) =>
+        dbContext.ConfigScopes.FirstOrDefaultAsync(
+            scope => scope.Protocol == ConfigProtocol.Apollo
+                     && scope.IsPublic
+                     && scope.Environment == environment
+                     && scope.Cluster == cluster
+                     && scope.NamespaceName != null
+                     && scope.NamespaceName.ToLower() == namespaceName.ToLower()
+                     && scope.AppId != excludeAppId,
             cancellationToken);
 
     public Task<ConfigScope?> FindNacosScopeAsync(
@@ -53,6 +70,9 @@ internal sealed class ConfigStore(SiNanDbContext dbContext) : IConfigStore
 
     public Task<ConfigItem?> FindItemAsync(Guid scopeId, string key, CancellationToken cancellationToken = default) =>
         dbContext.ConfigItems.FirstOrDefaultAsync(item => item.ScopeId == scopeId && item.Key == key, cancellationToken);
+
+    public Task<ConfigItem?> FindItemByIdAsync(Guid itemId, CancellationToken cancellationToken = default) =>
+        dbContext.ConfigItems.FirstOrDefaultAsync(item => item.Id == itemId, cancellationToken);
 
     public async Task AddItemAsync(ConfigItem item, CancellationToken cancellationToken = default) =>
         await dbContext.ConfigItems.AddAsync(item, cancellationToken);
@@ -102,7 +122,16 @@ internal sealed class ConfigStore(SiNanDbContext dbContext) : IConfigStore
 
     public Task<ConfigRelease?> FindLatestReleaseAsync(Guid scopeId, CancellationToken cancellationToken = default) =>
         dbContext.ConfigReleases
-            .Where(release => release.ScopeId == scopeId && !release.IsAbandoned)
+            .Where(release => release.ScopeId == scopeId && !release.IsAbandoned && release.BranchName == null)
+            .OrderByDescending(release => release.Version)
+            .FirstOrDefaultAsync(cancellationToken);
+
+    public Task<ConfigRelease?> FindLatestBranchReleaseAsync(
+        Guid scopeId,
+        string branchName,
+        CancellationToken cancellationToken = default) =>
+        dbContext.ConfigReleases
+            .Where(release => release.ScopeId == scopeId && !release.IsAbandoned && release.BranchName == branchName)
             .OrderByDescending(release => release.Version)
             .FirstOrDefaultAsync(cancellationToken);
 
@@ -113,6 +142,9 @@ internal sealed class ConfigStore(SiNanDbContext dbContext) : IConfigStore
         dbContext.ConfigReleases.FirstOrDefaultAsync(
             release => release.ScopeId == scopeId && release.ReleaseKey == releaseKey,
             cancellationToken);
+
+    public Task<ConfigRelease?> FindReleaseByIdAsync(Guid releaseId, CancellationToken cancellationToken = default) =>
+        dbContext.ConfigReleases.FirstOrDefaultAsync(release => release.Id == releaseId, cancellationToken);
 
     public async Task<IReadOnlyList<ConfigRelease>> ListReleasesAsync(Guid scopeId, CancellationToken cancellationToken = default) =>
         await dbContext.ConfigReleases
@@ -130,6 +162,25 @@ internal sealed class ConfigStore(SiNanDbContext dbContext) : IConfigStore
             .Where(history => history.ScopeId == scopeId)
             .OrderByDescending(history => history.OccurredAt)
             .ToListAsync(cancellationToken);
+
+    public Task<ConfigGrayRule?> FindGrayRuleAsync(
+        Guid scopeId,
+        string branchName,
+        CancellationToken cancellationToken = default) =>
+        dbContext.ConfigGrayRules.FirstOrDefaultAsync(
+            rule => rule.ScopeId == scopeId && rule.BranchName == branchName,
+            cancellationToken);
+
+    public async Task<IReadOnlyList<ConfigGrayRule>> ListGrayRulesAsync(
+        Guid scopeId,
+        CancellationToken cancellationToken = default) =>
+        await dbContext.ConfigGrayRules
+            .Where(rule => rule.ScopeId == scopeId)
+            .OrderBy(rule => rule.BranchName)
+            .ToListAsync(cancellationToken);
+
+    public async Task AddGrayRuleAsync(ConfigGrayRule rule, CancellationToken cancellationToken = default) =>
+        await dbContext.ConfigGrayRules.AddAsync(rule, cancellationToken);
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {

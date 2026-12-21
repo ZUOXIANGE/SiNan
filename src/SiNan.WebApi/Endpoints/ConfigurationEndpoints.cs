@@ -16,7 +16,8 @@ public sealed record CreateApolloScopeRequest(
     string Environment,
     string? Cluster,
     string Namespace,
-    ConfigFormat Format);
+    ConfigFormat Format,
+    bool IsPublic = false);
 
 public sealed record CreateNacosScopeRequest(string? NamespaceId, string? Group, string DataId, ConfigFormat Format);
 
@@ -24,7 +25,11 @@ public sealed record UpsertItemRequest(string Value, ConfigItemType Type, string
 
 public sealed record SetContentRequest(string Content);
 
-public sealed record PublishRequest(string? Name, string? Comment);
+public sealed record PublishRequest(string? Name, string? Comment, string? BranchName = null);
+
+public sealed record GrayRuleRequest(string BranchName, IReadOnlyList<GrayReleaseRuleItem> Rules);
+
+public sealed record UpdateGrayRuleRequest(IReadOnlyList<GrayReleaseRuleItem> Rules);
 
 public sealed record RollbackRequest(long TargetVersion, string? Comment);
 
@@ -50,6 +55,7 @@ public static class ConfigurationEndpoints
                     request.Cluster ?? ConfigScope.DefaultCluster,
                     request.Namespace,
                     request.Format,
+                    request.IsPublic,
                     cancellationToken);
 
                 return result.ToHttpResult(scopeId => Results.Created($"/api/v1/config/scopes/{scopeId}", new { scopeId }));
@@ -151,6 +157,7 @@ public static class ConfigurationEndpoints
                     request.Name ?? string.Empty,
                     request.Comment ?? string.Empty,
                     currentUser.Username ?? "unknown",
+                    request.BranchName,
                     cancellationToken);
 
                 return result.ToHttpResult(Results.Ok);
@@ -203,6 +210,85 @@ public static class ConfigurationEndpoints
                 Results.Ok(await configuration.ListHistoryAsync(id, cancellationToken)))
             .WithAudit("config.history.list", "config_release")
             .RequireConfigPermission(PermissionCodes.ConfigView, GrantAction.View);
+
+        group.MapPost("/{id:guid}/branches", async (
+                Guid id,
+                GrayRuleRequest request,
+                ConfigService configuration,
+                ICurrentUser currentUser,
+                CancellationToken cancellationToken) =>
+            {
+                var result = await configuration.CreateBranchAsync(
+                    id,
+                    request.BranchName,
+                    request.Rules,
+                    currentUser.Username ?? "unknown",
+                    cancellationToken);
+
+                return result.ToHttpResult(branchId => Results.Created(
+                    $"/api/v1/config/scopes/{id}/branches/{request.BranchName}",
+                    new { branchId }));
+            })
+            .WithAudit("config.branch.create", "config_gray_rule")
+            .RequireConfigPermission(PermissionCodes.ConfigEdit, GrantAction.Edit);
+
+        group.MapGet("/{id:guid}/branches", async (
+                Guid id,
+                ConfigService configuration,
+                CancellationToken cancellationToken) =>
+                Results.Ok(await configuration.ListBranchesAsync(id, cancellationToken)))
+            .WithAudit("config.branch.list", "config_gray_rule")
+            .RequireConfigPermission(PermissionCodes.ConfigView, GrantAction.View);
+
+        group.MapGet("/{id:guid}/branches/{branchName}", async (
+                Guid id,
+                string branchName,
+                ConfigService configuration,
+                CancellationToken cancellationToken) =>
+            {
+                var result = await configuration.GetGrayRuleAsync(id, branchName, cancellationToken);
+                return result.ToHttpResult(Results.Ok);
+            })
+            .WithAudit("config.branch.get", "config_gray_rule")
+            .RequireConfigPermission(PermissionCodes.ConfigView, GrantAction.View);
+
+        group.MapPut("/{id:guid}/branches/{branchName}/rules", async (
+                Guid id,
+                string branchName,
+                UpdateGrayRuleRequest request,
+                ConfigService configuration,
+                ICurrentUser currentUser,
+                CancellationToken cancellationToken) =>
+            {
+                var result = await configuration.UpdateGrayRuleAsync(
+                    id,
+                    branchName,
+                    request.Rules,
+                    currentUser.Username ?? "unknown",
+                    cancellationToken);
+
+                return result.ToHttpResult();
+            })
+            .WithAudit("config.branch.update_rules", "config_gray_rule")
+            .RequireConfigPermission(PermissionCodes.ConfigEdit, GrantAction.Edit);
+
+        group.MapDelete("/{id:guid}/branches/{branchName}", async (
+                Guid id,
+                string branchName,
+                ConfigService configuration,
+                ICurrentUser currentUser,
+                CancellationToken cancellationToken) =>
+            {
+                var result = await configuration.AbandonBranchAsync(
+                    id,
+                    branchName,
+                    currentUser.Username ?? "unknown",
+                    cancellationToken);
+
+                return result.ToHttpResult();
+            })
+            .WithAudit("config.branch.abandon", "config_gray_rule")
+            .RequireConfigPermission(PermissionCodes.ConfigDelete, GrantAction.Delete);
 
         return endpoints;
     }

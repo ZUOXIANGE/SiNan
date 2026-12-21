@@ -49,6 +49,8 @@ public sealed class SiNanDbContext(DbContextOptions<SiNanDbContext> options) : D
 
     public DbSet<ConfigReleaseHistory> ConfigReleaseHistory => Set<ConfigReleaseHistory>();
 
+    public DbSet<ConfigGrayRule> ConfigGrayRules => Set<ConfigGrayRule>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema(PlatformSchema);

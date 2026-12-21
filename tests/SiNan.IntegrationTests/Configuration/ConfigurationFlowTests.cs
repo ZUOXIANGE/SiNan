@@ -56,7 +56,8 @@ public class ConfigurationFlowTests(PostgresIdentityFactory factory) : IClassFix
     {
         using var client = await CreateAdminClientAsync();
         var appId = $"orders-{Guid.NewGuid():n}";
-        var watchKey = $"{appId}+default+application";
+        var protocolKey = $"{appId}+default+application";
+        var internalKey = $"apollo:DEV:{appId}+default+application";
         var scopeId = await CreateApolloScopeAsync(client, appId);
 
         var duplicate = await client.PostAsJsonAsync(
@@ -73,7 +74,7 @@ public class ConfigurationFlowTests(PostgresIdentityFactory factory) : IClassFix
         // Subscribe to the change stream before publishing.
         var notifier = factory.Services.GetRequiredService<IConfigChangeNotifier>();
         using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(10));
-        var stream = notifier.SubscribeAsync([watchKey], cancellation.Token);
+        var stream = notifier.SubscribeAsync([internalKey], cancellation.Token);
         await using var enumerator = stream.GetAsyncEnumerator(cancellation.Token);
         var firstChange = enumerator.MoveNextAsync();
         await Task.Delay(100, cancellation.Token);
@@ -99,7 +100,7 @@ public class ConfigurationFlowTests(PostgresIdentityFactory factory) : IClassFix
 
         Assert.True(await firstChange);
         Assert.Equal(1, enumerator.Current.Version);
-        Assert.Equal(watchKey, enumerator.Current.NotificationKey);
+        Assert.Equal(internalKey, enumerator.Current.NotificationKey);
 
         // The publish also produced a transactional outbox event for other nodes.
         using (var verificationScope = factory.Services.CreateScope())
@@ -110,7 +111,7 @@ public class ConfigurationFlowTests(PostgresIdentityFactory factory) : IClassFix
                 .Select(message => message.ResourceId)
                 .ToArray();
 
-            Assert.Contains(watchKey, events);
+            Assert.Contains(protocolKey, events);
         }
 
         // Second release after an item change.

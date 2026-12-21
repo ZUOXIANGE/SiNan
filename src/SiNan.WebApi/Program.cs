@@ -9,6 +9,7 @@ using System.Text.Json.Serialization;
 using SiNan.Infrastructure.DependencyInjection;
 using SiNan.Infrastructure.Persistence;
 using SiNan.Observability;
+using SiNan.Compatibility.Apollo;
 using SiNan.WebApi.Authentication;
 using SiNan.WebApi.Composition;
 using SiNan.WebApi.Endpoints;
@@ -60,6 +61,8 @@ app.MapIdentityEndpoints();
 app.MapGovernanceEndpoints();
 app.MapAuditEndpoints();
 app.MapConfigurationEndpoints();
+app.MapApolloCompatibilityEndpoints();
+app.MapApolloAdminEndpoints();
 
 app.Run();
 

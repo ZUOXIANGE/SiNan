@@ -46,6 +46,11 @@ public sealed class ConfigScope : AggregateRoot<Guid>
 
     public ConfigFormat Format { get; private set; }
 
+    /// <summary>
+    /// Apollo public namespace: owned by another application but readable by all.
+    /// </summary>
+    public bool IsPublic { get; private set; }
+
     /// <summary>Raw working copy content (Nacos style scopes).</summary>
     public string? DraftContent { get; private set; }
 
@@ -68,14 +73,16 @@ public sealed class ConfigScope : AggregateRoot<Guid>
         string cluster,
         string namespaceName,
         ConfigFormat format,
-        DateTimeOffset now)
+        DateTimeOffset now,
+        bool isPublic = false)
     {
         var scope = new ConfigScope(id, ConfigProtocol.Apollo, format, now)
         {
             AppId = Require(appId, "scope.app_id_required"),
             Environment = Require(environment, "scope.environment_required"),
             Cluster = string.IsNullOrWhiteSpace(cluster) ? DefaultCluster : cluster.Trim(),
-            NamespaceName = Require(namespaceName, "scope.namespace_required")
+            NamespaceName = Require(namespaceName, "scope.namespace_required"),
+            IsPublic = isPublic
         };
 
         return scope;
@@ -100,24 +107,48 @@ public sealed class ConfigScope : AggregateRoot<Guid>
     }
 
     /// <summary>
-    /// Primary notification key. Apollo uses the release message key, Nacos the
-    /// group key; adapters derive additional watch key variants from the
-    /// coordinates (data center and default cluster variants for Apollo).
+    /// Primary protocol notification key: the Apollo release message key or the
+    /// Nacos group key. It is not unique across environments, so it is only used
+    /// in protocol responses.
     /// </summary>
     public string NotificationKey => Protocol == ConfigProtocol.Apollo
-        ? $"{AppId}+{Cluster}+{NamespaceName}"
+        ? ApolloKeys.Protocol(AppId ?? string.Empty, Cluster ?? DefaultCluster, NamespaceName ?? string.Empty)
         : $"{DataId}+{Group}+{NamespaceId}";
 
-    public IEnumerable<string> GetWatchKeys()
+    /// <summary>
+    /// Internal keys used to route change notifications. Apollo keys are prefixed
+    /// with the environment so that the same application in two environments does
+    /// not receive the other environment's notifications.
+    /// </summary>
+    public IEnumerable<string> GetNotificationKeys()
     {
         if (Protocol == ConfigProtocol.Apollo)
         {
             if (!string.Equals(Cluster, DefaultCluster, StringComparison.Ordinal))
             {
-                yield return $"{AppId}+{Cluster}+{NamespaceName}";
+                yield return ApolloKeys.Internal(Environment ?? string.Empty, AppId ?? string.Empty, Cluster ?? DefaultCluster, NamespaceName ?? string.Empty);
             }
 
-            yield return $"{AppId}+{DefaultCluster}+{NamespaceName}";
+            yield return ApolloKeys.Internal(Environment ?? string.Empty, AppId ?? string.Empty, DefaultCluster, NamespaceName ?? string.Empty);
+            yield break;
+        }
+
+        yield return NotificationKey;
+    }
+
+    /// <summary>
+    /// Apollo watch keys as they appear in the long polling response details.
+    /// </summary>
+    public IEnumerable<string> GetApolloWatchKeys()
+    {
+        if (Protocol == ConfigProtocol.Apollo)
+        {
+            if (!string.Equals(Cluster, DefaultCluster, StringComparison.Ordinal))
+            {
+                yield return ApolloKeys.Protocol(AppId ?? string.Empty, Cluster ?? DefaultCluster, NamespaceName ?? string.Empty);
+            }
+
+            yield return ApolloKeys.Protocol(AppId ?? string.Empty, DefaultCluster, NamespaceName ?? string.Empty);
             yield break;
         }
 

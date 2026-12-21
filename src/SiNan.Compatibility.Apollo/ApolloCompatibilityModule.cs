@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using SiNan.Application.Configuration;
 using SiNan.Shared.Modules;
 
 namespace SiNan.Compatibility.Apollo;
@@ -10,10 +11,12 @@ namespace SiNan.Compatibility.Apollo;
 /// </summary>
 public static class ApolloCompatibilityModule
 {
-    public static ModuleInfo Info { get; } = new("Compatibility.Apollo", "Apollo protocol adapter (v3.1.0).", "scaffold");
+    public static ModuleInfo Info { get; } = new("Compatibility.Apollo", "Apollo protocol adapter (v3.1.0).", "implemented");
 
     public static IServiceCollection AddApolloCompatibility(this IServiceCollection services, IConfiguration configuration)
     {
+        services.Configure<ApolloOptions>(configuration.GetSection(ApolloOptions.SectionName));
+        services.AddScoped<ApolloConfigQueryService>();
         return services;
     }
 }

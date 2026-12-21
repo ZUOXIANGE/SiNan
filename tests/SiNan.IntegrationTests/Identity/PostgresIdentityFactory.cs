@@ -44,6 +44,8 @@ public sealed class PostgresIdentityFactory : IAsyncLifetime
             builder.UseSetting("Jwt:Issuer", "sinan-tests");
             builder.UseSetting("Jwt:Audience", "sinan-tests");
             builder.UseSetting("Jwt:SigningKey", "integration-tests-signing-key-0123456789abcdef");
+            builder.UseSetting("Apollo:DefaultEnvironment", "DEV");
+            builder.UseSetting("Apollo:LongPollingTimeoutSeconds", "1");
         });
     }
 
@@ -52,6 +54,13 @@ public sealed class PostgresIdentityFactory : IAsyncLifetime
 
     public IServiceProvider Services =>
         _factory?.Services ?? throw new InvalidOperationException("PostgreSQL is not configured for tests.");
+
+    /// <summary>
+    /// Handler that routes real HTTP requests into the in-memory test server. The
+    /// official Apollo SDK uses it through <c>ApolloOptions.HttpMessageHandler</c>.
+    /// </summary>
+    public HttpMessageHandler CreateServerHandler() =>
+        _factory?.Server.CreateHandler() ?? throw new InvalidOperationException("PostgreSQL is not configured for tests.");
 
     public async Task DisposeAsync()
     {

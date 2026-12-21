@@ -25,7 +25,8 @@ public sealed class ConfigRelease : Entity<Guid>
         string? content,
         string? md5,
         string publishedBy,
-        DateTimeOffset now)
+        DateTimeOffset now,
+        string? branchName = null)
         : base(id)
     {
         ScopeId = scopeId;
@@ -39,6 +40,7 @@ public sealed class ConfigRelease : Entity<Guid>
         Md5 = md5;
         PublishedBy = publishedBy;
         PublishedAt = now;
+        BranchName = string.IsNullOrWhiteSpace(branchName) ? null : branchName.Trim();
     }
 
     public Guid ScopeId { get; private set; }
@@ -60,6 +62,9 @@ public sealed class ConfigRelease : Entity<Guid>
     public string? Md5 { get; private set; }
 
     public bool IsAbandoned { get; private set; }
+
+    /// <summary>Gray branch this release belongs to; null for formal releases.</summary>
+    public string? BranchName { get; private set; }
 
     public string PublishedBy { get; private set; } = string.Empty;
 

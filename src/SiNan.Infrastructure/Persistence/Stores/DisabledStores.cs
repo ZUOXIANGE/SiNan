@@ -90,6 +90,8 @@ internal sealed class DisabledConfigStore : IConfigStore
 
     public Task<ConfigScope?> FindApolloScopeAsync(string appId, string environment, string cluster, string namespaceName, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
+    public Task<ConfigScope?> FindPublicApolloScopeAsync(string environment, string cluster, string namespaceName, string excludeAppId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
     public Task<ConfigScope?> FindNacosScopeAsync(string namespaceId, string group, string dataId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
     public Task<IReadOnlyList<ConfigScope>> ListScopesAsync(CancellationToken cancellationToken = default) => throw DisabledStore.Create();
@@ -99,6 +101,8 @@ internal sealed class DisabledConfigStore : IConfigStore
     public Task<IReadOnlyList<ConfigItem>> ListItemsAsync(Guid scopeId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
     public Task<ConfigItem?> FindItemAsync(Guid scopeId, string key, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task<ConfigItem?> FindItemByIdAsync(Guid itemId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
     public Task AddItemAsync(ConfigItem item, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
@@ -114,13 +118,23 @@ internal sealed class DisabledConfigStore : IConfigStore
 
     public Task<ConfigRelease?> FindLatestReleaseAsync(Guid scopeId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
+    public Task<ConfigRelease?> FindLatestBranchReleaseAsync(Guid scopeId, string branchName, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
     public Task<ConfigRelease?> FindReleaseByKeyAsync(Guid scopeId, string releaseKey, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task<ConfigRelease?> FindReleaseByIdAsync(Guid releaseId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
     public Task<IReadOnlyList<ConfigRelease>> ListReleasesAsync(Guid scopeId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
     public Task AddHistoryAsync(ConfigReleaseHistory history, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
     public Task<IReadOnlyList<ConfigReleaseHistory>> ListHistoryAsync(Guid scopeId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task<ConfigGrayRule?> FindGrayRuleAsync(Guid scopeId, string branchName, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task<IReadOnlyList<ConfigGrayRule>> ListGrayRulesAsync(Guid scopeId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task AddGrayRuleAsync(ConfigGrayRule rule, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
     public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 }

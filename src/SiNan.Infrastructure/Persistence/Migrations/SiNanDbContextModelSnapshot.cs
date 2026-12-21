@@ -16,7 +16,7 @@ partial class SiNanDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261221070145_ConfigurationDomain";
+    public override string LastMigrationId => "20261221071620_ApolloGrayAndPublicNamespaces";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -103,6 +103,48 @@ partial class SiNanDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("audit_entries", "audit");
             });
 
+        modelBuilder.Entity("SiNan.Domain.Configuration.ConfigGrayRule", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<string>("BranchName")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
+
+                b.Property<string>("BranchStatus")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("character varying(16)");
+
+                b.Property<Guid?>("ReleaseId")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("RulesJson")
+                    .IsRequired()
+                    .HasColumnType("jsonb");
+
+                b.Property<Guid>("ScopeId")
+                    .HasColumnType("uuid");
+
+                b.Property<DateTimeOffset>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("UpdatedBy")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ScopeId", "BranchName")
+                    .IsUnique();
+
+                b.ToTable("gray_rules", "config");
+            });
+
         modelBuilder.Entity("SiNan.Domain.Configuration.ConfigItem", b =>
             {
                 b.Property<Guid>("Id")
@@ -155,6 +197,10 @@ partial class SiNanDbContextModelSnapshot : ModelSnapshot
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uuid");
+
+                b.Property<string>("BranchName")
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
 
                 b.Property<string>("Comment")
                     .IsRequired()
@@ -286,6 +332,11 @@ partial class SiNanDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Group")
                     .HasMaxLength(128)
                     .HasColumnType("character varying(128)");
+
+                b.Property<bool>("IsPublic")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("boolean")
+                    .HasDefaultValue(false);
 
                 b.Property<long>("LatestVersion")
                     .HasColumnType("bigint");

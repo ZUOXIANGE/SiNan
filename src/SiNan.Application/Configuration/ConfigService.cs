@@ -22,6 +22,7 @@ public sealed record ConfigScopeSummary(
     DateTimeOffset CreatedAt);
 
 public sealed record ConfigItemSummary(
+    Guid Id,
     string Key,
     string Value,
     ConfigItemType Type,
@@ -53,6 +54,16 @@ public sealed record ConfigHistorySummary(
     string Operator,
     DateTimeOffset OccurredAt);
 
+public sealed record GrayRuleSummary(
+    Guid Id,
+    Guid ScopeId,
+    string BranchName,
+    NamespaceBranchStatus BranchStatus,
+    IReadOnlyList<GrayReleaseRuleItem> Rules,
+    Guid? ReleaseId,
+    string UpdatedBy,
+    DateTimeOffset UpdatedAt);
+
 /// <summary>
 /// Configuration use cases. Publishing writes the version, release, history and
 /// outbox event in one transaction; readers see the new release immediately
@@ -74,6 +85,7 @@ public sealed class ConfigService(
         string cluster,
         string namespaceName,
         ConfigFormat format,
+        bool isPublic = false,
         CancellationToken cancellationToken = default)
     {
         var normalizedCluster = string.IsNullOrWhiteSpace(cluster) ? ConfigScope.DefaultCluster : cluster.Trim();
@@ -90,7 +102,8 @@ public sealed class ConfigService(
             normalizedCluster,
             namespaceName,
             format,
-            timeProvider.GetUtcNow());
+            timeProvider.GetUtcNow(),
+            isPublic);
 
         await store.AddScopeAsync(scope, cancellationToken);
         await store.SaveChangesAsync(cancellationToken);
@@ -193,6 +206,54 @@ public sealed class ConfigService(
         return Result.Success();
     }
 
+    public async Task<Result<ConfigItemSummary>> UpdateItemByIdAsync(
+        Guid itemId,
+        string value,
+        ConfigItemType type,
+        string comment,
+        string updatedBy,
+        CancellationToken cancellationToken = default)
+    {
+        var item = await store.FindItemByIdAsync(itemId, cancellationToken);
+        if (item is null)
+        {
+            return Result<ConfigItemSummary>.Failure(Error.NotFound("config.item_not_found", "The item does not exist."));
+        }
+
+        item.Update(value, type, comment, item.LineNumber, updatedBy, timeProvider.GetUtcNow());
+        await store.SaveChangesAsync(cancellationToken);
+        return Result<ConfigItemSummary>.Success(ToSummary(item));
+    }
+
+    public async Task<Result> DeleteItemByIdAsync(Guid itemId, CancellationToken cancellationToken = default)
+    {
+        var item = await store.FindItemByIdAsync(itemId, cancellationToken);
+        if (item is null)
+        {
+            return Result.Failure(Error.NotFound("config.item_not_found", "The item does not exist."));
+        }
+
+        await store.RemoveItemAsync(item, cancellationToken);
+        await store.SaveChangesAsync(cancellationToken);
+        return Result.Success();
+    }
+
+    public async Task<Result<ConfigReleaseSummary>> RollbackToReleaseAsync(
+        Guid releaseId,
+        string comment,
+        string publishedBy,
+        CancellationToken cancellationToken = default)
+    {
+        var target = await store.FindReleaseByIdAsync(releaseId, cancellationToken);
+        if (target is null)
+        {
+            return Result<ConfigReleaseSummary>.Failure(
+                Error.NotFound("config.release_not_found", "The release does not exist."));
+        }
+
+        return await RollbackAsync(target.ScopeId, target.Version, comment, publishedBy, cancellationToken);
+    }
+
     public async Task<IReadOnlyList<ConfigItemSummary>> ListItemsAsync(Guid scopeId, CancellationToken cancellationToken = default)
     {
         var items = await store.ListItemsAsync(scopeId, cancellationToken);
@@ -226,12 +287,25 @@ public sealed class ConfigService(
         string name,
         string comment,
         string publishedBy,
+        string? branchName = null,
         CancellationToken cancellationToken = default)
     {
         var scope = await store.FindScopeAsync(scopeId, cancellationToken);
         if (scope is null)
         {
             return Result<ConfigReleaseSummary>.Failure(Error.NotFound("config.scope_not_found", "The scope does not exist."));
+        }
+
+        ConfigGrayRule? grayRule = null;
+        if (!string.IsNullOrWhiteSpace(branchName))
+        {
+            grayRule = await store.FindGrayRuleAsync(scopeId, branchName, cancellationToken);
+
+            if (grayRule is null || grayRule.BranchStatus != NamespaceBranchStatus.Active)
+            {
+                return Result<ConfigReleaseSummary>.Failure(
+                    Error.NotFound("config.branch_not_found", "The gray branch does not exist or was abandoned."));
+            }
         }
 
         var now = timeProvider.GetUtcNow();
@@ -299,14 +373,15 @@ public sealed class ConfigService(
             version.Content,
             version.Md5,
             publishedBy,
-            now);
+            now,
+            branchName);
 
         var history = new ConfigReleaseHistory(
             Guid.NewGuid(),
             scopeId,
             release.Id,
             previousRelease?.Id,
-            ReleaseOperation.Publish,
+            grayRule is null ? ReleaseOperation.Publish : ReleaseOperation.GrayPublish,
             JsonSerializer.Serialize(new { version = version.Version, itemCount = version.Items.Count }, Json),
             publishedBy,
             now);
@@ -317,12 +392,14 @@ public sealed class ConfigService(
             await store.AddReleaseAsync(release, cancellationToken);
             await store.AddHistoryAsync(history, cancellationToken);
 
+            grayRule?.UpdateRules(grayRule.GetRules(), release.Id, publishedBy, now);
+
             // The outbox writer flushes the pending changes, so the scope update,
             // version, release, history and event commit in a single transaction.
             await outbox.EnqueueAsync(
                 new SiNanEvent(
                     Guid.NewGuid().ToString("n"),
-                    "configuration.published",
+                    grayRule is null ? "configuration.published" : "configuration.gray_published",
                     scope.Protocol.ToString(),
                     scope.NotificationKey,
                     version.Version,
@@ -489,6 +566,99 @@ public sealed class ConfigService(
         return Result<ConfigReleaseSummary>.Success(ToSummary(release));
     }
 
+    public async Task<Result<Guid>> CreateBranchAsync(
+        Guid scopeId,
+        string branchName,
+        IReadOnlyList<GrayReleaseRuleItem> rules,
+        string updatedBy,
+        CancellationToken cancellationToken = default)
+    {
+        var scope = await store.FindScopeAsync(scopeId, cancellationToken);
+        if (scope is null)
+        {
+            return Result<Guid>.Failure(Error.NotFound("config.scope_not_found", "The scope does not exist."));
+        }
+
+        if (scope.Protocol != ConfigProtocol.Apollo)
+        {
+            return Result<Guid>.Failure(
+                Error.Validation("config.gray_not_supported", "Gray release is only supported for Apollo scopes."));
+        }
+
+        if (await store.FindGrayRuleAsync(scopeId, branchName, cancellationToken) is not null)
+        {
+            return Result<Guid>.Failure(Error.Conflict("config.branch_exists", "The gray branch already exists."));
+        }
+
+        var rule = new ConfigGrayRule(
+            Guid.NewGuid(),
+            scopeId,
+            branchName,
+            rules,
+            releaseId: null,
+            updatedBy,
+            timeProvider.GetUtcNow());
+
+        await store.AddGrayRuleAsync(rule, cancellationToken);
+        await store.SaveChangesAsync(cancellationToken);
+
+        return Result<Guid>.Success(rule.Id);
+    }
+
+    public async Task<Result> UpdateGrayRuleAsync(
+        Guid scopeId,
+        string branchName,
+        IReadOnlyList<GrayReleaseRuleItem> rules,
+        string updatedBy,
+        CancellationToken cancellationToken = default)
+    {
+        var rule = await store.FindGrayRuleAsync(scopeId, branchName, cancellationToken);
+        if (rule is null || rule.BranchStatus != NamespaceBranchStatus.Active)
+        {
+            return Result.Failure(Error.NotFound("config.branch_not_found", "The gray branch does not exist or was abandoned."));
+        }
+
+        rule.UpdateRules(rules, rule.ReleaseId, updatedBy, timeProvider.GetUtcNow());
+        await store.SaveChangesAsync(cancellationToken);
+        return Result.Success();
+    }
+
+    public async Task<Result> AbandonBranchAsync(
+        Guid scopeId,
+        string branchName,
+        string updatedBy,
+        CancellationToken cancellationToken = default)
+    {
+        var rule = await store.FindGrayRuleAsync(scopeId, branchName, cancellationToken);
+        if (rule is null || rule.BranchStatus != NamespaceBranchStatus.Active)
+        {
+            return Result.Failure(Error.NotFound("config.branch_not_found", "The gray branch does not exist or was abandoned."));
+        }
+
+        rule.Abandon(updatedBy, timeProvider.GetUtcNow());
+        await store.SaveChangesAsync(cancellationToken);
+        return Result.Success();
+    }
+
+    public async Task<Result<GrayRuleSummary>> GetGrayRuleAsync(
+        Guid scopeId,
+        string branchName,
+        CancellationToken cancellationToken = default)
+    {
+        var rule = await store.FindGrayRuleAsync(scopeId, branchName, cancellationToken);
+        return rule is null
+            ? Result<GrayRuleSummary>.Failure(Error.NotFound("config.branch_not_found", "The gray branch does not exist."))
+            : Result<GrayRuleSummary>.Success(ToSummary(rule));
+    }
+
+    public async Task<IReadOnlyList<GrayRuleSummary>> ListBranchesAsync(
+        Guid scopeId,
+        CancellationToken cancellationToken = default)
+    {
+        var rules = await store.ListGrayRulesAsync(scopeId, cancellationToken);
+        return rules.Select(ToSummary).ToArray();
+    }
+
     private async Task NotifyAsync(
         ConfigScope scope,
         ConfigRelease release,
@@ -498,9 +668,19 @@ public sealed class ConfigService(
         cache.Invalidate(scope.Id);
         cache.SetLatestRelease(release);
 
-        await notifier.PublishAsync(
-            new ConfigChangeNotification(scope.Id, scope.NotificationKey, release.Version, release.Id, now),
-            cancellationToken);
+        var notification = new ConfigChangeNotification(
+            scope.Id,
+            scope.NotificationKey,
+            release.Version,
+            release.Id,
+            now);
+
+        foreach (var key in scope.GetNotificationKeys().Distinct(StringComparer.Ordinal))
+        {
+            await notifier.PublishAsync(
+                notification with { NotificationKey = key },
+                cancellationToken);
+        }
     }
 
     private static string BuildReleaseKey(ConfigScope scope, long version, DateTimeOffset now) =>
@@ -522,6 +702,7 @@ public sealed class ConfigService(
         scope.CreatedAt);
 
     private static ConfigItemSummary ToSummary(ConfigItem item) => new(
+        item.Id,
         item.Key,
         item.Value,
         item.Type,
@@ -543,4 +724,14 @@ public sealed class ConfigService(
         release.IsAbandoned,
         release.PublishedBy,
         release.PublishedAt);
+
+    private static GrayRuleSummary ToSummary(ConfigGrayRule rule) => new(
+        rule.Id,
+        rule.ScopeId,
+        rule.BranchName,
+        rule.BranchStatus,
+        rule.GetRules(),
+        rule.ReleaseId,
+        rule.UpdatedBy,
+        rule.UpdatedAt);
 }

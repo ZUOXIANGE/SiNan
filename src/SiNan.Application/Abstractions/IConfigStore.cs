@@ -17,6 +17,13 @@ public interface IConfigStore
         string namespaceName,
         CancellationToken cancellationToken = default);
 
+    Task<ConfigScope?> FindPublicApolloScopeAsync(
+        string environment,
+        string cluster,
+        string namespaceName,
+        string excludeAppId,
+        CancellationToken cancellationToken = default);
+
     Task<ConfigScope?> FindNacosScopeAsync(
         string namespaceId,
         string group,
@@ -30,6 +37,8 @@ public interface IConfigStore
     Task<IReadOnlyList<ConfigItem>> ListItemsAsync(Guid scopeId, CancellationToken cancellationToken = default);
 
     Task<ConfigItem?> FindItemAsync(Guid scopeId, string key, CancellationToken cancellationToken = default);
+
+    Task<ConfigItem?> FindItemByIdAsync(Guid itemId, CancellationToken cancellationToken = default);
 
     Task AddItemAsync(ConfigItem item, CancellationToken cancellationToken = default);
 
@@ -45,13 +54,26 @@ public interface IConfigStore
 
     Task<ConfigRelease?> FindLatestReleaseAsync(Guid scopeId, CancellationToken cancellationToken = default);
 
+    Task<ConfigRelease?> FindLatestBranchReleaseAsync(
+        Guid scopeId,
+        string branchName,
+        CancellationToken cancellationToken = default);
+
     Task<ConfigRelease?> FindReleaseByKeyAsync(Guid scopeId, string releaseKey, CancellationToken cancellationToken = default);
+
+    Task<ConfigRelease?> FindReleaseByIdAsync(Guid releaseId, CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<ConfigRelease>> ListReleasesAsync(Guid scopeId, CancellationToken cancellationToken = default);
 
     Task AddHistoryAsync(ConfigReleaseHistory history, CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<ConfigReleaseHistory>> ListHistoryAsync(Guid scopeId, CancellationToken cancellationToken = default);
+
+    Task<ConfigGrayRule?> FindGrayRuleAsync(Guid scopeId, string branchName, CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<ConfigGrayRule>> ListGrayRulesAsync(Guid scopeId, CancellationToken cancellationToken = default);
+
+    Task AddGrayRuleAsync(ConfigGrayRule rule, CancellationToken cancellationToken = default);
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }
