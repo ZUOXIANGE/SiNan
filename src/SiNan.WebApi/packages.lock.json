@@ -145,14 +145,6 @@
           "Microsoft.IdentityModel.Logging": "8.25.0"
         }
       },
-      "ModelContextProtocol": {
-        "type": "Transitive",
-        "resolved": "2.5.0",
-        "contentHash": "hydlspxh+1M1DcSS0Ayag6XP2/91zi9dHvhlahilul0U1tRIsDGVHQeTappiY8+c+ICPBWha8k85nwCbKwGH7Q==",
-        "dependencies": {
-          "ModelContextProtocol.Core": "[2.5.0]"
-        }
-      },
       "ModelContextProtocol.Core": {
         "type": "Transitive",
         "resolved": "2.5.0",
@@ -395,6 +387,15 @@
         "contentHash": "C8UJpziGSgsmIhHGO1LcxTTgB8vhangZhvTwD3oA083qNuBOtaSTexnvGsnjZlpgpmcF+ziSuaRQlUBNiW6tlw==",
         "dependencies": {
           "Microsoft.EntityFrameworkCore": "[11.0.1, 12.0.0-a)"
+        }
+      },
+      "ModelContextProtocol": {
+        "type": "CentralTransitive",
+        "requested": "[2.5.0, )",
+        "resolved": "2.5.0",
+        "contentHash": "hydlspxh+1M1DcSS0Ayag6XP2/91zi9dHvhlahilul0U1tRIsDGVHQeTappiY8+c+ICPBWha8k85nwCbKwGH7Q==",
+        "dependencies": {
+          "ModelContextProtocol.Core": "[2.5.0]"
         }
       },
       "ModelContextProtocol.AspNetCore": {

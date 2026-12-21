@@ -610,6 +610,11 @@ public sealed class ConfigService(
         ? $"{scope.AppId} / {scope.Environment} / {scope.Cluster} / {scope.NamespaceName}"
         : $"{scope.NamespaceId} / {scope.Group} / {scope.DataId}";
 
+    /// <summary>Human readable coordinates of a scope summary.</summary>
+    public static string DescribeScope(ConfigScopeSummary scope) => scope.Protocol == ConfigProtocol.Apollo
+        ? $"{scope.AppId} / {scope.Environment} / {scope.Cluster} / {scope.NamespaceName}"
+        : $"{scope.NamespaceId} / {scope.Group} / {scope.DataId}";
+
     public async Task<Result<ConfigReleaseSummary>> GetLatestReleaseAsync(
         Guid scopeId,
         CancellationToken cancellationToken = default)

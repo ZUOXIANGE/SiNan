@@ -10,6 +10,7 @@ import {
   LogoutOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
+  RobotOutlined,
   SafetyOutlined,
   SettingOutlined,
   UserOutlined
@@ -43,6 +44,12 @@ const navItems: NavItem[] = [
   },
   { key: '/audit', labelKey: 'nav.audit', icon: <AuditOutlined />, anyOf: ['audit:view'] },
   { key: '/observability', labelKey: 'nav.observability', icon: <LineChartOutlined /> },
+  {
+    key: '/assistant',
+    labelKey: 'nav.assistant',
+    icon: <RobotOutlined />,
+    anyOf: ['config:view', 'registry:view']
+  },
   { key: '/settings', labelKey: 'nav.settings', icon: <SettingOutlined /> }
 ];
 

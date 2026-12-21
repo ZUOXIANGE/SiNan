@@ -11,6 +11,7 @@ using SiNan.Compatibility.Nacos;
 using SiNan.Infrastructure.DependencyInjection;
 using SiNan.Infrastructure.Persistence;
 using SiNan.Observability;
+using SiNan.WebApi.Assistant;
 using SiNan.WebApi.Authentication;
 using SiNan.WebApi.Composition;
 using SiNan.WebApi.Endpoints;
@@ -47,6 +48,8 @@ public static class SiNanWebHost
         builder.Services.AddSiNanAuthentication(builder.Configuration);
         builder.Services.AddHealthChecks().AddSiNanInfrastructureHealthChecks(builder.Configuration);
         builder.Services.AddValidatorsFromAssemblies([typeof(SiNanWebHost).Assembly]);
+        builder.Services.Configure<AssistantOptions>(builder.Configuration.GetSection(AssistantOptions.SectionName));
+        builder.Services.AddHttpClient("assistant");
         builder.Services.AddProblemDetails();
         builder.Services.ConfigureHttpJsonOptions(options =>
             options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
@@ -81,6 +84,8 @@ public static class SiNanWebHost
         app.MapIdentityEndpoints();
         app.MapGovernanceEndpoints();
         app.MapApprovalEndpoints();
+        app.MapAnalysisEndpoints();
+        app.MapAssistantEndpoints();
         app.MapAuditEndpoints();
         app.MapConfigurationEndpoints();
         app.MapRegistryEndpoints();
@@ -91,6 +96,10 @@ public static class SiNanWebHost
         app.MapNacosHttpEndpoints(nacosOptions);
         app.MapGrpcService<NacosRequestService>();
         app.MapGrpcService<NacosBiStreamService>();
+
+        // The MCP endpoint is a management surface: it requires the same bearer
+        // token as the REST API and every tool call is authorized and audited.
+        app.MapMcp("/mcp").RequireAuthorization();
 
         return app;
     }

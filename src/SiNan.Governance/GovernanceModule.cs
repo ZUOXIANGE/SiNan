@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using SiNan.Application.Analysis;
 using SiNan.Application.Governance;
 using SiNan.Shared.Modules;
 
@@ -17,6 +18,7 @@ public static class GovernanceModule
         services.AddScoped<GovernanceService>();
         services.AddScoped<ApprovalService>();
         services.AddScoped<ApprovalExecutor>();
+        services.AddScoped<PlatformAnalysisService>();
         return services;
     }
 }

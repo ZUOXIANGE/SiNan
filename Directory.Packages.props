@@ -42,6 +42,7 @@
 
   <ItemGroup Label="MCP server">
     <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.5.0" />
+    <PackageVersion Include="ModelContextProtocol" Version="2.5.0" />
   </ItemGroup>
 
   <ItemGroup Label="Testing">

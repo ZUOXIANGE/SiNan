@@ -8,6 +8,7 @@ export const zh = {
   'nav.audit': '审计中心',
   'nav.observability': '可观测性',
   'nav.settings': '设置',
+  'nav.assistant': 'AI 助手',
   'nav.logout': '退出登录',
   'action.refresh': '刷新',
   'action.create': '新建',
@@ -179,6 +180,16 @@ export const zh = {
   'settings.themeDark': '深色',
   'settings.version': '版本',
   'settings.status': '状态'
+  ,
+  'assistant.question': '向助手提问，例如：哪些配置从未发布？',
+  'assistant.ask': '提问',
+  'assistant.noModel': '未配置模型，回答仅包含确定性分析结果',
+  'assistant.severity': '级别',
+  'assistant.code': '规则',
+  'assistant.finding': '发现',
+  'assistant.report.configuration': '配置分析',
+  'assistant.report.services': '服务分析',
+  'assistant.report.risks': '风险识别'
 };
 
 export type TranslationKey = keyof typeof zh;

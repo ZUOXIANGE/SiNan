@@ -34,6 +34,9 @@ const ObservabilityPage = lazy(() =>
 const SettingsPage = lazy(() =>
   import('./pages/SettingsPage').then((module) => ({ default: module.SettingsPage }))
 );
+const AssistantPage = lazy(() =>
+  import('./pages/AssistantPage').then((module) => ({ default: module.AssistantPage }))
+);
 
 function page(node: ReactNode) {
   return <Suspense fallback={<LoadingState />}>{node}</Suspense>;
@@ -100,6 +103,14 @@ export const router = createBrowserRouter([
         )
       },
       { path: 'observability', element: page(<ObservabilityPage />) },
+      {
+        path: 'assistant',
+        element: page(
+          <RequirePermission codes={['config:view', 'registry:view']}>
+            <AssistantPage />
+          </RequirePermission>
+        )
+      },
       { path: 'settings', element: page(<SettingsPage />) }
     ]
   },

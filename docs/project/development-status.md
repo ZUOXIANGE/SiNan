@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-**Phase 8（Cloud Native）已完成**；Phase 0–7 已交付并提交。
+**Phase 9（MCP、AI 和高级能力）已完成**；Phase 0–8 已交付并提交。设计文档 Phase 0–9 全部交付。
 
 ## 已交付（Phase 0）
 
@@ -215,10 +215,33 @@ ADR-0001 ~ ADR-0010（模块化单体、协议隔离、存储策略、Nacos/Apol
 
 两者均有回归测试。
 
+## Phase 9 已交付
+
+| 项 | 内容 |
+| --- | --- |
+| MCP Server | `ModelContextProtocol.AspNetCore 2.5.0`（.NET 11 已验证），Streamable HTTP，挂在 `/mcp` 并要求 Bearer 令牌 |
+| 只读工具 | `get_application`、`list_namespaces`、`get_config`、`get_config_history`、`compare_config`、`list_services`、`get_service`、`list_instances`、`get_instance_health`、`get_service_subscriptions`、`get_recent_changes`、`get_platform_health` |
+| 受控写工具 | `update_config`、`publish_config`、`rollback_config`、`register_instance`、`deregister_instance`——只创建审批请求，不改变状态 |
+| 工具护栏 | `McpToolGuard`：认证 → 资源级授权 → 审计 → 执行；拒绝与失败同样审计 |
+| 审批流程 | `ApprovalRequest` 聚合、迁移、`ApprovalService`、`ApprovalExecutor`、`/api/v1/approvals`；四眼原则，批准时仍校验权限 |
+| 分析 | `PlatformAnalysisService`：配置分析、服务分析、风险识别；`/api/v1/analysis/{configuration,services,risks}` |
+| AI 助手 | `/api/v1/assistant/{analysis,ask}`（确定性分析 + 可选模型总结）+ Portal「AI 助手」页面 |
+| 测试 | 单元 61、架构 6、集成 30（含 `McpToolTests` 与 `ApprovalFlowTests`），Release 构建 0 警告 |
+| 文档 | ADR-0020 |
+
+验收结果（设计文档 Phase 9）：
+
+1. **MCP 工具可以正常调用**：认证客户端可列出并调用只读工具，返回真实数据。
+2. **权限控制有效**：匿名访问 `/mcp` 被拒绝；无权限账号调用工具返回 `ok=false` 且拒绝被审计。
+3. **审计完整**：`mcp.list_namespaces`、`mcp.publish_config` 等操作与被拒记录都写入审计。
+4. **写操作具备安全保护**：写工具只产生 `Pending` 审批且**未发布**；自批准被拒绝；第二人批准后恰好执行一次；拒绝不执行。
+
+已知边界：`get_service_subscriptions` 无法实现（订阅为连接绑定的内存状态，无对外 API），工具显式返回不支持说明。
+
 ## 未开始
 
-Phase 9 未开始（MCP、AI 与高级能力）。
+无。设计文档 Phase 0–9 已全部交付。
 
 ## 下一步
 
-进入 Phase 9（MCP、AI 和高级能力），见 `docs/project/implementation-plan.md`。
+后续迭代：Kubernetes 运行时验证、外部配置数据导入、镜像流水线、订阅关系视图（见 `docs/project/technical-debt.md`）。

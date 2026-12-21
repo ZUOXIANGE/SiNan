@@ -7,7 +7,8 @@ Cloud Native Configuration & Service Discovery Platform
 
 ## 当前状态
 
-**Phase 8（Cloud Native）已完成**；Phase 0–7 已交付。官方 Apollo .NET SDK 与 RedNb.Nacos 客户端均可零改动接入（已实测），提供 Web Portal，并具备容器镜像、Docker Compose、Helm Chart 与运维文档。
+**设计文档 Phase 0–9 已全部交付。** 官方 Apollo .NET SDK 与 RedNb.Nacos 客户端均可零改动接入（已实测），
+提供 Web Portal、容器镜像、Docker Compose、Helm Chart、运维文档，以及带权限、审计与审批保护的 MCP Server 和 AI 助手。
 
 - 开发状态：`docs/project/development-status.md`
 - 调研报告：`docs/project/phase0-report.md`
@@ -55,7 +56,7 @@ SiNan/
 ├── docs/
 │   ├── research/                 # Phase 0 调研与验证结果
 │   ├── compatibility/            # Apollo / Nacos / 依赖兼容性矩阵
-│   ├── adr/                      # 架构决策记录（ADR-0001~0019）
+│   ├── adr/                      # 架构决策记录（ADR-0001~0020）
 │   ├── architecture/             # 系统架构
 │   ├── development/              # 本地开发指南
 │   ├── operations/               # 运维指南（安装/升级/回滚/备份/扩缩容/安全）

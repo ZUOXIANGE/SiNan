@@ -10,6 +10,7 @@ export const en: Record<TranslationKey, string> = {
   'nav.audit': 'Audit',
   'nav.observability': 'Observability',
   'nav.settings': 'Settings',
+  'nav.assistant': 'AI assistant',
   'nav.logout': 'Sign out',
   'action.refresh': 'Refresh',
   'action.create': 'Create',
@@ -181,4 +182,14 @@ export const en: Record<TranslationKey, string> = {
   'settings.themeDark': 'Dark',
   'settings.version': 'Version',
   'settings.status': 'Status'
+  ,
+  'assistant.question': 'Ask the assistant, for example: which scopes were never published?',
+  'assistant.ask': 'Ask',
+  'assistant.noModel': 'No model is configured, so the answer is the deterministic analysis only',
+  'assistant.severity': 'Severity',
+  'assistant.code': 'Rule',
+  'assistant.finding': 'Finding',
+  'assistant.report.configuration': 'Configuration analysis',
+  'assistant.report.services': 'Service analysis',
+  'assistant.report.risks': 'Risk identification'
 };
