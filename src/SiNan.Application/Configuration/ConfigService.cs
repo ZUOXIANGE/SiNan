@@ -73,6 +73,16 @@ public sealed record NacosConfigView(
     string ContentType,
     long LastModified);
 
+public sealed record RecentConfigChange(
+    Guid ScopeId,
+    ConfigProtocol Protocol,
+    string DisplayName,
+    long Version,
+    string ReleaseName,
+    string? BranchName,
+    string PublishedBy,
+    DateTimeOffset PublishedAt);
+
 /// <summary>
 /// Configuration use cases. Publishing writes the version, release, history and
 /// outbox event in one transaction; readers see the new release immediately
@@ -554,6 +564,49 @@ public sealed class ConfigService(
                 entry.OccurredAt))
             .ToArray();
     }
+
+    public Task<int> CountItemsAsync(CancellationToken cancellationToken = default) =>
+        store.CountItemsAsync(cancellationToken);
+
+    /// <summary>
+    /// Most recent releases across every scope, newest first. Scopes that were
+    /// deleted after the release was written are skipped.
+    /// </summary>
+    public async Task<IReadOnlyList<RecentConfigChange>> ListRecentChangesAsync(
+        int limit,
+        CancellationToken cancellationToken = default)
+    {
+        if (limit <= 0)
+        {
+            return [];
+        }
+
+        var scopes = await store.ListScopesAsync(cancellationToken);
+        var byId = scopes.ToDictionary(scope => scope.Id);
+        var releases = await store.ListRecentReleasesAsync(limit, cancellationToken);
+
+        return releases
+            .Where(release => byId.ContainsKey(release.ScopeId))
+            .Select(release =>
+            {
+                var scope = byId[release.ScopeId];
+                return new RecentConfigChange(
+                    scope.Id,
+                    scope.Protocol,
+                    DescribeScope(scope),
+                    release.Version,
+                    release.Name,
+                    release.BranchName,
+                    release.PublishedBy,
+                    release.PublishedAt);
+            })
+            .ToArray();
+    }
+
+    /// <summary>Human readable coordinates of a scope, used by the portal.</summary>
+    public static string DescribeScope(ConfigScope scope) => scope.Protocol == ConfigProtocol.Apollo
+        ? $"{scope.AppId} / {scope.Environment} / {scope.Cluster} / {scope.NamespaceName}"
+        : $"{scope.NamespaceId} / {scope.Group} / {scope.DataId}";
 
     public async Task<Result<ConfigReleaseSummary>> GetLatestReleaseAsync(
         Guid scopeId,

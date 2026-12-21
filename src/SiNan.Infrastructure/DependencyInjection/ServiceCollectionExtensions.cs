@@ -40,6 +40,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IConfigCache, InMemoryConfigCache>();
         services.AddSingleton<IConfigChangeNotifier, InMemoryConfigChangeNotifier>();
         services.AddSingleton<IInstanceChangeNotifier, InMemoryInstanceChangeNotifier>();
+        services.AddSingleton<IRecentInstanceActivity, InMemoryRecentInstanceActivity>();
+        services.AddHostedService<InstanceActivityHostedService>();
         services.AddScoped<IInstanceChangePublisher, InstanceChangePublisher>();
 
         var registryOptions = configuration.GetSection(RegistryOptions.SectionName).Get<RegistryOptions>()

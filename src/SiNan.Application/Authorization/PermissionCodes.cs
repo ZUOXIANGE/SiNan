@@ -38,6 +38,29 @@ public static class PermissionCodes
         RegistryView,
         RegistryManage
     ];
+
+    public static readonly IReadOnlyList<PermissionDescriptor> Catalog =
+    [
+        new(IdentityView, "View users, roles and access keys."),
+        new(IdentityManage, "Create users and roles, assign roles and permissions."),
+        new(GovernanceView, "View resource grants."),
+        new(GovernanceManage, "Create and revoke resource grants."),
+        new(AuditView, "Query the audit trail."),
+        new(ConfigView, "Read configuration scopes, items, releases and history."),
+        new(ConfigEdit, "Create scopes, edit draft content and manage gray branches."),
+        new(ConfigPublish, "Publish a configuration release."),
+        new(ConfigRollback, "Roll a scope back to an earlier release."),
+        new(ConfigDelete, "Delete configuration items, branches and scopes."),
+        new(RegistryView, "Read services, instances and discovery results."),
+        new(RegistryManage, "Create services and register, update or deregister instances.")
+    ];
+}
+
+public sealed record PermissionDescriptor(string Code, string Description)
+{
+    public string Domain => Code.Split(':')[0];
+
+    public string Action => Code.Split(':')[1];
 }
 
 public static class RoleNames

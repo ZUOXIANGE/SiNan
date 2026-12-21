@@ -105,6 +105,8 @@ internal sealed class DisabledConfigStore : IConfigStore
 
     public Task<IReadOnlyList<ConfigItem>> ListItemsAsync(Guid scopeId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
+    public Task<int> CountItemsAsync(CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
     public Task<ConfigItem?> FindItemAsync(Guid scopeId, string key, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
     public Task<ConfigItem?> FindItemByIdAsync(Guid itemId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
@@ -130,6 +132,8 @@ internal sealed class DisabledConfigStore : IConfigStore
     public Task<ConfigRelease?> FindReleaseByIdAsync(Guid releaseId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
     public Task<IReadOnlyList<ConfigRelease>> ListReleasesAsync(Guid scopeId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task<IReadOnlyList<ConfigRelease>> ListRecentReleasesAsync(int limit, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
     public Task AddHistoryAsync(ConfigReleaseHistory history, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 

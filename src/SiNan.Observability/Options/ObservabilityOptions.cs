@@ -20,4 +20,12 @@ public sealed class ObservabilityOptions
     public bool MetricsEnabled { get; set; } = true;
 
     public bool LogsEnabled { get; set; } = true;
+
+    /// <summary>
+    /// Base URL of the OpenObserve deployment, used by the portal to link to the
+    /// dashboards that hold the exported metrics, logs and traces (ADR-0012).
+    /// </summary>
+    public string? OpenObserveUrl { get; set; }
+
+    public string? OpenObserveOrganization { get; set; }
 }

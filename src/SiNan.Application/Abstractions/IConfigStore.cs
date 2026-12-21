@@ -40,6 +40,8 @@ public interface IConfigStore
 
     Task<IReadOnlyList<ConfigItem>> ListItemsAsync(Guid scopeId, CancellationToken cancellationToken = default);
 
+    Task<int> CountItemsAsync(CancellationToken cancellationToken = default);
+
     Task<ConfigItem?> FindItemAsync(Guid scopeId, string key, CancellationToken cancellationToken = default);
 
     Task<ConfigItem?> FindItemByIdAsync(Guid itemId, CancellationToken cancellationToken = default);
@@ -68,6 +70,9 @@ public interface IConfigStore
     Task<ConfigRelease?> FindReleaseByIdAsync(Guid releaseId, CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<ConfigRelease>> ListReleasesAsync(Guid scopeId, CancellationToken cancellationToken = default);
+
+    /// <summary>Releases across every scope, newest first. Used by the portal overview.</summary>
+    Task<IReadOnlyList<ConfigRelease>> ListRecentReleasesAsync(int limit, CancellationToken cancellationToken = default);
 
     Task AddHistoryAsync(ConfigReleaseHistory history, CancellationToken cancellationToken = default);
 

@@ -49,6 +49,8 @@ public sealed record ServiceInfoView(
     IReadOnlyList<InstanceSummary> Instances,
     bool ProtectionTriggered);
 
+public sealed record InstanceCounts(int Online, int Offline);
+
 /// <summary>
 /// Registry use cases. Ephemeral instances are kept in the high frequency state
 /// store (heartbeats never touch the database); persistent instances live in the
@@ -404,6 +406,35 @@ public sealed class RegistryService(
 
         var instances = await CollectInstancesAsync(service, cancellationToken);
         return Result<IReadOnlyList<InstanceSummary>>.Success(instances);
+    }
+
+    /// <summary>
+    /// Instance totals across every service for the portal overview. An instance
+    /// counts as online when it is both enabled and healthy. The services are read
+    /// sequentially because the stores are scoped and not safe for concurrent use.
+    /// </summary>
+    public async Task<InstanceCounts> CountInstancesAsync(CancellationToken cancellationToken = default)
+    {
+        var all = await services.ListServicesAsync(null, cancellationToken);
+        var online = 0;
+        var offline = 0;
+
+        foreach (var service in all)
+        {
+            foreach (var instance in await CollectInstancesAsync(service, cancellationToken))
+            {
+                if (instance.Enabled && instance.Healthy)
+                {
+                    online++;
+                }
+                else
+                {
+                    offline++;
+                }
+            }
+        }
+
+        return new InstanceCounts(online, offline);
     }
 
     public async Task<Result<ServiceInfoView>> GetServiceInfoAsync(

@@ -83,6 +83,9 @@ internal sealed class ConfigStore(SiNanDbContext dbContext) : IConfigStore
             .ThenBy(item => item.Key)
             .ToListAsync(cancellationToken);
 
+    public Task<int> CountItemsAsync(CancellationToken cancellationToken = default) =>
+        dbContext.ConfigItems.CountAsync(cancellationToken);
+
     public Task<ConfigItem?> FindItemAsync(Guid scopeId, string key, CancellationToken cancellationToken = default) =>
         dbContext.ConfigItems.FirstOrDefaultAsync(item => item.ScopeId == scopeId && item.Key == key, cancellationToken);
 
@@ -165,6 +168,14 @@ internal sealed class ConfigStore(SiNanDbContext dbContext) : IConfigStore
         await dbContext.ConfigReleases
             .Where(release => release.ScopeId == scopeId)
             .OrderByDescending(release => release.Version)
+            .ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<ConfigRelease>> ListRecentReleasesAsync(
+        int limit,
+        CancellationToken cancellationToken = default) =>
+        await dbContext.ConfigReleases
+            .OrderByDescending(release => release.PublishedAt)
+            .Take(limit)
             .ToListAsync(cancellationToken);
 
     public async Task AddHistoryAsync(ConfigReleaseHistory history, CancellationToken cancellationToken = default) =>

@@ -91,6 +91,17 @@ public static class ConfigurationEndpoints
             .WithAudit("config.scope.get", "config_scope")
             .RequireConfigPermission(PermissionCodes.ConfigView, GrantAction.View);
 
+        group.MapDelete("/{id:guid}", async (
+                Guid id,
+                ConfigService configuration,
+                CancellationToken cancellationToken) =>
+            {
+                var result = await configuration.DeleteScopeAsync(id, cancellationToken);
+                return result.ToHttpResult();
+            })
+            .WithAudit("config.scope.delete", "config_scope")
+            .RequireConfigPermission(PermissionCodes.ConfigDelete, GrantAction.Delete);
+
         group.MapGet("/{id:guid}/items", async (
                 Guid id,
                 ConfigService configuration,
