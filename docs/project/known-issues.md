@@ -23,6 +23,16 @@
 | --- | --- | --- |
 | E1 | 宿主机 `localhost` 可能先解析到 `::1`，而容器端口仅 IPv4 可达 | 客户端与探针应使用可达地址（如 `127.0.0.1`）；部分 SDK 的 HTTP 传输 `ConnectTimeout=Infinite`，会一直挂到超时 |
 | E2 | Docker 宿主机端口 9848 曾出现残留占用 | 测试环境改用 18848/19848/18080 映射 |
+| E3 | PostgreSQL 18+ 官方镜像要求数据卷挂载在 `/var/lib/postgresql` | 挂载 `/var/lib/postgresql/data` 会导致容器启动失败；`docker-compose.yml` 已按新约定配置 |
+| E4 | OpenObserve 只提供 OTLP HTTP 端点（无 OTLP gRPC） | Collector 与 SDK 必须使用 OTLP/HTTP，并显式指定信号路径（`/v1/logs`、`/v1/traces`、`/v1/metrics`） |
+| E5 | OpenTelemetry .NET 的 OTLP 导出器默认使用 gRPC，且不保证自动补信号路径 | 代码中显式设置 `OtlpExportProtocol.HttpProtobuf` 与完整信号 URL，否则数据会静默丢失 |
+
+## 可观测性
+
+| # | 问题 | 说明 |
+| --- | --- | --- |
+| O1 | 未提供 Prometheus 抓取端点（设计文档要求） | 有意偏离：指标通过 OTLP 进入 OpenObserve（ADR-0012） |
+| O2 | 开发环境凭据为明文 | `docker-compose.yml` 与 Collector 配置中的 OpenObserve 账号仅用于本地开发，禁止用于生产 |
 
 ## 未验证项（不得宣称兼容）
 

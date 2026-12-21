@@ -1,0 +1,29 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SiNan.Shared/SiNan.Shared.csproj" />
+    <Project Path="src/SiNan.Domain/SiNan.Domain.csproj" />
+    <Project Path="src/SiNan.Application/SiNan.Application.csproj" />
+    <Project Path="src/SiNan.Infrastructure/SiNan.Infrastructure.csproj" />
+    <Project Path="src/SiNan.Observability/SiNan.Observability.csproj" />
+    <Project Path="src/SiNan.Identity/SiNan.Identity.csproj" />
+    <Project Path="src/SiNan.Governance/SiNan.Governance.csproj" />
+    <Project Path="src/SiNan.Audit/SiNan.Audit.csproj" />
+    <Project Path="src/SiNan.Configuration/SiNan.Configuration.csproj" />
+    <Project Path="src/SiNan.Registry/SiNan.Registry.csproj" />
+    <Project Path="src/SiNan.Compatibility/SiNan.Compatibility.csproj" />
+    <Project Path="src/SiNan.Compatibility.Apollo/SiNan.Compatibility.Apollo.csproj" />
+    <Project Path="src/SiNan.Compatibility.Nacos/SiNan.Compatibility.Nacos.csproj" />
+    <Project Path="src/SiNan.Mcp/SiNan.Mcp.csproj" />
+    <Project Path="src/SiNan.WebApi/SiNan.WebApi.csproj" />
+    <Project Path="src/SiNan.Worker/SiNan.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SiNan.UnitTests/SiNan.UnitTests.csproj" />
+    <Project Path="tests/SiNan.IntegrationTests/SiNan.IntegrationTests.csproj" />
+    <Project Path="tests/SiNan.ArchitectureTests/SiNan.ArchitectureTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/verification/">
+    <Project Path="tests/verification/apollo-net-probe/ApolloNetProbe.csproj" />
+    <Project Path="tests/verification/rednb-nacos-probe/RedNbNacosProbe.csproj" />
+  </Folder>
+</Solution>

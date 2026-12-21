@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net11.0": {
+      "sinan.domain": {
+        "type": "Project",
+        "dependencies": {
+          "SiNan.Shared": "[1.0.0, )"
+        }
+      },
+      "sinan.shared": {
+        "type": "Project"
+      }
+    }
+  }
+}

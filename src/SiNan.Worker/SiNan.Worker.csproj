@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <Description>SiNan background worker: outbox dispatch, expiry cleanup and health checks.</Description>
+    <UserSecretsId>sinan-worker</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SiNan.Application\SiNan.Application.csproj" />
+    <ProjectReference Include="..\SiNan.Infrastructure\SiNan.Infrastructure.csproj" />
+    <ProjectReference Include="..\SiNan.Observability\SiNan.Observability.csproj" />
+    <ProjectReference Include="..\SiNan.Shared\SiNan.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Serilog.Extensions.Hosting" />
+    <PackageReference Include="Serilog.Settings.Configuration" />
+    <PackageReference Include="Serilog.Sinks.Console" />
+  </ItemGroup>
+
+</Project>

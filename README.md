@@ -7,12 +7,13 @@ Cloud Native Configuration & Service Discovery Platform
 
 ## 当前状态
 
-**Phase 0（技术调研与可行性验证）已完成**，尚未进入业务开发（按设计文档要求，Phase 0 评审通过后再进入 Phase 1）。
+**Phase 1（项目基础设施）已完成**；Phase 0（技术调研与可行性验证）已交付。
 
+- 开发状态：`docs/project/development-status.md`
 - 调研报告：`docs/project/phase0-report.md`
 - 实施计划：`docs/project/implementation-plan.md`
 - 兼容性矩阵：`docs/project/compatibility-matrix.md`
-- 开发状态：`docs/project/development-status.md`
+- 本地开发：`docs/development/getting-started.md`
 
 ## Phase 0 关键结论
 
@@ -23,6 +24,7 @@ Cloud Native Configuration & Service Discovery Platform
 | 官方 Apollo .NET SDK 实测 | 5 pass / 0 fail（.NET 11，真实 Apollo 3.1.0） |
 | RedNb.Nacos 实测 | 15 pass / 0 fail（.NET 11，真实 Nacos 3.3.1，默认鉴权） |
 | 架构 | 模块化单体 + 独立 Worker；协议适配器隔离；PostgreSQL + Redis + Outbox |
+| 可观测性 | OpenTelemetry + Serilog OTLP → Collector → **OpenObserve**（指标、日志、Trace 统一后端，ADR-0012） |
 
 ## 仓库结构（当前）
 
@@ -30,20 +32,41 @@ Cloud Native Configuration & Service Discovery Platform
 SiNan/
 ├── 司南.md                       # 设计文档（需求来源）
 ├── README.md
-├── deploy/compose/               # 测试依赖环境（固定版本）
-│   ├── nacos-3.3.1.yml
-│   ├── apollo-3.1.0.yml
-│   └── apollo-sql/               # Apollo v3.1.0 官方建库脚本
+├── SiNan.slnx                    # 解决方案（.NET 11 SDK 格式）
+├── global.json / Directory.Build.props / Directory.Packages.props / NuGet.config
+├── docker-compose.yml            # 开发基础设施：PostgreSQL 19、Redis 8、OTel Collector、OpenObserve
+├── .github/workflows/ci.yml      # CI：restore / build / test
+├── src/                          # 平台源码（模块化单体）
+│   ├── SiNan.Shared / Domain / Application / Infrastructure / Observability
+│   ├── SiNan.Identity / Governance / Audit / Configuration / Registry
+│   ├── SiNan.Compatibility(.Apollo/.Nacos) / SiNan.Mcp
+│   └── SiNan.WebApi / SiNan.Worker
+├── deploy/
+│   ├── compose/                  # 测试依赖环境（固定版本）：nacos-3.3.1.yml、apollo-3.1.0.yml、apollo-sql/
+│   └── observability/            # OTel Collector 配置
 ├── docs/
 │   ├── research/                 # Phase 0 调研与验证结果
 │   ├── compatibility/            # Apollo / Nacos / 依赖兼容性矩阵
-│   ├── adr/                      # 架构决策记录（ADR-0001~0010）
+│   ├── adr/                      # 架构决策记录（ADR-0001~0012）
 │   ├── architecture/             # 系统架构
+│   ├── development/              # 本地开发指南
 │   └── project/                  # 路线图、状态、风险、债务、报告、计划
-└── tests/verification/           # Phase 0 真实验证探针
-    ├── rednb-nacos-probe/        # RedNb.Nacos -> Nacos 3.3.1
-    └── apollo-net-probe/         # 官方 Apollo .NET SDK -> Apollo 3.1.0
+└── tests/
+    ├── SiNan.UnitTests / SiNan.IntegrationTests / SiNan.ArchitectureTests
+    └── verification/             # Phase 0 真实验证探针（RedNb.Nacos、官方 Apollo SDK）
 ```
+
+## 本地开发
+
+```powershell
+docker compose up -d                     # PostgreSQL / Redis / OTel Collector / OpenObserve
+dotnet tool restore
+dotnet dotnet-ef database update --project src/SiNan.Infrastructure
+dotnet run --project src/SiNan.WebApi    # http://localhost:5080
+dotnet test SiNan.slnx
+```
+
+可观测性：三类信号统一进入 OpenObserve（`http://127.0.0.1:15080`，开发账号见 `docs/development/getting-started.md`）。
 
 ## 复现 Phase 0 验证
 

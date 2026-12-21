@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>SiNan identity module: users, roles, permissions, tokens and access keys.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SiNan.Application\SiNan.Application.csproj" />
+    <ProjectReference Include="..\SiNan.Domain\SiNan.Domain.csproj" />
+    <ProjectReference Include="..\SiNan.Shared\SiNan.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

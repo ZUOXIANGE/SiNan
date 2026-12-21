@@ -15,9 +15,9 @@
     SiNan server-side Nacos protocol implementation must not depend on it.
   -->
   <ItemGroup>
-    <PackageReference Include="RedNb.Nacos" Version="2.3.0" />
-    <PackageReference Include="RedNb.Nacos.Grpc" Version="2.3.0" />
-    <PackageReference Include="RedNb.Nacos.Http" Version="2.3.0" />
+    <PackageReference Include="RedNb.Nacos" />
+    <PackageReference Include="RedNb.Nacos.Grpc" />
+    <PackageReference Include="RedNb.Nacos.Http" />
   </ItemGroup>
 
 </Project>

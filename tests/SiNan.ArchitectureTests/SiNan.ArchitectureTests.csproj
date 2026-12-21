@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SiNan.Application\SiNan.Application.csproj" />
+    <ProjectReference Include="..\..\src\SiNan.Audit\SiNan.Audit.csproj" />
+    <ProjectReference Include="..\..\src\SiNan.Compatibility.Apollo\SiNan.Compatibility.Apollo.csproj" />
+    <ProjectReference Include="..\..\src\SiNan.Compatibility.Nacos\SiNan.Compatibility.Nacos.csproj" />
+    <ProjectReference Include="..\..\src\SiNan.Configuration\SiNan.Configuration.csproj" />
+    <ProjectReference Include="..\..\src\SiNan.Domain\SiNan.Domain.csproj" />
+    <ProjectReference Include="..\..\src\SiNan.Governance\SiNan.Governance.csproj" />
+    <ProjectReference Include="..\..\src\SiNan.Identity\SiNan.Identity.csproj" />
+    <ProjectReference Include="..\..\src\SiNan.Infrastructure\SiNan.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\SiNan.Mcp\SiNan.Mcp.csproj" />
+    <ProjectReference Include="..\..\src\SiNan.Observability\SiNan.Observability.csproj" />
+    <ProjectReference Include="..\..\src\SiNan.Registry\SiNan.Registry.csproj" />
+    <ProjectReference Include="..\..\src\SiNan.Shared\SiNan.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>

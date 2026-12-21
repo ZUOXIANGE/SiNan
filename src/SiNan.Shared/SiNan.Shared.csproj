@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>SiNan shared primitives: results, errors, events and module contracts.</Description>
+  </PropertyGroup>
+
+</Project>

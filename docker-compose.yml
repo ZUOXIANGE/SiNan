@@ -1,0 +1,83 @@
+# SiNan development environment.
+#
+# This file contains the platform infrastructure only. Compatibility test
+# dependencies (Nacos 3.3.1, Apollo 3.1.0) live in deploy/compose and are started
+# separately, because they are test fixtures and not part of a SiNan deployment.
+#
+# All credentials below are development values and must never be reused in production.
+name: sinan-dev
+
+services:
+  postgres:
+    image: postgres:19.0
+    container_name: sinan-postgres
+    environment:
+      POSTGRES_DB: sinan
+      POSTGRES_USER: sinan
+      POSTGRES_PASSWORD: sinan
+      TZ: UTC
+    ports:
+      - "5432:5432"
+    volumes:
+      # PostgreSQL 18+ images expect a single mount at /var/lib/postgresql; the
+      # server then keeps its data in a major-version specific subdirectory.
+      # Mounting /var/lib/postgresql/data makes the entrypoint refuse to start.
+      - sinan-postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sinan -d sinan"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  redis:
+    image: redis:8.12.2
+    container_name: sinan-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - sinan-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  otel-collector:
+    image: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.159.0
+    container_name: sinan-otel-collector
+    command: ["--config=/etc/otel-collector.yaml"]
+    volumes:
+      - ./deploy/observability/otel-collector.yaml:/etc/otel-collector.yaml:ro
+    ports:
+      - "4317:4317"   # OTLP gRPC
+      - "4318:4318"   # OTLP HTTP
+    depends_on:
+      - openobserve
+
+  # Observability backend: metrics, logs and traces are all ingested here through
+  # OTLP (see ADR-0012). OpenObserve also exposes an MCP endpoint for AI tooling.
+  openobserve:
+    image: openobserve/openobserve:v1.2.0
+    container_name: sinan-openobserve
+    environment:
+      ZO_ROOT_USER_EMAIL: root@example.com
+      ZO_ROOT_USER_PASSWORD: Complexpass#123
+      ZO_DATA_DIR: /data
+      TZ: UTC
+    ports:
+      - "15080:5080"
+    volumes:
+      - sinan-openobserve-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:5080/healthz || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+volumes:
+  sinan-postgres-data:
+  sinan-redis-data:
+  sinan-openobserve-data:

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>SiNan application layer: use cases, ports and event contracts.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SiNan.Domain\SiNan.Domain.csproj" />
+    <ProjectReference Include="..\SiNan.Shared\SiNan.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

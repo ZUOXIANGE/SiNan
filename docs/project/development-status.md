@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-**Phase 0（技术调研与可行性验证）已完成**，等待评审后进入 Phase 1。
+**Phase 1（项目基础设施）已完成**；Phase 0（技术调研与可行性验证）已交付并提交。
 
 ## 已交付（Phase 0）
 
@@ -46,10 +46,27 @@ ADR-0001 ~ ADR-0010（模块化单体、协议隔离、存储策略、Nacos/Apol
 
 结果文件：`docs/research/verification/rednb-nacos-3.3.1-results.json`、`docs/research/verification/apollo-net-3.1.0-results.json`。
 
+## Phase 1 已交付
+
+| 项 | 内容 |
+| --- | --- |
+| 解决方案与项目结构 | `SiNan.slnx` + 16 个 `src` 项目 + 3 个测试项目 + 2 个验证探针 |
+| 工程约定 | `global.json`（SDK 11.0.101）、`Directory.Build.props`、`Directory.Packages.props`（CPM）、`NuGet.config`（单包源）、`.editorconfig`、依赖锁定文件（ADR-0011） |
+| 基础设施 | EF Core 11 + Npgsql 11 + PostgreSQL 19、Redis 8、Outbox + 事件总线、健康检查、可开关依赖 |
+| 可观测性 | OpenTelemetry（traces/metrics）+ Serilog OTLP（logs），统一进入 OpenObserve（ADR-0012） |
+| 宿主 | `SiNan.WebApi`（健康检查、平台信息端点、异常处理中间件）、`SiNan.Worker`（Outbox 调度） |
+| 协议骨架 | Nacos gRPC proto（`Request`/`BiRequestStream`）已在 .NET 11 上编译通过 |
+| 测试 | 单元 10、架构 6、集成 2，全部通过；构建 0 警告 0 错误 |
+| 迁移 | 初始迁移已应用到真实 PostgreSQL 19（`platform.outbox_messages`） |
+| CI | `.github/workflows/ci.yml`（restore/build/test） |
+| 文档 | `docs/development/getting-started.md`、ADR-0011、ADR-0012、依赖矩阵更新 |
+
+运行时验证（真实容器）：`/health/live`、`/health/ready`、`/api/v1/platform/info` 返回 200；Outbox 记录从 `Pending` 被调度为 `Processed`；日志、Trace、指标均可在 OpenObserve 中检索。
+
 ## 未开始
 
-Phase 1–9 全部未开始（按设计文档要求，Phase 0 未评审前不进入大规模业务开发）。
+Phase 2–9 未开始（Identity/Governance、Configuration 领域、Apollo 兼容、Registry 领域、Nacos 兼容、Web Portal、Cloud Native、MCP/AI）。
 
 ## 下一步
 
-见 `docs/project/implementation-plan.md`（Phase 1 实施计划）。
+进入 Phase 2（Identity 与 Governance），见 `docs/project/implementation-plan.md`。

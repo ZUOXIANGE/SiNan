@@ -16,10 +16,10 @@
     and publish configuration rows, standing in for the admin service.
   -->
   <ItemGroup>
-    <PackageReference Include="Com.Ctrip.Framework.Apollo" Version="3.0.0" />
-    <PackageReference Include="Com.Ctrip.Framework.Apollo.Configuration" Version="3.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Configuration" Version="11.0.1" />
-    <PackageReference Include="MySqlConnector" Version="2.6.2" />
+    <PackageReference Include="Com.Ctrip.Framework.Apollo" />
+    <PackageReference Include="Com.Ctrip.Framework.Apollo.Configuration" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" />
+    <PackageReference Include="MySqlConnector" />
   </ItemGroup>
 
 </Project>

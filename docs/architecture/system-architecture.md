@@ -109,7 +109,7 @@
 
 - 单节点：WebApi + Worker + PostgreSQL + Redis（Compose）。
 - 多节点：WebApi（多副本）+ Worker（多副本）+ 外部 PostgreSQL/Redis；K8s Deployment/Service/HPA/PDB + Helm。
-- 可观测性：OpenTelemetry Collector + Prometheus + Grafana。
+- 可观测性：OpenTelemetry Collector + OpenObserve（指标、日志、Trace 统一后端，见 ADR-0012）。
 
 ## 6. 相关文档
 

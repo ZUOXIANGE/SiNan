@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net11.0": {
+      "sinan.application": {
+        "type": "Project",
+        "dependencies": {
+          "SiNan.Domain": "[1.0.0, )",
+          "SiNan.Shared": "[1.0.0, )"
+        }
+      },
+      "sinan.compatibility": {
+        "type": "Project",
+        "dependencies": {
+          "SiNan.Application": "[1.0.0, )",
+          "SiNan.Shared": "[1.0.0, )"
+        }
+      },
+      "sinan.domain": {
+        "type": "Project",
+        "dependencies": {
+          "SiNan.Shared": "[1.0.0, )"
+        }
+      },
+      "sinan.shared": {
+        "type": "Project"
+      }
+    }
+  }
+}

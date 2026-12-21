@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <Description>SiNan web host: unified management API and protocol compatibility endpoints.</Description>
+    <UserSecretsId>sinan-webapi</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SiNan.Application\SiNan.Application.csproj" />
+    <ProjectReference Include="..\SiNan.Audit\SiNan.Audit.csproj" />
+    <ProjectReference Include="..\SiNan.Compatibility.Apollo\SiNan.Compatibility.Apollo.csproj" />
+    <ProjectReference Include="..\SiNan.Compatibility.Nacos\SiNan.Compatibility.Nacos.csproj" />
+    <ProjectReference Include="..\SiNan.Configuration\SiNan.Configuration.csproj" />
+    <ProjectReference Include="..\SiNan.Governance\SiNan.Governance.csproj" />
+    <ProjectReference Include="..\SiNan.Identity\SiNan.Identity.csproj" />
+    <ProjectReference Include="..\SiNan.Infrastructure\SiNan.Infrastructure.csproj" />
+    <ProjectReference Include="..\SiNan.Mcp\SiNan.Mcp.csproj" />
+    <ProjectReference Include="..\SiNan.Observability\SiNan.Observability.csproj" />
+    <ProjectReference Include="..\SiNan.Registry\SiNan.Registry.csproj" />
+    <ProjectReference Include="..\SiNan.Shared\SiNan.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="Serilog.AspNetCore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SiNan.IntegrationTests" />
+  </ItemGroup>
+
+</Project>
