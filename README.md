@@ -116,6 +116,7 @@ dotnet run --project tests/verification/apollo-net-probe -c Release -- docs/rese
 | 架构方案与决策 | `docs/research/architecture-options.md`、`docs/research/technical-decisions.md`、`docs/adr/` |
 | 真实验证汇总 | `docs/research/verification-summary.md` |
 | 兼容性矩阵 | `docs/compatibility/` |
+| 验收报告 | `docs/acceptance/acceptance-report.md`（含截图与证据） |
 | 项目管理 | `docs/project/` |
 
 ## 许可

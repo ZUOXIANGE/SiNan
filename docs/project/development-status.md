@@ -4,6 +4,8 @@
 
 **Phase 9（MCP、AI 和高级能力）已完成**；Phase 0–8 已交付并提交。设计文档 Phase 0–9 全部交付。
 
+完整验收报告（含截图与证据）：`docs/acceptance/acceptance-report.md`。
+
 ## 已交付（Phase 0）
 
 ### 调研文档（`docs/research/`）

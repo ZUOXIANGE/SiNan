@@ -1,0 +1,6 @@
+appId=diag31184 scope=16d12150-92ee-4328-8517-423120c8e85e v1 published on node A
+STAGE1 (state visible on B): STATUS=200 BODY=[{"namespaceName":"application","notificationId":1,"messages":{"details":{"diag31184+default+application":1}}}]
+published v2 on node B
+STAGE2 (local publish on B): STATUS=200 BODY=[{"namespaceName":"application","notificationId":2,"messages":{"details":{"diag31184+default+application":2}}}]
+published v3 on node A
+STAGE3 (cross node publish): STATUS=200 BODY=[{"namespaceName":"application","notificationId":3,"messages":{"details":{"diag31184+default+application":3}}}]

@@ -1,0 +1,41 @@
+=== kubectl version / context ===
+kind-sinan
+
+=== nodes ===
+NAME                  STATUS                     ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                      CONTAINER-RUNTIME
+sinan-control-plane   Ready                      control-plane   84m   v1.34.0   172.20.0.3    <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2   containerd://2.1.3
+sinan-worker          Ready,SchedulingDisabled   <none>          84m   v1.34.0   172.20.0.2    <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2   containerd://2.1.3
+
+=== helm release ===
+NAME 	NAMESPACE	REVISION	UPDATED                              	STATUS  	CHART      	APP VERSION
+sinan	sinan    	1       	2026-12-21 21:27:21.0368374 +0800 CST	deployed	sinan-0.1.0	1.0.0      
+
+=== deployments ===
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+postgres             1/1     1            1           79m
+redis                1/1     1            1           79m
+sinan-sinan-portal   1/1     1            1           78m
+sinan-sinan-webapi   3/3     3            3           78m
+sinan-sinan-worker   1/1     1            1           78m
+
+=== pods (after node drain recovery) ===
+NAME                                  READY   STATUS    RESTARTS   AGE   IP            NODE                  NOMINATED NODE   READINESS GATES
+postgres-79865d5f6f-rhc5w             1/1     Running   0          75m   10.244.0.8    sinan-control-plane   <none>           <none>
+redis-66c7f7fbf4-896hw                1/1     Running   0          75m   10.244.0.9    sinan-control-plane   <none>           <none>
+sinan-sinan-portal-6664485567-sdhdh   1/1     Running   0          75m   10.244.0.11   sinan-control-plane   <none>           <none>
+sinan-sinan-webapi-74b95b7bf9-psccv   1/1     Running   0          76m   10.244.0.5    sinan-control-plane   <none>           <none>
+sinan-sinan-webapi-74b95b7bf9-qp48s   1/1     Running   0          75m   10.244.0.10   sinan-control-plane   <none>           <none>
+sinan-sinan-webapi-74b95b7bf9-z4vzx   1/1     Running   0          75m   10.244.0.6    sinan-control-plane   <none>           <none>
+sinan-sinan-worker-754ffdd796-s5nv9   1/1     Running   0          75m   10.244.0.7    sinan-control-plane   <none>           <none>
+
+=== pod failure recovery: deleting sinan-sinan-webapi-74b95b7bf9-psccv ===
+pod "sinan-sinan-webapi-74b95b7bf9-psccv" deleted from sinan namespace
+Waiting for deployment "sinan-sinan-webapi" rollout to finish: 2 of 3 updated replicas are available...
+deployment "sinan-sinan-webapi" successfully rolled out
+NAME                                  READY   STATUS    RESTARTS   AGE
+sinan-sinan-webapi-74b95b7bf9-qp48s   1/1     Running   0          76m
+sinan-sinan-webapi-74b95b7bf9-s9mlx   1/1     Running   0          12s
+sinan-sinan-webapi-74b95b7bf9-z4vzx   1/1     Running   0          76m
+
+=== readiness probe through the portal proxy ===
+Healthy
