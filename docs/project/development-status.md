@@ -206,7 +206,14 @@ ADR-0001 ~ ADR-0010（模块化单体、协议隔离、存储策略、Nacos/Apol
 
 1. **镜像与编排**：`docker build` 成功（webapi、portal；worker 同一 Dockerfile）；Chart 通过 `helm lint`，`helm template` 渲染出全部要求对象，多节点 values 额外渲染 HPA。
 2. **多节点工作正常**：Docker Compose 双 API 节点同时启动并完成迁移；节点 B 的长轮询被节点 A 的发布唤醒（`notificationId` 递增）。
-3. **节点故障恢复 / 扩缩容**：**未在 Kubernetes 上实测**——当前环境配置的集群是共享集群，未经许可不部署；清单已渲染验证，运维指南给出操作步骤。
+3. **Kubernetes 部署成功**：在本地 kind 双节点集群安装 Chart，迁移 Job 完成，webapi/worker/portal 全部 Ready，门户反代与 `/health/ready` 正常。
+4. **节点扩缩容正常**：webapi 扩容到 3 副本并全部 Ready；Pod 按 `topologySpreadConstraints` 分布到两个节点。
+5. **节点故障恢复正常**：排空一个节点后，全部 Pod 重新调度到存活节点并恢复 Ready，服务与就绪探针恢复正常。
+
+K8s 验证中发现并修复了两个 Chart 缺陷：迁移 Job 作为 pre-install hook 引用了尚未创建的 ServiceAccount 与 ConfigMap/Secret；
+门户容器丢弃全部 capability 后 nginx 入口脚本无法 chown 缓存目录。两者均已修复并重新验证。
+
+HPA 自动扩缩未验证：kind 集群无法拉取 metrics-server 镜像。手动扩缩容已验证。
 
 多节点验证中发现并修复了两个真实缺陷（详见 ADR-0019）：
 
