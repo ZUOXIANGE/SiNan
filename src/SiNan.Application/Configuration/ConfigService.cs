@@ -64,6 +64,15 @@ public sealed record GrayRuleSummary(
     string UpdatedBy,
     DateTimeOffset UpdatedAt);
 
+public sealed record NacosConfigView(
+    string DataId,
+    string Group,
+    string NamespaceId,
+    string? Content,
+    string? Md5,
+    string ContentType,
+    long LastModified);
+
 /// <summary>
 /// Configuration use cases. Publishing writes the version, release, history and
 /// outbox event in one transaction; readers see the new release immediately
@@ -564,6 +573,137 @@ public sealed class ConfigService(
 
         cache.SetLatestRelease(release);
         return Result<ConfigReleaseSummary>.Success(ToSummary(release));
+    }
+
+    public async Task<Result> DeleteScopeAsync(Guid scopeId, CancellationToken cancellationToken = default)
+    {
+        var scope = await store.FindScopeAsync(scopeId, cancellationToken);
+        if (scope is null)
+        {
+            return Result.Failure(Error.NotFound("config.scope_not_found", "The scope does not exist."));
+        }
+
+        await store.DeleteScopeDataAsync(scopeId, cancellationToken);
+        await store.RemoveScopeAsync(scope, cancellationToken);
+        await store.SaveChangesAsync(cancellationToken);
+
+        cache.Invalidate(scopeId);
+
+        var now = timeProvider.GetUtcNow();
+        foreach (var key in scope.GetNotificationKeys().Distinct(StringComparer.Ordinal))
+        {
+            await notifier.PublishAsync(
+                new ConfigChangeNotification(scopeId, key, scope.LatestVersion + 1, Guid.Empty, now),
+                cancellationToken);
+        }
+
+        await outbox.EnqueueAsync(
+            new SiNanEvent(
+                Guid.NewGuid().ToString("n"),
+                "configuration.deleted",
+                scope.Protocol.ToString(),
+                scope.NotificationKey,
+                scope.LatestVersion + 1,
+                now,
+                $"SiNan.Configuration@{nodeIdentity.NodeId}",
+                null,
+                JsonSerializer.Serialize(
+                    new
+                    {
+                        scopeId,
+                        notificationKey = scope.NotificationKey,
+                        version = scope.LatestVersion + 1,
+                        releaseId = Guid.Empty
+                    },
+                    Json)),
+            cancellationToken);
+
+        return Result.Success();
+    }
+
+    public async Task<Result<NacosConfigView>> GetNacosConfigAsync(
+        string namespaceId,
+        string group,
+        string dataId,
+        CancellationToken cancellationToken = default)
+    {
+        var scope = await store.FindNacosScopeAsync(namespaceId, group, dataId, cancellationToken);
+        if (scope is null)
+        {
+            return Result<NacosConfigView>.Failure(
+                Error.NotFound("config.not_found", "config data not exist"));
+        }
+
+        var release = await store.FindLatestReleaseAsync(scope.Id, cancellationToken);
+        if (release is null)
+        {
+            return Result<NacosConfigView>.Failure(
+                Error.NotFound("config.not_found", "config data not exist"));
+        }
+
+        return Result<NacosConfigView>.Success(new NacosConfigView(
+            dataId,
+            group,
+            namespaceId,
+            release.Content,
+            release.Md5,
+            scope.Format.ToString().ToLowerInvariant(),
+            release.PublishedAt.ToUnixTimeMilliseconds()));
+    }
+
+    public async Task<Result<Guid>> PublishNacosConfigAsync(
+        string namespaceId,
+        string group,
+        string dataId,
+        string content,
+        string? type,
+        string publishedBy,
+        CancellationToken cancellationToken = default)
+    {
+        var scope = await store.FindNacosScopeAsync(namespaceId, group, dataId, cancellationToken);
+
+        if (scope is null)
+        {
+            var format = Enum.TryParse<ConfigFormat>(type, ignoreCase: true, out var parsed)
+                ? parsed
+                : ConfigFormat.Text;
+
+            var created = await CreateNacosScopeAsync(namespaceId, group, dataId, format, cancellationToken);
+            if (!created.IsSuccess)
+            {
+                return created;
+            }
+
+            scope = await store.FindScopeAsync(created.Value, cancellationToken);
+        }
+
+        if (scope is null)
+        {
+            return Result<Guid>.Failure(Error.NotFound("config.scope_not_found", "The scope does not exist."));
+        }
+
+        var draft = await SetDraftContentAsync(scope.Id, content, cancellationToken);
+        if (!draft.IsSuccess)
+        {
+            return Result<Guid>.Failure(draft.Error);
+        }
+
+        var publish = await PublishAsync(scope.Id, "nacos-publish", string.Empty, publishedBy, null, cancellationToken);
+        return publish.IsSuccess
+            ? Result<Guid>.Success(publish.Value.Id)
+            : Result<Guid>.Failure(publish.Error);
+    }
+
+    public async Task<Result> RemoveNacosConfigAsync(
+        string namespaceId,
+        string group,
+        string dataId,
+        CancellationToken cancellationToken = default)
+    {
+        var scope = await store.FindNacosScopeAsync(namespaceId, group, dataId, cancellationToken);
+        return scope is null
+            ? Result.Failure(Error.NotFound("config.not_found", "config data not exist"))
+            : await DeleteScopeAsync(scope.Id, cancellationToken);
     }
 
     public async Task<Result<Guid>> CreateBranchAsync(

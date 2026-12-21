@@ -204,3 +204,30 @@ Client                                        Server
 - 服务端推送失败后的重试/重传策略（次数、间隔）需从推送执行器与客户端 `RpcClient` 进一步确认。
 - `ConfigFuzzyWatchSyncRequest` 的分批语义与 `FINISH_FUZZY_WATCH_INIT_NOTIFY` 需在实现 Fuzzy Watch 前补齐。
 - 集群内部同步请求（`ConfigChangeClusterSyncRequest`、`DistroDataRequest`）不属于客户端表面，SiNan 可自研，但必须保证多节点最终一致。
+
+## 10. Phase 6 实现补充（对真实 SDK 验证后确认）
+
+以下三条无法仅凭 Nacos 服务端源码得出，由 SiNan 实现并用 RedNb.Nacos 2.3.0 端到端验证后确认；详见 ADR-0017。
+
+### 10.1 连接 ID 由服务端分配、客户端回传
+
+- 客户端在 `ServerCheckRequest` 之后读取 `ServerCheckResponse.connectionId`，并在**之后每个** payload 的 `metadata.headers["connectionId"]` 中回传（`ServerCheckRequest` 本身携带的是客户端本地 `clientId`）。
+- 双向流的 `ConnectionSetupRequest` 同样携带该 header，因此它才是关联 unary 调用与双向流的可靠键。
+- 服务端必须按该 header 建连接，而不是按 HTTP/2 传输 ID：unary 与双向流可能落在不同的 HTTP/2 连接上，按传输 ID 建键会让监听/订阅注册在没有 Writer 的连接上，推送被静默丢弃。
+
+### 10.2 租户必须原样回显
+
+- 客户端本地缓存键为 `dataId+group`（租户为空）或 `dataId+group+tenant`（租户非空）。
+- `ConfigChangeNotifyRequest.tenant` 与 `ConfigChangeBatchListenResponse.changedConfigs[].tenant` 若被服务端归一化（例如空值改成 `public`），客户端将查不到缓存条目，**既不回调也不报错**。
+- 结论：服务端归一化只用于自身存储与查询，回给客户端的值必须与客户端发出的一致。
+
+### 10.3 订阅的集群串必须原样回显
+
+- 客户端订阅回调键为 `NamingServiceInfo.GetKey(name, groupName, clusters)`，即 `group@@service`（clusters 为空）或 `group@@service@@clusters`。
+- `NotifySubscriberRequest.serviceInfo.clusters` 若填入实例集群的并集（例如 `DEFAULT`），而客户端订阅时未指定集群（键为 `group@@service`），则回调永远不会被触发。
+- 结论：推送与订阅响应中的 `serviceInfo.clusters` 必须回显客户端请求里的集群串。
+
+### 10.4 客户端会因订阅响应触发一次初始事件
+
+- `SubscribeAsync` 会把 `SubscribeServiceResponse.serviceInfo` 交给本地 holder 做变更检测，缓存中尚无该服务时即视为变更并触发一次订阅回调。
+- 因此「收到第一个订阅事件」不等于「收到服务端推送」；验证推送时必须等待包含预期新实例的事件。

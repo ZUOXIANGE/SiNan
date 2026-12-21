@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using SiNan.Shared.Modules;
 
 namespace SiNan.Compatibility.Nacos;
@@ -10,10 +11,14 @@ namespace SiNan.Compatibility.Nacos;
 /// </summary>
 public static class NacosCompatibilityModule
 {
-    public static ModuleInfo Info { get; } = new("Compatibility.Nacos", "Nacos protocol adapter (3.3.1).", "scaffold");
+    public static ModuleInfo Info { get; } = new("Compatibility.Nacos", "Nacos protocol adapter (3.3.1).", "implemented");
 
     public static IServiceCollection AddNacosCompatibility(this IServiceCollection services, IConfiguration configuration)
     {
+        services.Configure<NacosOptions>(configuration.GetSection(NacosOptions.SectionName));
+        services.AddSingleton<NacosConnectionRegistry>();
+        services.AddSingleton<NacosClientAuthenticator>();
+        services.AddHostedService<NacosPushHostedService>();
         return services;
     }
 }

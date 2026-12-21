@@ -34,6 +34,10 @@ public interface IConfigStore
 
     Task AddScopeAsync(ConfigScope scope, CancellationToken cancellationToken = default);
 
+    Task RemoveScopeAsync(ConfigScope scope, CancellationToken cancellationToken = default);
+
+    Task DeleteScopeDataAsync(Guid scopeId, CancellationToken cancellationToken = default);
+
     Task<IReadOnlyList<ConfigItem>> ListItemsAsync(Guid scopeId, CancellationToken cancellationToken = default);
 
     Task<ConfigItem?> FindItemAsync(Guid scopeId, string key, CancellationToken cancellationToken = default);

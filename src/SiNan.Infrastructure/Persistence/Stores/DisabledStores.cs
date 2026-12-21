@@ -99,6 +99,10 @@ internal sealed class DisabledConfigStore : IConfigStore
 
     public Task AddScopeAsync(ConfigScope scope, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
+    public Task RemoveScopeAsync(ConfigScope scope, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task DeleteScopeDataAsync(Guid scopeId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
     public Task<IReadOnlyList<ConfigItem>> ListItemsAsync(Guid scopeId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
     public Task<ConfigItem?> FindItemAsync(Guid scopeId, string key, CancellationToken cancellationToken = default) => throw DisabledStore.Create();

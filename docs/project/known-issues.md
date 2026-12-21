@@ -4,8 +4,8 @@
 
 | # | 问题 | 影响 | 状态 |
 | --- | --- | --- | --- |
-| 1 | Nacos 3.3.0 起 `ConfigQueryResponse` 支持 304（md5 未变） | 旧 SDK 可能不识别 | 需兼容策略（Phase 6） |
-| 2 | Nacos 心跳参数名 `heartBeat`（服务端）与部分 SDK 的 `beat` 不一致 | HTTP 心跳可能失效 | 已记录；Phase 6 实测并决定兼容策略 |
+| 1 | Nacos 3.3.0 起 `ConfigQueryResponse` 支持 304（md5 未变） | 旧 SDK 可能不识别 | Phase 6 决策：SiNan 不返回 304，配置不存在返回 `errorCode=300`（已实测 RedNb 2.3.0 正常处理） |
+| 2 | Nacos 心跳参数名 `heartBeat`（服务端）与部分 SDK 的 `beat` 不一致 | HTTP 心跳可能失效 | Phase 6 已实现 `heartBeat` 并实测（实例不存在返回 `21003`） |
 | 3 | Nacos HTTP 不支持配置监听与服务订阅（与官方一致） | 仅 gRPC 可用 | 已在矩阵标注 |
 | 4 | Nacos 临时服务拒绝持久实例注册 | 需服务级 ephemeral 约束 | 已实测；Phase 5 实现 |
 | 5 | Nacos 持久实例初始 `healthy=false`，需主动健康检查 | 需实现健康检查 | Phase 5 |
@@ -60,6 +60,18 @@
 | P4 | AccessKey 签名未实现 | 未启用访问密钥的应用完全兼容 |
 | P5 | Admin API 为子集且鉴权不同 | 使用统一身份或显式静态管理令牌，并强制 `config:*` 权限 |
 | P6 | 灰度分支共享草稿条目 | 分支发布使用作用域当前草稿，未实现分支独立条目 |
+
+## Nacos 兼容
+
+| # | 问题 | 说明 |
+| --- | --- | --- |
+| N1 | 连接按客户端回传的 `connectionId` 关联 | 客户端不回传该 header 时退化为按 HTTP/2 传输 ID 建键，跨传输推送依赖「同主体回退投递」（ADR-0017） |
+| N2 | 同主体回退投递可能造成多余推送 | 同一账号下的其他连接也会收到该推送；客户端按类型分派，未命中本地缓存即忽略 |
+| N3 | 监听与订阅为连接绑定的内存状态 | 节点重启后由客户端重连重建；未实现服务端重连后的自动重订阅（redo） |
+| N4 | Fuzzy Watch、Admin API、Console API、AI Registry 未实现 | 首版范围外，已在兼容性矩阵标注 |
+| N5 | CAS（`casMd5`）、加密配置（`encryptedDataKey`）未实现 | 请求字段已解析但未生效；发布始终按最后写入者生效 |
+| N6 | tag / beta / gray 配置未实现 | 灰度仅覆盖 Apollo；Nacos 客户端使用 tag 时将读取不到对应配置 |
+| N7 | 服务端推送无重试/重传 | 推送失败仅记录日志；依赖客户端重连后重新监听/订阅 |
 
 ## 注册中心
 

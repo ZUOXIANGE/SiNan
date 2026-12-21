@@ -7,7 +7,7 @@ Cloud Native Configuration & Service Discovery Platform
 
 ## 当前状态
 
-**Phase 5（Registry 领域）已完成**；Phase 0–4 已交付。官方 Apollo .NET SDK 可零改动接入（已实测）。
+**Phase 6（Nacos 兼容）已完成**；Phase 0–5 已交付。官方 Apollo .NET SDK 与 RedNb.Nacos 客户端均可零改动接入（已实测）。
 
 - 开发状态：`docs/project/development-status.md`
 - 调研报告：`docs/project/phase0-report.md`
@@ -47,7 +47,7 @@ SiNan/
 ├── docs/
 │   ├── research/                 # Phase 0 调研与验证结果
 │   ├── compatibility/            # Apollo / Nacos / 依赖兼容性矩阵
-│   ├── adr/                      # 架构决策记录（ADR-0001~0012）
+│   ├── adr/                      # 架构决策记录（ADR-0001~0017）
 │   ├── architecture/             # 系统架构
 │   ├── development/              # 本地开发指南
 │   └── project/                  # 路线图、状态、风险、债务、报告、计划

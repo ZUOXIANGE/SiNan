@@ -12,6 +12,8 @@ public sealed class InMemoryInstanceChangeNotifier : IInstanceChangeNotifier
 {
     private readonly ConcurrentDictionary<string, List<Channel<InstanceChangeEvent>>> _subscribers = new(StringComparer.Ordinal);
 
+    private readonly List<Channel<InstanceChangeEvent>> _globalSubscribers = [];
+
     public Task PublishAsync(InstanceChangeEvent change, CancellationToken cancellationToken = default)
     {
         if (_subscribers.TryGetValue(change.ServiceKey, out var channels))
@@ -22,7 +24,43 @@ public sealed class InMemoryInstanceChangeNotifier : IInstanceChangeNotifier
             }
         }
 
+        lock (_globalSubscribers)
+        {
+            foreach (var channel in _globalSubscribers.ToArray())
+            {
+                channel.Writer.TryWrite(change);
+            }
+        }
+
         return Task.CompletedTask;
+    }
+
+    public async IAsyncEnumerable<InstanceChangeEvent> SubscribeAllAsync(
+        [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken)
+    {
+        var channel = Channel.CreateUnbounded<InstanceChangeEvent>();
+
+        lock (_globalSubscribers)
+        {
+            _globalSubscribers.Add(channel);
+        }
+
+        try
+        {
+            await foreach (var change in channel.Reader.ReadAllAsync(cancellationToken))
+            {
+                yield return change;
+            }
+        }
+        finally
+        {
+            channel.Writer.TryComplete();
+
+            lock (_globalSubscribers)
+            {
+                _globalSubscribers.Remove(channel);
+            }
+        }
     }
 
     public async IAsyncEnumerable<InstanceChangeEvent> SubscribeAsync(

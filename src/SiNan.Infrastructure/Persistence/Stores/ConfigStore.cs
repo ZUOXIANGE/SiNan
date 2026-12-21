@@ -61,6 +61,21 @@ internal sealed class ConfigStore(SiNanDbContext dbContext) : IConfigStore
     public async Task AddScopeAsync(ConfigScope scope, CancellationToken cancellationToken = default) =>
         await dbContext.ConfigScopes.AddAsync(scope, cancellationToken);
 
+    public Task RemoveScopeAsync(ConfigScope scope, CancellationToken cancellationToken = default)
+    {
+        dbContext.ConfigScopes.Remove(scope);
+        return Task.CompletedTask;
+    }
+
+    public async Task DeleteScopeDataAsync(Guid scopeId, CancellationToken cancellationToken = default)
+    {
+        await dbContext.ConfigItems.Where(item => item.ScopeId == scopeId).ExecuteDeleteAsync(cancellationToken);
+        await dbContext.ConfigVersions.Where(version => version.ScopeId == scopeId).ExecuteDeleteAsync(cancellationToken);
+        await dbContext.ConfigReleases.Where(release => release.ScopeId == scopeId).ExecuteDeleteAsync(cancellationToken);
+        await dbContext.ConfigReleaseHistory.Where(history => history.ScopeId == scopeId).ExecuteDeleteAsync(cancellationToken);
+        await dbContext.ConfigGrayRules.Where(rule => rule.ScopeId == scopeId).ExecuteDeleteAsync(cancellationToken);
+    }
+
     public async Task<IReadOnlyList<ConfigItem>> ListItemsAsync(Guid scopeId, CancellationToken cancellationToken = default) =>
         await dbContext.ConfigItems
             .Where(item => item.ScopeId == scopeId)

@@ -35,6 +35,7 @@ public static class ServiceCollectionExtensions
 
         services.AddSingleton<IPasswordHasher, Pbkdf2PasswordHasher>();
         services.AddSingleton<ITokenIssuer, JwtTokenIssuer>();
+        services.AddSingleton<IAccessTokenValidator, JwtAccessTokenValidator>();
         services.AddSingleton<INodeIdentity, NodeIdentity>();
         services.AddSingleton<IConfigCache, InMemoryConfigCache>();
         services.AddSingleton<IConfigChangeNotifier, InMemoryConfigChangeNotifier>();

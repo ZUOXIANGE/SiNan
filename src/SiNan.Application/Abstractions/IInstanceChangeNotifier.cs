@@ -11,4 +11,7 @@ public interface IInstanceChangeNotifier
     Task PublishAsync(InstanceChangeEvent change, CancellationToken cancellationToken = default);
 
     IAsyncEnumerable<InstanceChangeEvent> SubscribeAsync(string serviceKey, CancellationToken cancellationToken);
+
+    /// <summary>Subscribes to every instance change; used by server side pushers.</summary>
+    IAsyncEnumerable<InstanceChangeEvent> SubscribeAllAsync(CancellationToken cancellationToken);
 }

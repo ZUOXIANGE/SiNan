@@ -24,6 +24,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Server stubs only: the Nacos method name "request" collides with the
+         generated client parameter name, so protocol level tests build their own
+         gRPC method descriptors instead. -->
     <Protobuf Include="Protos\*.proto" GrpcServices="Server" />
   </ItemGroup>
 

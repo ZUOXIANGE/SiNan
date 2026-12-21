@@ -19,4 +19,7 @@ public interface IConfigChangeNotifier
     IAsyncEnumerable<ConfigChangeNotification> SubscribeAsync(
         IReadOnlyCollection<string> watchKeys,
         CancellationToken cancellationToken);
+
+    /// <summary>Subscribes to every configuration change; used by server side pushers.</summary>
+    IAsyncEnumerable<ConfigChangeNotification> SubscribeAllAsync(CancellationToken cancellationToken);
 }

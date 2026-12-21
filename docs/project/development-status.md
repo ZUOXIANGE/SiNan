@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-**Phase 5（Registry 领域）已完成**；Phase 0–4 已交付并提交。
+**Phase 6（Nacos 兼容）已完成**；Phase 0–5 已交付并提交。
 
 ## 已交付（Phase 0）
 
@@ -139,10 +139,38 @@ ADR-0001 ~ ADR-0010（模块化单体、协议隔离、存储策略、Nacos/Apol
 5. **服务订阅与变更推送**：订阅者实时收到 `Registered` / `Deregistered` 变更。
 6. **多节点状态同步**：状态存于共享 Redis，变更经事件通道广播；自动化多节点验证在 Phase 8。
 
+## Phase 6 已交付
+
+| 项 | 内容 |
+| --- | --- |
+| gRPC 表面 | unary `Request/request`（全部业务请求）+ 双向流 `BiRequestStream.requestBiStream`（SetupAck、服务端推送、客户端 ACK）；`metadata.type` 分派、JSON body、`Any.type_url` 留空 |
+| 连接管理 | `ServerCheck` 分配连接 ID 并由客户端回传，连接注册表按该 ID 建键（ADR-0017）；连接关闭时清理其注册的临时实例 |
+| 鉴权 | payload `metadata.headers` 与 HTTP query/header 的 `accessToken` / `Authorization: Bearer`；未认证返回与 Nacos 一致的失败语义 |
+| 配置能力 | 查询、发布、删除、批量监听与 md5 比对、服务端 `ConfigChangeNotifyRequest` 推送（删除推送 `content=null`） |
+| 命名能力 | 实例注册/注销/批量/持久实例、服务查询、服务列表、订阅与 `NotifySubscriberRequest` 推送 |
+| HTTP Client API | `/nacos/v3/client/cs/config`、`/nacos/v3/client/ns/instance`（POST/DELETE、`heartBeat`、`/list`）、`/nacos/v3/auth/user/login`、`/nacos/v3/auth/user/admin` |
+| 应用层扩展 | `ConfigService` 的 Nacos 读写与作用域删除、`IConfigStore` 移除能力、`IAccessTokenValidator`、`IConfigChangeNotifier.SubscribeAllAsync`、`IInstanceChangeNotifier.SubscribeAllAsync` |
+| 宿主 | `SiNanWebHost.Build` 可复用宿主；`AddGrpc` + `MapGrpcService` + `MapNacosHttpEndpoints` |
+| 测试 | 单元 61、架构 6、集成 26（含 8 项 Nacos：协议级 1、HTTP 3、真实 SDK 3、配置流程 1），全部通过；Release 构建 0 警告 |
+| 文档 | ADR-0017、Nacos 兼容性矩阵实现状态、`nacos-grpc-protocol.md` 第 10 节实现补充 |
+
+验收结果（设计文档 Phase 6）：
+
+1. **Nacos 客户端无需修改即可接入**：RedNb.Nacos 2.3.0 在默认鉴权下完成建连、配置读写与实例注册。
+2. **核心功能通过集成测试**：配置监听推送、服务订阅推送、实例注册/查询/注销、HTTP Client API 与鉴权端点。
+3. **协议可脱离 SDK 验证**：协议级测试手工构造 gRPC 报文，验证 SetupAck 与服务端推送。
+4. **兼容性报告完整**：`docs/compatibility/nacos-compatibility-matrix.md` 区分「与 Nacos 的一致性」与「SiNan 实现状态」，并标注 Fuzzy Watch、Admin API、Console API、AI Registry、CAS/加密、tag/beta 未实现。
+
+实现中确认的三条协议细节（详见 ADR-0017 与 `docs/research/nacos-grpc-protocol.md` 第 10 节）：
+
+- 连接必须按客户端回传的 `connectionId` 关联，而非 HTTP/2 传输 ID；
+- 租户（`tenant`）与集群串（`clusters`）必须原样回显，否则客户端查不到本地缓存条目且静默丢弃通知；
+- 客户端会因订阅响应触发一次初始事件，验证推送时不能只等待第一个事件。
+
 ## 未开始
 
-Phase 6–9 未开始（Nacos 兼容、Web Portal、Cloud Native、MCP/AI）。
+Phase 7–9 未开始（Web Portal、Cloud Native、MCP/AI）。
 
 ## 下一步
 
-进入 Phase 6（Nacos 兼容），见 `docs/project/implementation-plan.md`。
+进入 Phase 7（Web Portal），见 `docs/project/implementation-plan.md`。

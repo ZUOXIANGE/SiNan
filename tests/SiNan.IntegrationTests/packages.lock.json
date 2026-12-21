@@ -19,6 +19,21 @@
           "Microsoft.Extensions.Configuration.Binder": "8.0.0"
         }
       },
+      "Google.Protobuf": {
+        "type": "Direct",
+        "requested": "[3.37.1, )",
+        "resolved": "3.37.1",
+        "contentHash": "VqdUbXoLypd3ujQCN4Z06LOlBDMUQT76pLHUhyZDBUdhFRbKUiNljmHyWWUx9MYCLAeenTVoe+mP2jaqnaUsbQ=="
+      },
+      "Grpc.Net.Client": {
+        "type": "Direct",
+        "requested": "[2.85.0, )",
+        "resolved": "2.85.0",
+        "contentHash": "BPMA5mb96ihVQfXTuIUpC1aie2I0ODBD6QCc0UXYS5zQMK6sJW5yck8NZ2ffvGHfOanWyn2Yg0tJbYY3nV+zIw==",
+        "dependencies": {
+          "Grpc.Net.Common": "2.85.0"
+        }
+      },
       "Microsoft.AspNetCore.Mvc.Testing": {
         "type": "Direct",
         "requested": "[11.0.1, )",
@@ -45,6 +60,27 @@
         "requested": "[11.0.0, )",
         "resolved": "11.0.0",
         "contentHash": "ozQ8GJcEAiW6XSKz2RUpdJDvM4l380BdHx/MRB7QJHL2cTH/0js7f/cisCaYMrZvVUj4/HIW80UjXxI+ikQQzQ=="
+      },
+      "RedNb.Nacos": {
+        "type": "Direct",
+        "requested": "[2.3.0, )",
+        "resolved": "2.3.0",
+        "contentHash": "CtOSxRk78/2whdj42+HDi+R1VpSfmnZ/F5qh9hacqbO0i9cXCAwLKikWIy6GxtO6uq6s9+3nCljSVL5uL86vhA==",
+        "dependencies": {
+          "YamlDotNet": "16.3.0"
+        }
+      },
+      "RedNb.Nacos.Grpc": {
+        "type": "Direct",
+        "requested": "[2.3.0, )",
+        "resolved": "2.3.0",
+        "contentHash": "rqJo2emIKso4XCCqa1vT4qJ51AmxsGPm5PtG1y5l/3ShzvQUA9KzK87kjfthrBdeumElEurv+rquPHpXECX33g==",
+        "dependencies": {
+          "Google.Protobuf": "3.33.3",
+          "Grpc.Net.Client": "2.76.0",
+          "RedNb.Nacos": "2.3.0",
+          "RedNb.Nacos.Http": "2.3.0"
+        }
       },
       "xunit": {
         "type": "Direct",
@@ -84,14 +120,6 @@
         "type": "Transitive",
         "resolved": "2.85.0",
         "contentHash": "cpYu/nw/QhwHcRZMJbYD8lEllKrdwYMiDS4U3oH61nhYPUMNkcCcef4ulv11svHvTBThYV+ju332N9bCrfe7cQ=="
-      },
-      "Grpc.Net.Client": {
-        "type": "Transitive",
-        "resolved": "2.85.0",
-        "contentHash": "BPMA5mb96ihVQfXTuIUpC1aie2I0ODBD6QCc0UXYS5zQMK6sJW5yck8NZ2ffvGHfOanWyn2Yg0tJbYY3nV+zIw==",
-        "dependencies": {
-          "Grpc.Net.Common": "2.85.0"
-        }
       },
       "Grpc.Net.ClientFactory": {
         "type": "Transitive",
@@ -248,11 +276,11 @@
       },
       "Microsoft.Extensions.Http": {
         "type": "Transitive",
-        "resolved": "8.0.1",
-        "contentHash": "kDYeKJUzh0qeg/AI+nSr3ffthmXYQTEb0nS9qRC7YhSbbuN4M4NPbaB77AJwtkTnCV9XZ7qYj3dkZaNcyl73EA==",
+        "resolved": "10.0.1",
+        "contentHash": "ZXJup9ReE1Ot3M8jqcw1b/lnc8USxyYS3cyLsssU39u04TES9JNGviWUGIvP3K7mMU3TF7kQl2aS0SmVwegflw==",
         "dependencies": {
-          "Microsoft.Extensions.Diagnostics": "8.0.1",
-          "Microsoft.Extensions.Logging": "8.0.1"
+          "Microsoft.Extensions.Diagnostics": "10.0.1",
+          "Microsoft.Extensions.Logging": "10.0.1"
         }
       },
       "Microsoft.Extensions.Logging": {
@@ -493,6 +521,11 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
+      "YamlDotNet": {
+        "type": "Transitive",
+        "resolved": "16.3.0",
+        "contentHash": "SgMOdxbz8X65z8hraIs6hOEdnkH6hESTAIUa7viEngHOYaH+6q5XJmwr1+yb9vJpNQ19hCQY69xbFsLtXpobQA=="
+      },
       "sinan.application": {
         "type": "Project",
         "dependencies": {
@@ -644,12 +677,6 @@
           "FluentValidation": "12.2.0"
         }
       },
-      "Google.Protobuf": {
-        "type": "CentralTransitive",
-        "requested": "[3.37.1, )",
-        "resolved": "3.37.1",
-        "contentHash": "VqdUbXoLypd3ujQCN4Z06LOlBDMUQT76pLHUhyZDBUdhFRbKUiNljmHyWWUx9MYCLAeenTVoe+mP2jaqnaUsbQ=="
-      },
       "Grpc.AspNetCore": {
         "type": "CentralTransitive",
         "requested": "[2.85.0, )",
@@ -754,6 +781,16 @@
         "contentHash": "fHlOPP0ySrwQHKFtFC42j32z3CwkTXxDTpxLAQn6wN/SO+6rivh5SOgsJdqAFFIm1HpDFuI0VSSh/E+veighKA==",
         "dependencies": {
           "OpenTelemetry.Api": "[1.22.0, 2.0.0)"
+        }
+      },
+      "RedNb.Nacos.Http": {
+        "type": "CentralTransitive",
+        "requested": "[2.3.0, )",
+        "resolved": "2.3.0",
+        "contentHash": "O/Skbhu7XfwtL7cVWkRo1twDoEbR3vGUoqqXO3xHe9nIQqqiYPX6VEnYXc0DfuHElcSphcP7k4KGwbvYlA6iuA==",
+        "dependencies": {
+          "Microsoft.Extensions.Http": "10.0.1",
+          "RedNb.Nacos": "2.3.0"
         }
       },
       "Serilog.AspNetCore": {

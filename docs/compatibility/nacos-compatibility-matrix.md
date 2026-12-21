@@ -34,6 +34,33 @@
 | Nacos 1.x / 2.x | 旧 HTTP OpenAPI、旧协议分支 | — | **不支持**（设计文档要求） | ADR-0004 |
 | 多节点一致性 | Distro / 配置传播 | L3 | 未验证；Phase 8 | `nacos-analysis.md` |
 
+## SiNan 实现状态（Phase 6）
+
+上表描述「SiNan 与 Nacos 3.3.1 的行为一致性」；下表描述「SiNan 是否已实现该能力」。验证方式：`tests/SiNan.IntegrationTests/Nacos/`（协议级 + HTTP + 真实 RedNb.Nacos 2.3.0）。
+
+| 能力 | 状态 | 证据 |
+| --- | --- | --- |
+| gRPC unary `Request/request` 分派 | **已实现 + 已实测** | `NacosProtocolTests`、`NacosSdkTests` |
+| gRPC 双向流 `requestBiStream`（SetupAck、ACK、推送） | **已实现 + 已实测** | 同上 |
+| 连接关联（`ServerCheck` 分配 ID，客户端回传） | **已实现 + 已实测** | ADR-0017 §2 |
+| 鉴权（`accessToken` / `Authorization: Bearer`，未认证拒绝） | **已实现 + 已实测** | `NacosSdkTests.Unauthenticated_clients_are_rejected` |
+| 配置查询 / 发布 / 删除 | **已实现 + 已实测** | `NacosSdkTests`、`NacosHttpTests` |
+| 配置批量监听 + 服务端推送（`ConfigChangeNotifyRequest`） | **已实现 + 已实测** | `NacosProtocolTests`、`NacosSdkTests` |
+| 实例注册 / 注销 / 批量 / 持久实例 | **已实现 + 已实测** | `NacosSdkTests`、`NacosHttpTests` |
+| 服务查询 / 服务列表 | **已实现 + 已实测** | `NacosSdkTests` |
+| 服务订阅 + 服务端推送（`NotifySubscriberRequest`） | **已实现 + 已实测** | `NacosSdkTests` |
+| `ServerCheck` / `HealthCheck` | **已实现 + 已实测** | SDK 建连与保活 |
+| 连接断开清理临时实例 | **已实现** | `NacosBiStreamService` 清理逻辑 |
+| HTTP Client API（配置、实例、心跳、列表） | **已实现 + 已实测** | `NacosHttpTests` |
+| 登录与首次管理员（`/v3/auth/user/login`、`/v3/auth/user/admin`） | **已实现 + 已实测** | `NacosHttpTests` |
+| Fuzzy Watch（`ConfigFuzzyWatch*` / `NamingFuzzyWatch*`） | **未实现** | 首版范围外 |
+| Nacos Admin API（`/v3/admin/**`） | **未实现** | 使用 SiNan 自有管理面 |
+| Console API（`/v3/console/**`） | **不兼容**（仅健康检查） | 设计文档要求 |
+| AI Registry | **未实现** | 首版范围外 |
+| CAS（`casMd5`）、加密配置（`encryptedDataKey`） | **未实现** | 请求字段已解析但未生效 |
+| tag / beta / gray 配置 | **未实现** | Phase 3/4 灰度仅覆盖 Apollo |
+| 多节点一致性（Distro / 配置传播） | **未实现** | Phase 8 |
+
 ## 已知限制与差异（必须写入产品文档）
 
 1. 3.3.0 起 `ConfigQueryResponse` 支持 304，旧 SDK 可能不识别 → 需要兼容策略。
