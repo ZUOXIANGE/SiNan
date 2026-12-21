@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-**Phase 6（Nacos 兼容）已完成**；Phase 0–5 已交付并提交。
+**Phase 7（Web Portal）已完成**；Phase 0–6 已交付并提交。
 
 ## 已交付（Phase 0）
 
@@ -167,10 +167,32 @@ ADR-0001 ~ ADR-0010（模块化单体、协议隔离、存储策略、Nacos/Apol
 - 租户（`tenant`）与集群串（`clusters`）必须原样回显，否则客户端查不到本地缓存条目且静默丢弃通知；
 - 客户端会因订阅响应触发一次初始事件，验证推送时不能只等待第一个事件。
 
+## Phase 7 已交付
+
+| 项 | 内容 |
+| --- | --- |
+| 前端工程 | `web/`：React 19、TypeScript、Vite 8、Ant Design 6、TanStack Query、Zustand、React Router 7、ECharts、Axios；路由级代码分割 |
+| 页面 | 总览、配置管理（作用域列表 / 详情：配置项、全文内容、发布记录、变更历史、灰度分支、配置对比）、服务发现（服务 / 实例 / 服务发现视图）、统一治理（用户 / 角色 / 资源授权）、审计中心、可观测性、设置 |
+| API 层 | `src/api/*` 类型化模块 + `types.ts` 契约镜像；统一错误文案；401 自动清理会话并跳转登录 |
+| 权限 | 服务端强制；前端按 `/api/v1/auth/me` 隐藏导航、页面与操作；角色编辑器使用服务端权限目录 |
+| 国际化 | 中英文词典（键由 `zh.ts` 推导，`en.ts` 类型约束）+ Ant Design 与 dayjs locale；语言与主题持久化 |
+| 新增后端端点 | `GET /api/v1/overview`、`GET /api/v1/observability/summary`、`GET /api/v1/permissions`、`DELETE /api/v1/config/scopes/{id}` |
+| 测试 | 单元 61、架构 6、集成 27（含 `PortalApiTests`）；前端 `npm run typecheck` + `npm run build` + Playwright 冒烟测试 |
+| 文档 | ADR-0018、开发指南新增门户章节 |
+
+验收结果（设计文档 Phase 7）：
+
+1. **前后端接口完整**：Portal 所需的总览、可观测性、权限目录与作用域删除端点已补齐并有集成测试。
+2. **权限控制正常**：匿名访问返回 401；无权限账号的总览只返回可见域（计数为 0、列表为空），页面与按钮按权限隐藏。
+3. **核心功能可通过 UI 操作**：Playwright 冒烟测试完成登录、新建 Nacos 作用域、打开作用域详情、新建服务、注册实例，并渲染治理 / 审计 / 可观测性 / 设置页面，全程无页面错误。
+4. **页面具备基本可用性**：响应式侧边栏、加载 / 错误 / 空态、表格分页、详情抽屉与二次确认。
+
+端到端测试捕获并修复的真实缺陷：`ObservabilityOptions` 未在 DI 中绑定，导致可观测性页面的 OpenObserve 地址为空。
+
 ## 未开始
 
-Phase 7–9 未开始（Web Portal、Cloud Native、MCP/AI）。
+Phase 8–9 未开始（Cloud Native、MCP/AI）。
 
 ## 下一步
 
-进入 Phase 7（Web Portal），见 `docs/project/implementation-plan.md`。
+进入 Phase 8（Cloud Native），见 `docs/project/implementation-plan.md`。

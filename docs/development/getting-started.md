@@ -86,6 +86,30 @@ curl -X POST http://127.0.0.1:5080/api/v1/auth/login `
 登录响应为扁平对象（`accessToken`、`tokenTtl`、`globalAdmin`、`username`），与 Nacos 3.3 一致。
 开发环境的签名密钥来自 `appsettings.Development.json`，生产环境必须通过配置或密钥管理注入。
 
+## 4.2 Web Portal
+
+Portal 是独立的前端工程（`web/`），通过 `/api/v1` 与运行中的宿主通信。
+
+```powershell
+cd web
+npm install
+npm run dev        # http://127.0.0.1:5173，/api 与 /health 代理到 http://127.0.0.1:5080
+```
+
+代理目标可用环境变量覆盖：`$env:SINAN_API='http://127.0.0.1:6000'; npm run dev`。
+
+首次访问在登录页切换到「初始化管理员」创建第一个账号，随后即可登录。
+
+| 命令 | 说明 |
+| --- | --- |
+| `npm run typecheck` | TypeScript 严格模式类型检查 |
+| `npm run build` | 类型检查 + 生产构建，产物在 `web/dist` |
+| `npm run preview` | 预览生产构建（同样带 `/api` 代理） |
+| `npm run e2e` | Playwright 冒烟测试，需要门户与宿主同时运行 |
+
+端到端测试驱动本机已安装的 Chrome（`channel: 'chrome'`），不下载浏览器；
+门户地址可用 `PORTAL_URL` 覆盖（默认 `http://127.0.0.1:5173`）。
+
 ## 5. 可观测性
 
 - 三类信号（logs、traces、metrics）统一走 OTLP/HTTP：`Observability:OtlpEndpoint`（默认 `http://127.0.0.1:4318`）。

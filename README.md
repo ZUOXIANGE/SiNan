@@ -7,7 +7,7 @@ Cloud Native Configuration & Service Discovery Platform
 
 ## 当前状态
 
-**Phase 6（Nacos 兼容）已完成**；Phase 0–5 已交付。官方 Apollo .NET SDK 与 RedNb.Nacos 客户端均可零改动接入（已实测）。
+**Phase 7（Web Portal）已完成**；Phase 0–6 已交付。官方 Apollo .NET SDK 与 RedNb.Nacos 客户端均可零改动接入（已实测），并提供覆盖配置、服务发现、治理、审计与可观测性的 Web Portal。
 
 - 开发状态：`docs/project/development-status.md`
 - 调研报告：`docs/project/phase0-report.md`
@@ -41,6 +41,12 @@ SiNan/
 │   ├── SiNan.Identity / Governance / Audit / Configuration / Registry
 │   ├── SiNan.Compatibility(.Apollo/.Nacos) / SiNan.Mcp
 │   └── SiNan.WebApi / SiNan.Worker
+├── web/                          # Web Portal（React + TypeScript + Vite + Ant Design）
+│   ├── src/api/                  # 类型化 API 模块与契约镜像
+│   ├── src/pages/                # 总览 / 配置 / 服务发现 / 治理 / 审计 / 可观测性 / 设置
+│   ├── src/components/           # 布局、权限守卫、图表与通用视图
+│   ├── src/i18n/                 # 中英文词典
+│   └── e2e/                      # Playwright 冒烟测试
 ├── deploy/
 │   ├── compose/                  # 测试依赖环境（固定版本）：nacos-3.3.1.yml、apollo-3.1.0.yml、apollo-sql/
 │   └── observability/            # OTel Collector 配置
@@ -64,6 +70,14 @@ dotnet tool restore
 dotnet dotnet-ef database update --project src/SiNan.Infrastructure
 dotnet run --project src/SiNan.WebApi    # http://localhost:5080
 dotnet test SiNan.slnx
+```
+
+Web Portal：
+
+```powershell
+cd web
+npm install
+npm run dev                             # http://127.0.0.1:5173（/api 代理到 5080）
 ```
 
 可观测性：三类信号统一进入 OpenObserve（`http://127.0.0.1:15080`，开发账号见 `docs/development/getting-started.md`）。

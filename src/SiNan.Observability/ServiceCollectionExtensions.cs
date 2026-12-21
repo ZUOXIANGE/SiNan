@@ -19,6 +19,10 @@ public static class ServiceCollectionExtensions
         IConfiguration configuration,
         string serviceName)
     {
+        // Bound so that hosts other than the exporter setup (for example the
+        // portal observability endpoint) can read the same section.
+        services.Configure<ObservabilityOptions>(configuration.GetSection(ObservabilityOptions.SectionName));
+
         var options = configuration.GetSection(ObservabilityOptions.SectionName).Get<ObservabilityOptions>()
                       ?? new ObservabilityOptions();
 
