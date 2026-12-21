@@ -1,0 +1,25 @@
+# Multi node deployment: several API replicas spread over the nodes, an
+# autoscaler, a disruption budget and an independent worker.
+webapi:
+  replicaCount: 3
+  autoscaling:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 8
+    targetCPUUtilizationPercentage: 70
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 2
+  resources:
+    requests:
+      cpu: 200m
+      memory: 512Mi
+    limits:
+      cpu: "2"
+      memory: 1Gi
+
+worker:
+  replicaCount: 2
+
+portal:
+  replicaCount: 2

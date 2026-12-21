@@ -1,0 +1,11 @@
+apiVersion: v2
+name: sinan
+description: SiNan - unified configuration management and service discovery platform
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - configuration
+  - service-discovery
+  - apollo
+  - nacos

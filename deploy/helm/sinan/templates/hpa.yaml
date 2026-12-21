@@ -1,0 +1,33 @@
+{{- if and .Values.webapi.enabled .Values.webapi.autoscaling.enabled }}
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ include "sinan.fullname" . }}-webapi
+  labels:
+    {{- include "sinan.labels" . | nindent 4 }}
+    app.kubernetes.io/component: webapi
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ include "sinan.fullname" . }}-webapi
+  minReplicas: {{ .Values.webapi.autoscaling.minReplicas }}
+  maxReplicas: {{ .Values.webapi.autoscaling.maxReplicas }}
+  metrics:
+    {{- if .Values.webapi.autoscaling.targetCPUUtilizationPercentage }}
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.webapi.autoscaling.targetCPUUtilizationPercentage }}
+    {{- end }}
+    {{- if .Values.webapi.autoscaling.targetMemoryUtilizationPercentage }}
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.webapi.autoscaling.targetMemoryUtilizationPercentage }}
+    {{- end }}
+{{- end }}

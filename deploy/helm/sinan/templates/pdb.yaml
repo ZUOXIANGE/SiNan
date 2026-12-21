@@ -1,0 +1,15 @@
+{{- if and .Values.webapi.enabled .Values.webapi.podDisruptionBudget.enabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "sinan.fullname" . }}-webapi
+  labels:
+    {{- include "sinan.labels" . | nindent 4 }}
+    app.kubernetes.io/component: webapi
+spec:
+  minAvailable: {{ .Values.webapi.podDisruptionBudget.minAvailable }}
+  selector:
+    matchLabels:
+      {{- include "sinan.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: webapi
+{{- end }}

@@ -56,6 +56,107 @@ services:
     depends_on:
       - openobserve
 
+  # SiNan itself. The stack starts infrastructure only by default; add the app
+  # with `docker compose --profile app up -d`. Scale the API with
+  # `--scale webapi=2` to exercise multi node behaviour.
+  webapi:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile
+      target: webapi
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      Infrastructure__Database__Enabled: "true"
+      Infrastructure__Database__ConnectionString: Host=postgres;Port=5432;Database=sinan;Username=sinan;Password=sinan
+      Infrastructure__Database__MigrateOnStartup: ${SINAN_MIGRATE_ON_STARTUP:-true}
+      Infrastructure__Redis__Enabled: "true"
+      Infrastructure__Redis__ConnectionString: redis:6379
+      Infrastructure__Outbox__Enabled: "true"
+      Jwt__Issuer: sinan
+      Jwt__Audience: sinan
+      Jwt__SigningKey: ${SINAN_JWT_SIGNING_KEY:-development-only-signing-key-change-me-0123456789}
+      Observability__OtlpEndpoint: http://otel-collector:4318
+      Observability__OpenObserveUrl: http://127.0.0.1:15080
+    ports:
+      - "5080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:8080/health/ready || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  worker:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile
+      target: worker
+    environment:
+      DOTNET_ENVIRONMENT: Production
+      Infrastructure__Database__Enabled: "true"
+      Infrastructure__Database__ConnectionString: Host=postgres;Port=5432;Database=sinan;Username=sinan;Password=sinan
+      Infrastructure__Redis__Enabled: "true"
+      Infrastructure__Redis__ConnectionString: redis:6379
+      Infrastructure__Outbox__Enabled: "true"
+      Observability__OtlpEndpoint: http://otel-collector:4318
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # A second API node on a fixed host port. Scaling `webapi` cannot be used for a
+  # multi node check because a scaled service cannot publish a fixed host port;
+  # this service gives both nodes a stable address for cross node verification.
+  webapi2:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile
+      target: webapi
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      Infrastructure__Database__Enabled: "true"
+      Infrastructure__Database__ConnectionString: Host=postgres;Port=5432;Database=sinan;Username=sinan;Password=sinan
+      Infrastructure__Database__MigrateOnStartup: ${SINAN_MIGRATE_ON_STARTUP:-true}
+      Infrastructure__Redis__Enabled: "true"
+      Infrastructure__Redis__ConnectionString: redis:6379
+      Infrastructure__Outbox__Enabled: "true"
+      Jwt__Issuer: sinan
+      Jwt__Audience: sinan
+      Jwt__SigningKey: ${SINAN_JWT_SIGNING_KEY:-development-only-signing-key-change-me-0123456789}
+      Observability__OtlpEndpoint: http://otel-collector:4318
+      Observability__OpenObserveUrl: http://127.0.0.1:15080
+    ports:
+      - "5081:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  portal:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile.portal
+      target: portal
+    environment:
+      SINAN_API_UPSTREAM: http://webapi:8080
+    ports:
+      - "5173:8080"
+    depends_on:
+      - webapi
+
   # Observability backend: metrics, logs and traces are all ingested here through
   # OTLP (see ADR-0012). OpenObserve also exposes an MCP endpoint for AI tooling.
   openobserve:

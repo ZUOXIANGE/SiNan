@@ -7,7 +7,7 @@ Cloud Native Configuration & Service Discovery Platform
 
 ## 当前状态
 
-**Phase 7（Web Portal）已完成**；Phase 0–6 已交付。官方 Apollo .NET SDK 与 RedNb.Nacos 客户端均可零改动接入（已实测），并提供覆盖配置、服务发现、治理、审计与可观测性的 Web Portal。
+**Phase 8（Cloud Native）已完成**；Phase 0–7 已交付。官方 Apollo .NET SDK 与 RedNb.Nacos 客户端均可零改动接入（已实测），提供 Web Portal，并具备容器镜像、Docker Compose、Helm Chart 与运维文档。
 
 - 开发状态：`docs/project/development-status.md`
 - 调研报告：`docs/project/phase0-report.md`
@@ -49,13 +49,16 @@ SiNan/
 │   └── e2e/                      # Playwright 冒烟测试
 ├── deploy/
 │   ├── compose/                  # 测试依赖环境（固定版本）：nacos-3.3.1.yml、apollo-3.1.0.yml、apollo-sql/
+│   ├── docker/                   # Dockerfile（webapi / worker / portal）与 nginx 模板
+│   ├── helm/sinan/               # Helm Chart（Deployment/Service/ConfigMap/Secret/RBAC/HPA/PDB/迁移 Job）
 │   └── observability/            # OTel Collector 配置
 ├── docs/
 │   ├── research/                 # Phase 0 调研与验证结果
 │   ├── compatibility/            # Apollo / Nacos / 依赖兼容性矩阵
-│   ├── adr/                      # 架构决策记录（ADR-0001~0017）
+│   ├── adr/                      # 架构决策记录（ADR-0001~0019）
 │   ├── architecture/             # 系统架构
 │   ├── development/              # 本地开发指南
+│   ├── operations/               # 运维指南（安装/升级/回滚/备份/扩缩容/安全）
 │   └── project/                  # 路线图、状态、风险、债务、报告、计划
 └── tests/
     ├── SiNan.UnitTests / SiNan.IntegrationTests / SiNan.ArchitectureTests

@@ -1,0 +1,23 @@
+{{- if .Values.portal.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "sinan.fullname" . }}-portal
+  labels:
+    {{- include "sinan.labels" . | nindent 4 }}
+    app.kubernetes.io/component: portal
+  {{- with .Values.portal.service.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  type: {{ .Values.portal.service.type }}
+  ports:
+    - name: http
+      port: {{ .Values.portal.service.port }}
+      targetPort: http
+      protocol: TCP
+  selector:
+    {{- include "sinan.selectorLabels" . | nindent 4 }}
+    app.kubernetes.io/component: portal
+{{- end }}

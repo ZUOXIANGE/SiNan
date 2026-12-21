@@ -1,0 +1,22 @@
+SiNan {{ .Chart.AppVersion }} has been released as {{ .Release.Name }} in namespace {{ .Release.Namespace }}.
+
+Components:
+  webapi : {{ if .Values.webapi.enabled }}{{ if .Values.webapi.autoscaling.enabled }}{{ .Values.webapi.autoscaling.minReplicas }}-{{ .Values.webapi.autoscaling.maxReplicas }} replicas (HPA){{ else }}{{ .Values.webapi.replicaCount }} replica(s){{ end }}{{ else }}disabled{{ end }}
+  worker : {{ if .Values.worker.enabled }}{{ .Values.worker.replicaCount }} replica(s){{ else }}disabled{{ end }}
+  portal : {{ if .Values.portal.enabled }}{{ .Values.portal.replicaCount }} replica(s){{ else }}disabled{{ end }}
+
+The first administrator is created through the API:
+
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "sinan.fullname" . }}-webapi {{ .Values.webapi.service.port }}:{{ .Values.webapi.service.port }}
+  curl -X POST http://127.0.0.1:{{ .Values.webapi.service.port }}/api/v1/auth/bootstrap \
+    -H "Content-Type: application/json" \
+    -d '{"username":"root","password":"<strong-password>"}'
+
+{{- if .Values.ingress.enabled }}
+Portal: http{{ if .Values.ingress.tls }}s{{ end }}://{{ .Values.ingress.host }}
+{{- else }}
+Portal:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "sinan.fullname" . }}-portal 8080:{{ .Values.portal.service.port }}
+{{- end }}
+
+Health probes: /health/live and /health/ready on the webapi service.

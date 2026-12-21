@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-**Phase 7（Web Portal）已完成**；Phase 0–6 已交付并提交。
+**Phase 8（Cloud Native）已完成**；Phase 0–7 已交付并提交。
 
 ## 已交付（Phase 0）
 
@@ -189,10 +189,36 @@ ADR-0001 ~ ADR-0010（模块化单体、协议隔离、存储策略、Nacos/Apol
 
 端到端测试捕获并修复的真实缺陷：`ObservabilityOptions` 未在 DI 中绑定，导致可观测性页面的 OpenObserve 地址为空。
 
+## Phase 8 已交付
+
+| 项 | 内容 |
+| --- | --- |
+| 镜像 | `deploy/docker/Dockerfile`（webapi / worker 双目标）、`deploy/docker/Dockerfile.portal`（Node 构建 + nginx）、`.dockerignore` |
+| Docker Compose | 根 compose 增加 `app` profile：webapi、webapi2（多节点验证用）、worker、portal |
+| Helm Chart | `deploy/helm/sinan`：Deployment、Service、ConfigMap、Secret、ServiceAccount、Role/RoleBinding、HPA、PDB、探针、资源请求与限制、迁移 Job、Ingress；`values-multi-node.yaml` |
+| 迁移 | `SiNan.Worker --migrate` 一次性入口；Chart 以 `pre-install`/`pre-upgrade` hook 运行，API 副本关闭启动迁移 |
+| 安全基线 | 非 root、只读根文件系统、丢弃全部 capability、仅 `/tmp` 为 emptyDir |
+| 运维文档 | `docs/operations/operations-guide.md`（安装、升级、回滚、备份恢复、故障排查、扩缩容、配置迁移、数据迁移、安全配置） |
+| 测试 | 单元 61、架构 6、集成 28（含长轮询回归测试），Release 构建 0 警告 |
+| 文档 | ADR-0019 |
+
+验收结果（设计文档 Phase 8）：
+
+1. **镜像与编排**：`docker build` 成功（webapi、portal；worker 同一 Dockerfile）；Chart 通过 `helm lint`，`helm template` 渲染出全部要求对象，多节点 values 额外渲染 HPA。
+2. **多节点工作正常**：Docker Compose 双 API 节点同时启动并完成迁移；节点 B 的长轮询被节点 A 的发布唤醒（`notificationId` 递增）。
+3. **节点故障恢复 / 扩缩容**：**未在 Kubernetes 上实测**——当前环境配置的集群是共享集群，未经许可不部署；清单已渲染验证，运维指南给出操作步骤。
+
+多节点验证中发现并修复了两个真实缺陷（详见 ADR-0019）：
+
+- 跨节点配置事件只携带协议键，Apollo 监听使用内部键 → 跨节点长轮询永不唤醒；修复为载荷携带全部路由键并逐键通知。
+- 长轮询请求内复用已跟踪实体 → 收到通知后仍判定无变更；修复为通过新作用域重新查询（v1/v2 均已修复）。
+
+两者均有回归测试。
+
 ## 未开始
 
-Phase 8–9 未开始（Cloud Native、MCP/AI）。
+Phase 9 未开始（MCP、AI 与高级能力）。
 
 ## 下一步
 
-进入 Phase 8（Cloud Native），见 `docs/project/implementation-plan.md`。
+进入 Phase 9（MCP、AI 和高级能力），见 `docs/project/implementation-plan.md`。

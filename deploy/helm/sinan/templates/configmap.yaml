@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "sinan.fullname" . }}-config
+  labels:
+    {{- include "sinan.labels" . | nindent 4 }}
+data:
+  ASPNETCORE_ENVIRONMENT: Production
+  ASPNETCORE_URLS: http://+:8080
+  Infrastructure__Database__Enabled: "true"
+  # Migrations run as a separate job so that the replicas never race.
+  Infrastructure__Database__MigrateOnStartup: "false"
+  Infrastructure__Redis__Enabled: "true"
+  Infrastructure__Outbox__Enabled: "true"
+  Jwt__Issuer: {{ .Values.jwt.issuer | quote }}
+  Jwt__Audience: {{ .Values.jwt.audience | quote }}
+  Apollo__DefaultEnvironment: {{ .Values.apollo.defaultEnvironment | quote }}
+  Apollo__LongPollingTimeoutSeconds: {{ .Values.apollo.longPollingTimeoutSeconds | quote }}
+  Nacos__ContextPath: {{ .Values.nacos.contextPath | quote }}
+  Nacos__AuthEnabled: {{ .Values.nacos.authEnabled | quote }}
+  {{- if .Values.observability.otlpEndpoint }}
+  Observability__OtlpEndpoint: {{ .Values.observability.otlpEndpoint | quote }}
+  {{- end }}
+  {{- if .Values.observability.openObserveUrl }}
+  Observability__OpenObserveUrl: {{ .Values.observability.openObserveUrl | quote }}
+  Observability__OpenObserveOrganization: {{ .Values.observability.openObserveOrganization | quote }}
+  {{- end }}

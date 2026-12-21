@@ -2,6 +2,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using SiNan.Application.Abstractions;
 using SiNan.Application.Configuration;
@@ -104,6 +105,7 @@ public static class ApolloEndpoints
             ApolloConfigQueryService query,
             IConfigChangeNotifier notifier,
             IOptions<ApolloOptions> options,
+            IServiceScopeFactory scopeFactory,
             CancellationToken cancellationToken) =>
         {
             var queryString = context.Request.Query;
@@ -184,7 +186,14 @@ public static class ApolloEndpoints
             {
                 await foreach (var _ in notifier.SubscribeAsync(watchKeys, timeoutSource.Token))
                 {
-                    states = await query.GetNotificationStateAsync(
+                    // A long poll lives much longer than a normal request. The
+                    // request scoped context already tracks the scope entity, so
+                    // re-querying through it would keep returning the version seen
+                    // when the poll started. A fresh scope observes the commit.
+                    using var recheckScope = scopeFactory.CreateScope();
+                    var freshQuery = recheckScope.ServiceProvider.GetRequiredService<ApolloConfigQueryService>();
+
+                    states = await freshQuery.GetNotificationStateAsync(
                         appId,
                         environment,
                         cluster,
@@ -213,6 +222,7 @@ public static class ApolloEndpoints
             ApolloConfigQueryService query,
             IConfigChangeNotifier notifier,
             IOptions<ApolloOptions> options,
+            IServiceScopeFactory scopeFactory,
             CancellationToken cancellationToken) =>
         {
             var queryString = context.Request.Query;
@@ -251,7 +261,10 @@ public static class ApolloEndpoints
             {
                 await foreach (var _ in notifier.SubscribeAsync(watchKeys, timeoutSource.Token))
                 {
-                    states = await query.GetNotificationStateAsync(appId, environment, cluster, namespaces, dataCenter, cancellationToken);
+                    using var recheckScope = scopeFactory.CreateScope();
+                    var freshQuery = recheckScope.ServiceProvider.GetRequiredService<ApolloConfigQueryService>();
+
+                    states = await freshQuery.GetNotificationStateAsync(appId, environment, cluster, namespaces, dataCenter, cancellationToken);
                     changed = SelectChanged(states, requested);
                     if (changed.Count > 0)
                     {

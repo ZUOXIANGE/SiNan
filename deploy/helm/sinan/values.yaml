@@ -1,0 +1,158 @@
+# Default values: a single node deployment with an in cluster PostgreSQL and
+# Redis is NOT provided - SiNan expects external stateful services, which is the
+# normal production shape. See values-multi-node.yaml for a scaled example.
+
+nameOverride: ""
+fullnameOverride: ""
+
+image:
+  webapi:
+    repository: sinan-webapi
+    tag: "1.0.0"
+    pullPolicy: IfNotPresent
+  worker:
+    repository: sinan-worker
+    tag: "1.0.0"
+    pullPolicy: IfNotPresent
+  portal:
+    repository: sinan-portal
+    tag: "1.0.0"
+    pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+rbac:
+  # SiNan does not talk to the Kubernetes API; the role only allows reading the
+  # ConfigMap and Secret of its own release so a future sidecar can reload them.
+  create: true
+
+webapi:
+  enabled: true
+  replicaCount: 1
+  service:
+    type: ClusterIP
+    port: 8080
+    annotations: {}
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
+  autoscaling:
+    enabled: false
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 75
+    targetMemoryUtilizationPercentage: 0
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 1
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  podAnnotations: {}
+
+worker:
+  enabled: true
+  replicaCount: 1
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  podAnnotations: {}
+
+portal:
+  enabled: true
+  replicaCount: 1
+  service:
+    type: ClusterIP
+    port: 8080
+    annotations: {}
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+  # nginx needs writable cache, run and tmp directories and cannot use the
+  # read only root filesystem of the .NET workloads.
+  podSecurityContext:
+    runAsNonRoot: false
+  containerSecurityContext:
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: false
+    capabilities:
+      drop:
+        - ALL
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+  podAnnotations: {}
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  host: sinan.example.com
+  tls: false
+
+# Storage. SiNan keeps no state on the local filesystem: configuration and
+# persistent instances live in PostgreSQL, ephemeral instances in Redis.
+postgresql:
+  connectionString: "Host=postgres;Port=5432;Database=sinan;Username=sinan;Password=sinan"
+redis:
+  connectionString: "redis:6379"
+
+jwt:
+  issuer: sinan
+  audience: sinan
+  # Leave empty in git and inject it with `--set` or an external secret.
+  signingKey: ""
+  existingSecret: ""
+  existingSecretKey: ""
+
+observability:
+  otlpEndpoint: ""
+  openObserveUrl: ""
+  openObserveOrganization: default
+
+apollo:
+  defaultEnvironment: DEV
+  longPollingTimeoutSeconds: 60
+
+nacos:
+  contextPath: nacos
+  authEnabled: true
+
+# The migration job runs `SiNan.Worker --migrate` as a Helm pre-install and
+# pre-upgrade hook so that the API replicas never migrate concurrently.
+migrations:
+  enabled: true
+  backoffLimit: 3
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1654
+  fsGroup: 1654
+  seccompProfile:
+    type: RuntimeDefault
+
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL

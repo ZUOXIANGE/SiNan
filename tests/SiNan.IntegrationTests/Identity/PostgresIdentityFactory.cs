@@ -53,8 +53,22 @@ public sealed class PostgresIdentityFactory : IAsyncLifetime
         });
     }
 
-    public HttpClient CreateClient() =>
-        _factory?.CreateClient() ?? throw new InvalidOperationException("PostgreSQL is not configured for tests.");
+    /// <summary>
+    /// Creates a client for the isolated database. <paramref name="configure"/>
+    /// allows a single test to override settings without changing the shared
+    /// fixture defaults.
+    /// </summary>
+    public HttpClient CreateClient(Action<IWebHostBuilder>? configure = null)
+    {
+        if (_factory is null)
+        {
+            throw new InvalidOperationException("PostgreSQL is not configured for tests.");
+        }
+
+        return configure is null
+            ? _factory.CreateClient()
+            : _factory.WithWebHostBuilder(configure).CreateClient();
+    }
 
     public IServiceProvider Services =>
         _factory?.Services ?? throw new InvalidOperationException("PostgreSQL is not configured for tests.");

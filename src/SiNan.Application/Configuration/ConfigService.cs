@@ -430,6 +430,7 @@ public sealed class ConfigService(
                         {
                             scopeId,
                             notificationKey = scope.NotificationKey,
+                            notificationKeys = scope.GetNotificationKeys().ToArray(),
                             version = version.Version,
                             releaseId = release.Id
                         },
@@ -523,6 +524,7 @@ public sealed class ConfigService(
                         {
                             scopeId,
                             notificationKey = scope.NotificationKey,
+                            notificationKeys = scope.GetNotificationKeys().ToArray(),
                             version = newVersion,
                             releaseId = release.Id,
                             targetVersion
@@ -665,6 +667,7 @@ public sealed class ConfigService(
                     {
                         scopeId,
                         notificationKey = scope.NotificationKey,
+                        notificationKeys = scope.GetNotificationKeys().ToArray(),
                         version = scope.LatestVersion + 1,
                         releaseId = Guid.Empty
                     },

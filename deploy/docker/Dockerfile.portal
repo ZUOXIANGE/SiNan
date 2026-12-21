@@ -1,0 +1,23 @@
+# syntax=docker/dockerfile:1
+#
+# Builds the web portal and serves it from nginx, which also proxies the
+# management API so the browser stays on a single origin.
+
+FROM node:24-alpine AS build
+WORKDIR /web
+
+COPY web/package.json web/package-lock.json ./
+RUN npm ci
+
+COPY web/ ./
+RUN npm run build
+
+FROM nginx:1.27-alpine AS portal
+COPY --from=build /web/dist /usr/share/nginx/html
+# The entrypoint renders templates from /etc/nginx/templates with envsubst, so
+# the upstream can be changed without rebuilding the image.
+COPY deploy/docker/nginx.conf /etc/nginx/templates/default.conf.template
+
+ENV SINAN_API_UPSTREAM=http://sinan-webapi:8080
+
+EXPOSE 8080

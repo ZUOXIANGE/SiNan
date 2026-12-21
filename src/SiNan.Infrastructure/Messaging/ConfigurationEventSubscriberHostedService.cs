@@ -66,16 +66,36 @@ internal sealed class ConfigurationEventSubscriberHostedService(
             var root = payload.RootElement;
 
             var scopeId = root.GetProperty("scopeId").GetGuid();
-            var notificationKey = root.GetProperty("notificationKey").GetString() ?? string.Empty;
             var version = root.GetProperty("version").GetInt64();
             var releaseId = root.GetProperty("releaseId").GetGuid();
 
+            // Apollo watchers subscribe to the environment prefixed internal
+            // keys, while the payload also carries the protocol key. Every key
+            // must be notified, otherwise a change published on another node
+            // never reaches the long polling clients of this node.
+            var keys = new List<string>();
+
+            if (root.TryGetProperty("notificationKeys", out var keyList)
+                && keyList.ValueKind == JsonValueKind.Array)
+            {
+                keys.AddRange(keyList.EnumerateArray().Select(item => item.GetString() ?? string.Empty));
+            }
+
+            if (root.TryGetProperty("notificationKey", out var singleKey)
+                && singleKey.GetString() is { Length: > 0 } primary)
+            {
+                keys.Add(primary);
+            }
+
             cache.Invalidate(scopeId);
 
-            notifier.PublishAsync(
-                new ConfigChangeNotification(scopeId, notificationKey, version, releaseId, integrationEvent.Timestamp))
-                .GetAwaiter()
-                .GetResult();
+            foreach (var key in keys.Where(key => key.Length > 0).Distinct(StringComparer.Ordinal))
+            {
+                notifier.PublishAsync(
+                    new ConfigChangeNotification(scopeId, key, version, releaseId, integrationEvent.Timestamp))
+                    .GetAwaiter()
+                    .GetResult();
+            }
         }
         catch (Exception exception)
         {

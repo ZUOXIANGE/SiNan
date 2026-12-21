@@ -17,8 +17,16 @@ internal sealed class ApolloTestContext(PostgresIdentityFactory factory)
 
     public async Task<HttpClient> CreateAdminClientAsync()
     {
-        var client = factory.CreateClient();
+        return await AuthenticateAsync(factory.CreateClient());
+    }
 
+    /// <summary>
+    /// Bootstraps and signs in on an existing client. Tests that need a non
+    /// default host configuration use this so that the management calls and the
+    /// client calls reach the same host instance.
+    /// </summary>
+    public static async Task<HttpClient> AuthenticateAsync(HttpClient client)
+    {
         var bootstrap = await client.PostAsJsonAsync(
             "/api/v1/auth/bootstrap",
             new { username = "root", password = "Root#Password1" });

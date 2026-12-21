@@ -1,0 +1,14 @@
+# Keep the build context small and reproducible.
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/test-results/
+**/playwright-report/
+.research/
+artifacts/
+logs/
+*.log
+.git/
+.vs/
+.vscode/
