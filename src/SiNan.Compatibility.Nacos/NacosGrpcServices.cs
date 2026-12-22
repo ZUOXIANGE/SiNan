@@ -385,18 +385,28 @@ public sealed class NacosRequestService(
 
         if (request.Subscribe)
         {
-            connection.Subscriptions[key] = new NacosServiceSubscription(
+            var added = connection.Subscriptions.TryAdd(
                 key,
-                serviceKey,
-                namespaceId,
-                request.Namespace,
-                request.GroupName,
-                request.ServiceName,
-                request.Clusters);
+                new NacosServiceSubscription(
+                    key,
+                    serviceKey,
+                    namespaceId,
+                    request.Namespace,
+                    request.GroupName,
+                    request.ServiceName,
+                    request.Clusters));
+
+            if (added)
+            {
+                SiNanMetrics.SubscriptionActiveCount.Add(1);
+            }
         }
         else
         {
-            connection.Subscriptions.TryRemove(key, out _);
+            if (connection.Subscriptions.TryRemove(key, out _))
+            {
+                SiNanMetrics.SubscriptionActiveCount.Add(-1);
+            }
         }
 
         var clusters = string.IsNullOrWhiteSpace(request.Clusters)

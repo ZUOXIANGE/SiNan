@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using System.Diagnostics;
 using SiNan.Application.Abstractions;
 using SiNan.Application.Configuration;
 using SiNan.Application.Registry;
@@ -44,6 +45,8 @@ internal sealed class NacosPushHostedService(
                             .Tag("config.group", listener.Group)
                             .Tag("config.tenant", listener.Tenant);
 
+                        var started = Stopwatch.GetTimestamp();
+
                         using var scope = scopeFactory.CreateScope();
                         var configuration = scope.ServiceProvider.GetRequiredService<ConfigService>();
                         var current = await configuration.GetNacosConfigAsync(
@@ -69,6 +72,7 @@ internal sealed class NacosPushHostedService(
                             });
 
                         await DeliverAsync(connection, payload, cancellationToken);
+                        SiNanMetrics.PushLatencyMilliseconds.Record(Stopwatch.GetElapsedTime(started).TotalMilliseconds);
                         activity.Outcome(true);
                     }
                     catch (Exception exception)
@@ -100,6 +104,8 @@ internal sealed class NacosPushHostedService(
                             .Tag("registry.group", subscription.Group)
                             .Tag("registry.service", subscription.ServiceName);
 
+                        var started = Stopwatch.GetTimestamp();
+
                         using var scope = scopeFactory.CreateScope();
                         var registry = scope.ServiceProvider.GetRequiredService<RegistryService>();
 
@@ -128,6 +134,7 @@ internal sealed class NacosPushHostedService(
                             });
 
                         await DeliverAsync(connection, payload, cancellationToken);
+                        SiNanMetrics.PushLatencyMilliseconds.Record(Stopwatch.GetElapsedTime(started).TotalMilliseconds);
                         activity.Outcome(true);
                     }
                     catch (Exception exception)

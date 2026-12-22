@@ -1,10 +1,10 @@
 using System.Diagnostics.Metrics;
 
-namespace SiNan.Observability;
+namespace SiNan.Shared.Diagnostics;
 
 /// <summary>
 /// Platform metrics. Only low cardinality dimensions are allowed; per resource
-/// identifiers belong in logs and traces, never in metric labels.
+/// identifiers belong in logs and traces, never in metric labels (risk R12).
 /// </summary>
 public static class SiNanMetrics
 {

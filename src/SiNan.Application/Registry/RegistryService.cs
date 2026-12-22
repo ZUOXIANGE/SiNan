@@ -131,7 +131,17 @@ public sealed class RegistryService(
         CancellationToken cancellationToken = default) =>
         SiNanActivities.TraceResultAsync(
             "registry.instance.register",
-            () => RegisterInstanceCoreAsync(request, cancellationToken),
+            async () =>
+            {
+                var result = await RegisterInstanceCoreAsync(request, cancellationToken);
+
+                if (result.IsSuccess)
+                {
+                    SiNanMetrics.InstanceChangeCount.Add(1);
+                }
+
+                return result;
+            },
             ("registry.namespace_id", request.NamespaceId),
             ("registry.group", request.GroupName),
             ("registry.service", request.ServiceName),
@@ -266,7 +276,17 @@ public sealed class RegistryService(
         CancellationToken cancellationToken = default) =>
         SiNanActivities.TraceResultAsync(
             "registry.instance.deregister",
-            () => DeregisterInstanceCoreAsync(namespaceId, groupName, serviceName, ip, port, clusterName, cancellationToken),
+            async () =>
+            {
+                var result = await DeregisterInstanceCoreAsync(namespaceId, groupName, serviceName, ip, port, clusterName, cancellationToken);
+
+                if (result.IsSuccess)
+                {
+                    SiNanMetrics.InstanceChangeCount.Add(1);
+                }
+
+                return result;
+            },
             ("registry.namespace_id", namespaceId),
             ("registry.group", groupName),
             ("registry.service", serviceName),
@@ -329,7 +349,11 @@ public sealed class RegistryService(
         CancellationToken cancellationToken = default) =>
         SiNanActivities.TraceResultAsync(
             "registry.instance.heartbeat",
-            () => HeartbeatCoreAsync(namespaceId, groupName, serviceName, ip, port, clusterName, cancellationToken),
+            async () =>
+            {
+                SiNanMetrics.InstanceHeartbeatCount.Add(1);
+                return await HeartbeatCoreAsync(namespaceId, groupName, serviceName, ip, port, clusterName, cancellationToken);
+            },
             ("registry.namespace_id", namespaceId),
             ("registry.group", groupName),
             ("registry.service", serviceName),

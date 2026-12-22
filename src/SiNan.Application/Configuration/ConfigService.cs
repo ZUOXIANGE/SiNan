@@ -365,7 +365,17 @@ public sealed class ConfigService(
         CancellationToken cancellationToken = default) =>
         SiNanActivities.TraceResultAsync(
             "config.publish",
-            () => PublishCoreAsync(scopeId, name, comment, publishedBy, branchName, cancellationToken),
+            async () =>
+            {
+                var result = await PublishCoreAsync(scopeId, name, comment, publishedBy, branchName, cancellationToken);
+
+                if (result.IsSuccess)
+                {
+                    SiNanMetrics.ConfigPublishCount.Add(1);
+                }
+
+                return result;
+            },
             ("config.scope_id", scopeId),
             ("config.branch", branchName),
             ("config.published_by", publishedBy));
@@ -524,7 +534,17 @@ public sealed class ConfigService(
         CancellationToken cancellationToken = default) =>
         SiNanActivities.TraceResultAsync(
             "config.rollback",
-            () => RollbackCoreAsync(scopeId, targetVersion, comment, publishedBy, cancellationToken),
+            async () =>
+            {
+                var result = await RollbackCoreAsync(scopeId, targetVersion, comment, publishedBy, cancellationToken);
+
+                if (result.IsSuccess)
+                {
+                    SiNanMetrics.ConfigPublishCount.Add(1);
+                }
+
+                return result;
+            },
             ("config.scope_id", scopeId),
             ("config.target_version", targetVersion));
 
@@ -776,7 +796,11 @@ public sealed class ConfigService(
         CancellationToken cancellationToken = default) =>
         SiNanActivities.TraceResultAsync(
             "config.nacos.get",
-            () => GetNacosConfigCoreAsync(namespaceId, group, dataId, cancellationToken),
+            async () =>
+            {
+                SiNanMetrics.ConfigFetchCount.Add(1);
+                return await GetNacosConfigCoreAsync(namespaceId, group, dataId, cancellationToken);
+            },
             ("config.namespace_id", namespaceId),
             ("config.group", group),
             ("config.data_id", dataId));
@@ -821,7 +845,17 @@ public sealed class ConfigService(
         CancellationToken cancellationToken = default) =>
         SiNanActivities.TraceResultAsync(
             "config.nacos.publish",
-            () => PublishNacosConfigCoreAsync(namespaceId, group, dataId, content, type, publishedBy, cancellationToken),
+            async () =>
+            {
+                var result = await PublishNacosConfigCoreAsync(namespaceId, group, dataId, content, type, publishedBy, cancellationToken);
+
+                if (result.IsSuccess)
+                {
+                    SiNanMetrics.ConfigPublishCount.Add(1);
+                }
+
+                return result;
+            },
             ("config.namespace_id", namespaceId),
             ("config.group", group),
             ("config.data_id", dataId),
@@ -1005,6 +1039,7 @@ public sealed class ConfigService(
 
         foreach (var key in scope.GetNotificationKeys().Distinct(StringComparer.Ordinal))
         {
+            SiNanMetrics.ConfigChangeNotificationCount.Add(1);
             await notifier.PublishAsync(
                 notification with { NotificationKey = key },
                 cancellationToken);

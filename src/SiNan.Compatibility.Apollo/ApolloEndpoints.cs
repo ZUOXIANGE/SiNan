@@ -76,6 +76,8 @@ public static class ApolloEndpoints
                 .Tag("apollo.namespace", @namespace)
                 .Tag("apollo.environment", environment);
 
+            SiNanMetrics.ConfigFetchCount.Add(1);
+
             var result = await query.LoadAsync(
                 appId,
                 environment,
@@ -128,6 +130,10 @@ public static class ApolloEndpoints
                 .Tag("apollo.app_id", appId)
                 .Tag("apollo.cluster", cluster);
 
+            SiNanMetrics.LongPollingActiveCount.Add(1);
+
+            try
+            {
             if (string.IsNullOrWhiteSpace(appId)
                 || string.IsNullOrWhiteSpace(cluster)
                 || string.IsNullOrWhiteSpace(notificationsRaw))
@@ -234,6 +240,11 @@ public static class ApolloEndpoints
 
             activity.Outcome(true).Tag("apollo.changed", false);
             return Results.StatusCode(StatusCodes.Status304NotModified);
+            }
+            finally
+            {
+                SiNanMetrics.LongPollingActiveCount.Add(-1);
+            }
         });
 
         // Deprecated v1 endpoint: single namespace, hard coded 30s timeout, single object response.

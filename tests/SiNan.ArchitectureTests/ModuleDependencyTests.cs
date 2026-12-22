@@ -15,7 +15,7 @@ public class ModuleDependencyTests
     private static readonly Assembly Infrastructure = typeof(SiNan.Infrastructure.Persistence.SiNanDbContext).Assembly;
     private static readonly Assembly ApolloAdapter = typeof(SiNan.Compatibility.Apollo.ApolloCompatibilityModule).Assembly;
     private static readonly Assembly NacosAdapter = typeof(SiNan.Compatibility.Nacos.NacosCompatibilityModule).Assembly;
-    private static readonly Assembly Observability = typeof(SiNan.Observability.SiNanMetrics).Assembly;
+    private static readonly Assembly Observability = typeof(SiNan.Observability.ServiceCollectionExtensions).Assembly;
 
     private static readonly Assembly[] SourceAssemblies =
     [
