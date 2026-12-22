@@ -8,9 +8,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     services:
       postgres:
         image: postgres:19.0
@@ -30,9 +35,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Keep the runner in sync with global.json instead of duplicating the SDK version here.
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 11.0.101
+          global-json-file: global.json
           cache: true
           cache-dependency-path: "**/packages.lock.json"
 
@@ -52,9 +58,11 @@ jobs:
           name: test-results
           path: "**/TestResults/*.trx"
           if-no-files-found: ignore
+          retention-days: 7
 
   portal:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: web
