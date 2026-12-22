@@ -205,18 +205,28 @@ K8s 验证中修复了两个 Chart 缺陷：迁移 hook 引用了尚未创建的
 
 ![OpenObserve 日志](screenshots/21-openobserve-logs.png)
 
-指标（66 / 67 个指标有数据，含 `aspnetcore_*`、`dotnet_*`、`kestrel_*`、`http_server`）：
+指标（共 98 个指标名，含 `aspnetcore_*`、`dotnet_*`、`kestrel_*`、`http_server`，
+以及进程指标 `process_cpu_time` / `process_memory_usage` / `process_thread_count`
+与数据库连接池指标 `db_client_connection_count` / `db_client_operation_duration`）：
 
 ![OpenObserve 指标](screenshots/22-openobserve-metrics.png)
+
+数据库与进程维度来自 [ADR-0022](../adr/0022-observability-instrumentation.md) 注册的
+Entity Framework Core、Npgsql、Process 与 gRPC Client instrumentation。
 
 Trace（`SiNan.WebApi` 的 `GET /health/ready` span）：
 
 ![OpenObserve Trace](screenshots/23-openobserve-traces.png)
 
-平台级 span 树（一次 `POST /api/v1/assistant/ask` 下的 16 个 `registry.instance.list` 子 span，
-带 `registry_service`、`registry_group` 等领域标签与显式 `OK` 状态）：
+平台级 span 树（`POST /api/v1/config/scopes/{id}/publish` 的完整瀑布流：HTTP 根 span 下嵌套
+平台 `config.publish` span，以及 Entity Framework Core 与 Npgsql 产生的数据库 span，共 20 个 span）：
 
-![OpenObserve Trace 详情](screenshots/24-openobserve-trace-detail.png)
+![OpenObserve 平台 span 树](screenshots/25-openobserve-platform-spans.png)
+
+数据库 span 详情（Npgsql instrumentation 携带 `db_query_text`、`db_npgsql_data_source` 等属性，
+OpenObserve 识别为数据库 span 并提供 Database 页签）：
+
+![OpenObserve 数据库 span](screenshots/24-openobserve-db-span.png)
 
 Trace 埋点范围与约定见 [ADR-0021](../adr/0021-platform-tracing.md)：平台活动源 `SiNan.Platform`，
 覆盖配置、注册中心、审批、Nacos gRPC、Apollo 长轮询与 MCP 工具；
@@ -247,6 +257,8 @@ Trace 埋点范围与约定见 [ADR-0021](../adr/0021-platform-tracing.md)：平
 | README | `README.md` |
 | 架构 | `docs/architecture/system-architecture.md`、`docs/architecture/database-design.md` |
 | 架构决策 | `docs/adr/`（ADR-0001 ~ ADR-0021） |
+| 架构决策 | `docs/adr/`（ADR-0001 ~ ADR-0022） |
+| 可观测性 instrumentation | 见 [ADR-0022](../adr/0022-observability-instrumentation.md) |
 | API 文档 | OpenAPI：`/openapi/v1.json` |
 | 兼容性矩阵 | `docs/compatibility/`、`docs/project/compatibility-matrix.md` |
 | 部署指南 | `deploy/helm/sinan/`、`docker-compose.yml` |
@@ -307,7 +319,8 @@ powershell -File deploy/verify/cross-node.ps1
 | --- | --- |
 | `screenshots/01-13*.png` | 门户各页面、深色主题与移动端 |
 | `screenshots/20-23*.png` | OpenObserve 首页、日志、指标、Trace |
-| `screenshots/24-openobserve-trace-detail.png` | 平台 span 树与领域标签 |
+| `screenshots/24-openobserve-db-span.png` | Npgsql 数据库 span 详情 |
+| `screenshots/25-openobserve-platform-spans.png` | 发布流程的完整 span 瀑布流 |
 | `evidence/test-results.txt` | 后端单元 / 架构 / 集成测试完整输出 |
 | `evidence/cross-node.txt` | 双节点长轮询（本节点与跨节点）验证输出 |
 | `evidence/kubernetes.txt` | kind 集群节点、Helm 发布、Deployment、Pod、故障恢复与就绪探针 |

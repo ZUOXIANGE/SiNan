@@ -49,6 +49,15 @@
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
   </ItemGroup>
 
+  <ItemGroup Label="Observability instrumentation">
+    <!-- Process metrics: upstream has only ever published release candidates. -->
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Process" Version="1.22.0-rc.1" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.SqlClient" Version="1.22.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.GrpcNetClient" Version="1.22.0-beta.1" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.EntityFrameworkCore" Version="1.22.0-beta.1" />
+    <PackageVersion Include="Npgsql.OpenTelemetry" Version="11.0.0" />
+  </ItemGroup>
+
   <ItemGroup Label="Testing">
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" />
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />

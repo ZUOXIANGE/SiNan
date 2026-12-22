@@ -33,6 +33,9 @@
 | --- | --- | --- |
 | O1 | 未提供 Prometheus 抓取端点（设计文档要求） | 有意偏离：指标通过 OTLP 进入 OpenObserve（ADR-0012） |
 | O2 | 开发环境凭据为明文 | `docker-compose.yml` 与 Collector 配置中的 OpenObserve 账号仅用于本地开发，禁止用于生产 |
+| O3 | 部分 instrumentation 仍为预发布版本 | `OpenTelemetry.Instrumentation.Process` 只有 RC（`1.22.0-rc.1`）；EF Core 与 gRPC Client instrumentation 为 beta；版本已固定，升级时需复核（ADR-0022） |
+| O4 | EF Core 与 Npgsql 同时产生数据库 span | 每个数据库命令会有两个 span（EF Core 携带 SQL，Npgsql 提供协议级信息）；若 span 量成为问题可只保留 EF Core |
+| O5 | SqlClient instrumentation 无数据 | 平台使用 Npgsql；注册它只是为将来引入 SqlClient 存储预留 |
 
 ## 身份与治理
 

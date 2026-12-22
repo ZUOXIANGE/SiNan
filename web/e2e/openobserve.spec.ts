@@ -55,29 +55,70 @@ test('capture the OpenObserve backend', async ({ page }) => {
   await page.waitForTimeout(8000);
   await page.screenshot({ path: resolve(outputDir, '23-openobserve-traces.png'), fullPage: true });
 
-  // Open a business trace so the report shows a span tree with the platform
-  // spans underneath the HTTP span, not only a health probe.
-  const rows = page.locator('table tbody tr');
-  const rowCount = await rows.count();
-  let target: typeof rows | null = null;
+  // A trace id can be supplied to open a specific trace: the span list is
+  // dominated by database spans, so the platform span tree is reached directly.
+  const traceId = process.env.TRACE_ID;
 
-  for (let index = 0; index < rowCount; index += 1) {
-    const text = await rows.nth(index).innerText();
+  if (traceId) {
+    const to = Date.now() * 1000;
+    const from = to - 60 * 60 * 1000 * 1000;
 
-    if (text.includes('publish') || text.includes('registry') || text.includes('approval')) {
-      target = rows.nth(index);
-      break;
+    await page.goto(
+      `${base}/web/traces/trace-details?stream=default&trace_id=${traceId}&from=${from}&to=${to}&org_identifier=default`,
+      { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(9000);
+    await page.screenshot({ path: resolve(outputDir, '25-openobserve-platform-spans.png'), fullPage: true });
+  }
+
+  // Without a supplied trace id, fall back to picking a platform span row.
+  if (!traceId) {
+    const rows = page.locator('table tbody tr');
+    const rowCount = await rows.count();
+    let target: typeof rows | null = null;
+
+    for (let index = 0; index < rowCount; index += 1) {
+      const text = await rows.nth(index).innerText();
+
+      // Match the platform span names exactly: SQL statements in the same rows
+      // mention schema names such as "registry." and would match a loose filter.
+      if (
+        text.includes('config.publish')
+        || text.includes('config.scope.create')
+        || text.includes('registry.instance')
+        || text.includes('registry.discovery')
+        || text.includes('approval.create')
+        || text.includes('approval.decide')
+        || text.includes('apollo.config.get')
+        || text.includes('apollo.long_poll')
+        || text.includes('nacos.request')
+        || text.includes('mcp.tool.')
+      ) {
+        target = rows.nth(index);
+        break;
+      }
+    }
+
+    if (target === null && rowCount > 0) {
+      target = rows.first();
+    }
+
+    if (target !== null) {
+      await target.click();
+      await page.waitForTimeout(7000);
+      await page.screenshot({ path: resolve(outputDir, '25-openobserve-platform-spans.png'), fullPage: true });
     }
   }
 
-  if (target === null && rowCount > 0) {
-    target = rows.first();
-  }
+  // A database span shows the Npgsql and Entity Framework Core instrumentation.
+  await page.getByText('Traces', { exact: true }).first().click();
+  await page.waitForTimeout(6000);
 
-  if (target !== null) {
-    await target.click();
+  const databaseRow = page.locator('table tbody tr', { hasText: 'postgresql' }).first();
+
+  if (await databaseRow.count()) {
+    await databaseRow.click();
     await page.waitForTimeout(7000);
-    await page.screenshot({ path: resolve(outputDir, '24-openobserve-trace-detail.png'), fullPage: true });
+    await page.screenshot({ path: resolve(outputDir, '24-openobserve-db-span.png'), fullPage: true });
   }
 
   expect(true).toBe(true);
