@@ -16,6 +16,7 @@ using SiNan.WebApi.Authentication;
 using SiNan.WebApi.Composition;
 using SiNan.WebApi.Endpoints;
 using SiNan.WebApi.Middleware;
+using SiNan.WebApi.RateLimiting;
 
 namespace SiNan.WebApi;
 
@@ -46,6 +47,7 @@ public static class SiNanWebHost
         builder.Services.AddSiNanObservability(builder.Configuration, "SiNan.WebApi");
         builder.Services.AddSiNanModules(builder.Configuration);
         builder.Services.AddSiNanAuthentication(builder.Configuration);
+        builder.Services.AddSiNanRateLimiting(builder.Configuration);
         builder.Services.AddHealthChecks().AddSiNanInfrastructureHealthChecks(builder.Configuration);
         builder.Services.AddValidatorsFromAssemblies([typeof(SiNanWebHost).Assembly]);
         builder.Services.Configure<AssistantOptions>(builder.Configuration.GetSection(AssistantOptions.SectionName));
@@ -70,6 +72,7 @@ public static class SiNanWebHost
         app.UseMiddleware<ExceptionHandlingMiddleware>();
         app.UseAuthentication();
         app.UseAuthorization();
+        app.UseRateLimiter();
 
         app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false });
 

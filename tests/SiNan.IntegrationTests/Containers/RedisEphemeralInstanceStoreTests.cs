@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.AspNetCore.Hosting;
 using SiNan.Application.Abstractions;
 using SiNan.Domain.Registry;
 using Xunit;
@@ -76,7 +77,11 @@ public class RedisEphemeralInstanceStoreTests(SharedStateFixture fixture) : ICla
     {
         Assert.True(fixture.IsAvailable, fixture.UnavailableReason);
 
-        using var node = fixture.CreateNode("redis-expiry");
+        // The expiry hosted service would remove the instance before the store is
+        // asked to report it, so this test keeps the scan out of the way.
+        using var node = fixture.CreateNode(
+            "redis-expiry",
+            configure: builder => builder.UseSetting("Registry:ExpiryScanIntervalSeconds", "600"));
         using var client = node.CreateClient();
 
         var store = node.Services.GetRequiredService<IEphemeralInstanceStore>();
