@@ -7,6 +7,7 @@ using SiNan.Application.Governance;
 using SiNan.Domain.Governance;
 using SiNan.WebApi.Auditing;
 using SiNan.WebApi.Authentication;
+using SiNan.WebApi.Validation;
 
 namespace SiNan.WebApi.Endpoints;
 
@@ -75,7 +76,8 @@ public static class ApprovalEndpoints
                 return result.ToHttpResult(id => Results.Created($"/api/v1/approvals/{id}", new { approvalId = id }));
             })
             .WithAudit("approval.create", "approval_request")
-            .RequireAuthorization();
+            .RequireAuthorization()
+            .WithValidation<CreateApprovalRequest>();
 
         group.MapPost("/{id:guid}/approve", async (
                 Guid id,
@@ -114,7 +116,8 @@ public static class ApprovalEndpoints
                 return executed.ToHttpResult(Results.Ok);
             })
             .WithAudit("approval.approve", "approval_request")
-            .RequirePermission(PermissionCodes.GovernanceManage);
+            .RequirePermission(PermissionCodes.GovernanceManage)
+            .WithValidation<DecideApprovalRequest>();
 
         group.MapPost("/{id:guid}/reject", async (
                 Guid id,
@@ -141,7 +144,8 @@ public static class ApprovalEndpoints
                 return result.ToHttpResult(Results.Ok);
             })
             .WithAudit("approval.reject", "approval_request")
-            .RequirePermission(PermissionCodes.GovernanceManage);
+            .RequirePermission(PermissionCodes.GovernanceManage)
+            .WithValidation<DecideApprovalRequest>();
 
         return endpoints;
     }

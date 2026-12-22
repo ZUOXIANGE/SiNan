@@ -6,6 +6,7 @@ using SiNan.Application.Registry;
 using SiNan.Domain.Governance;
 using SiNan.WebApi.Auditing;
 using SiNan.WebApi.Authentication;
+using SiNan.WebApi.Validation;
 
 namespace SiNan.WebApi.Endpoints;
 
@@ -61,7 +62,8 @@ public static class RegistryEndpoints
                 return result.ToHttpResult(service => Results.Created($"/api/v1/registry/services/{service.Id}", service));
             })
             .WithAudit("registry.service.create", "service")
-            .RequireRegistryPermission(PermissionCodes.RegistryManage, GrantAction.Manage);
+            .RequireRegistryPermission(PermissionCodes.RegistryManage, GrantAction.Manage)
+            .WithValidation<CreateServiceRequest>();
 
         group.MapGet("/{id:guid}", async (
                 Guid id,
@@ -138,7 +140,8 @@ public static class RegistryEndpoints
                     instance));
             })
             .WithAudit("registry.instance.register", "instance")
-            .RequireRegistryPermission(PermissionCodes.RegistryManage, GrantAction.Manage);
+            .RequireRegistryPermission(PermissionCodes.RegistryManage, GrantAction.Manage)
+            .WithValidation<RegisterInstanceBody>();
 
         group.MapDelete("/{id:guid}/instances", async (
                 Guid id,
@@ -223,7 +226,8 @@ public static class RegistryEndpoints
                 return result.ToHttpResult(Results.Ok);
             })
             .WithAudit("registry.instance.update", "instance")
-            .RequireRegistryPermission(PermissionCodes.RegistryManage, GrantAction.Manage);
+            .RequireRegistryPermission(PermissionCodes.RegistryManage, GrantAction.Manage)
+            .WithValidation<UpdateInstanceBody>();
 
         group.MapGet("/{id:guid}/discovery", async (
                 Guid id,

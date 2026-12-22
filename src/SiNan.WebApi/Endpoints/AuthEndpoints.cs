@@ -5,6 +5,7 @@ using SiNan.Application.Abstractions;
 using SiNan.Application.Authorization;
 using SiNan.Application.Identity;
 using SiNan.WebApi.Auditing;
+using SiNan.WebApi.Validation;
 
 namespace SiNan.WebApi.Endpoints;
 
@@ -33,7 +34,8 @@ public static class AuthEndpoints
                 return result.ToHttpResult(userId => Results.Created($"/api/v1/users/{userId}", new { userId }));
             })
             .AllowAnonymous()
-            .WithAudit("identity.bootstrap", "user");
+            .WithAudit("identity.bootstrap", "user")
+            .WithValidation<BootstrapRequest>();
 
         // The response shape matches the Nacos 3.3 login response so that clients
         // can be migrated without changes (ADR-0008).
@@ -53,7 +55,8 @@ public static class AuthEndpoints
                 }));
             })
             .AllowAnonymous()
-            .WithAudit("identity.login", "user");
+            .WithAudit("identity.login", "user")
+            .WithValidation<LoginRequest>();
 
         group.MapGet("/me", async (
                 ICurrentUser currentUser,

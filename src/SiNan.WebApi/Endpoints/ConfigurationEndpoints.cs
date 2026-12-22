@@ -8,6 +8,7 @@ using SiNan.Domain.Configuration;
 using SiNan.Domain.Governance;
 using SiNan.WebApi.Auditing;
 using SiNan.WebApi.Authentication;
+using SiNan.WebApi.Validation;
 
 namespace SiNan.WebApi.Endpoints;
 
@@ -61,7 +62,8 @@ public static class ConfigurationEndpoints
                 return result.ToHttpResult(scopeId => Results.Created($"/api/v1/config/scopes/{scopeId}", new { scopeId }));
             })
             .WithAudit("config.scope.create", "config_scope")
-            .RequireConfigPermission(PermissionCodes.ConfigEdit, GrantAction.Edit);
+            .RequireConfigPermission(PermissionCodes.ConfigEdit, GrantAction.Edit)
+            .WithValidation<CreateApolloScopeRequest>();
 
         group.MapPost("/nacos", async (
                 CreateNacosScopeRequest request,
@@ -78,7 +80,8 @@ public static class ConfigurationEndpoints
                 return result.ToHttpResult(scopeId => Results.Created($"/api/v1/config/scopes/{scopeId}", new { scopeId }));
             })
             .WithAudit("config.scope.create", "config_scope")
-            .RequireConfigPermission(PermissionCodes.ConfigEdit, GrantAction.Edit);
+            .RequireConfigPermission(PermissionCodes.ConfigEdit, GrantAction.Edit)
+            .WithValidation<CreateNacosScopeRequest>();
 
         group.MapGet("/{id:guid}", async (
                 Guid id,
@@ -130,7 +133,8 @@ public static class ConfigurationEndpoints
                 return result.ToHttpResult(Results.Ok);
             })
             .WithAudit("config.item.upsert", "config_item")
-            .RequireConfigPermission(PermissionCodes.ConfigEdit, GrantAction.Edit);
+            .RequireConfigPermission(PermissionCodes.ConfigEdit, GrantAction.Edit)
+            .WithValidation<UpsertItemRequest>();
 
         group.MapDelete("/{id:guid}/items/{key}", async (
                 Guid id,
@@ -154,7 +158,8 @@ public static class ConfigurationEndpoints
                 return result.ToHttpResult();
             })
             .WithAudit("config.content.set", "config_scope")
-            .RequireConfigPermission(PermissionCodes.ConfigEdit, GrantAction.Edit);
+            .RequireConfigPermission(PermissionCodes.ConfigEdit, GrantAction.Edit)
+            .WithValidation<SetContentRequest>();
 
         group.MapPost("/{id:guid}/publish", async (
                 Guid id,
@@ -174,7 +179,8 @@ public static class ConfigurationEndpoints
                 return result.ToHttpResult(Results.Ok);
             })
             .WithAudit("config.publish", "config_release")
-            .RequireConfigPermission(PermissionCodes.ConfigPublish, GrantAction.Publish);
+            .RequireConfigPermission(PermissionCodes.ConfigPublish, GrantAction.Publish)
+            .WithValidation<PublishRequest>();
 
         group.MapPost("/{id:guid}/rollback", async (
                 Guid id,
@@ -193,7 +199,8 @@ public static class ConfigurationEndpoints
                 return result.ToHttpResult(Results.Ok);
             })
             .WithAudit("config.rollback", "config_release")
-            .RequireConfigPermission(PermissionCodes.ConfigRollback, GrantAction.Rollback);
+            .RequireConfigPermission(PermissionCodes.ConfigRollback, GrantAction.Rollback)
+            .WithValidation<RollbackRequest>();
 
         group.MapGet("/{id:guid}/releases", async (
                 Guid id,
@@ -241,7 +248,8 @@ public static class ConfigurationEndpoints
                     new { branchId }));
             })
             .WithAudit("config.branch.create", "config_gray_rule")
-            .RequireConfigPermission(PermissionCodes.ConfigEdit, GrantAction.Edit);
+            .RequireConfigPermission(PermissionCodes.ConfigEdit, GrantAction.Edit)
+            .WithValidation<GrayRuleRequest>();
 
         group.MapGet("/{id:guid}/branches", async (
                 Guid id,
@@ -281,7 +289,8 @@ public static class ConfigurationEndpoints
                 return result.ToHttpResult();
             })
             .WithAudit("config.branch.update_rules", "config_gray_rule")
-            .RequireConfigPermission(PermissionCodes.ConfigEdit, GrantAction.Edit);
+            .RequireConfigPermission(PermissionCodes.ConfigEdit, GrantAction.Edit)
+            .WithValidation<UpdateGrayRuleRequest>();
 
         group.MapDelete("/{id:guid}/branches/{branchName}", async (
                 Guid id,

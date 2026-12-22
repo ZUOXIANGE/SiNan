@@ -5,6 +5,7 @@ using SiNan.Application.Authorization;
 using SiNan.Application.Identity;
 using SiNan.WebApi.Auditing;
 using SiNan.WebApi.Authentication;
+using SiNan.WebApi.Validation;
 
 namespace SiNan.WebApi.Endpoints;
 
@@ -44,7 +45,8 @@ public static class IdentityEndpoints
                 return result.ToHttpResult(userId => Results.Created($"/api/v1/users/{userId}", new { userId }));
             })
             .WithAudit("identity.user.create", "user")
-            .RequirePermission(PermissionCodes.IdentityManage);
+            .RequirePermission(PermissionCodes.IdentityManage)
+            .WithValidation<CreateUserRequest>();
 
         users.MapPut("/{id:guid}/roles", async (
                 Guid id,
@@ -60,7 +62,8 @@ public static class IdentityEndpoints
                 return result.ToHttpResult();
             })
             .WithAudit("identity.user.set_roles", "user")
-            .RequirePermission(PermissionCodes.IdentityManage);
+            .RequirePermission(PermissionCodes.IdentityManage)
+            .WithValidation<SetUserRolesRequest>();
 
         users.MapPost("/{id:guid}/access-keys", async (
                 Guid id,
@@ -74,7 +77,8 @@ public static class IdentityEndpoints
                     created));
             })
             .WithAudit("identity.access_key.create", "access_key")
-            .RequirePermission(PermissionCodes.IdentityManage);
+            .RequirePermission(PermissionCodes.IdentityManage)
+            .WithValidation<CreateAccessKeyRequest>();
 
         var roles = endpoints.MapGroup("/api/v1/roles");
 
@@ -97,7 +101,8 @@ public static class IdentityEndpoints
                 return result.ToHttpResult(roleId => Results.Created($"/api/v1/roles/{roleId}", new { roleId }));
             })
             .WithAudit("identity.role.create", "role")
-            .RequirePermission(PermissionCodes.IdentityManage);
+            .RequirePermission(PermissionCodes.IdentityManage)
+            .WithValidation<CreateRoleRequest>();
 
         roles.MapPost("/{id:guid}/permissions", async (
                 Guid id,
@@ -113,7 +118,8 @@ public static class IdentityEndpoints
                 return result.ToHttpResult();
             })
             .WithAudit("identity.role.grant_permissions", "role")
-            .RequirePermission(PermissionCodes.IdentityManage);
+            .RequirePermission(PermissionCodes.IdentityManage)
+            .WithValidation<GrantRolePermissionsRequest>();
 
         return endpoints;
     }

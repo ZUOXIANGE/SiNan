@@ -10,6 +10,7 @@ using SiNan.Application.Authorization;
 using SiNan.WebApi.Assistant;
 using SiNan.WebApi.Auditing;
 using SiNan.WebApi.Authentication;
+using SiNan.WebApi.Validation;
 
 namespace SiNan.WebApi.Endpoints;
 
@@ -89,7 +90,8 @@ public static class AssistantEndpoints
             })
             .WithAudit("assistant.ask", "analysis")
             .RequirePermission(PermissionCodes.ConfigView)
-            .RequirePermission(PermissionCodes.RegistryView);
+            .RequirePermission(PermissionCodes.RegistryView)
+            .WithValidation<AssistantQuestion>();
 
         return endpoints;
     }

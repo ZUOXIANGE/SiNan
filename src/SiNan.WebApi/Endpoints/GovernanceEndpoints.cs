@@ -7,6 +7,7 @@ using SiNan.Application.Governance;
 using SiNan.Domain.Governance;
 using SiNan.WebApi.Auditing;
 using SiNan.WebApi.Authentication;
+using SiNan.WebApi.Validation;
 
 namespace SiNan.WebApi.Endpoints;
 
@@ -46,7 +47,8 @@ public static class GovernanceEndpoints
                 return result.ToHttpResult(grantId => Results.Created($"/api/v1/grants/{grantId}", new { grantId }));
             })
             .WithAudit("governance.grant.create", "grant")
-            .RequirePermission(PermissionCodes.GovernanceManage);
+            .RequirePermission(PermissionCodes.GovernanceManage)
+            .WithValidation<CreateGrantRequest>();
 
         group.MapDelete("/{id:guid}", async (
                 Guid id,
