@@ -70,6 +70,10 @@ dotnet test tests/SiNan.IntegrationTests
 
 每个测试类会创建独立数据库、应用迁移并在结束时删除。
 
+另有 8 项集成测试使用 **Testcontainers** 启动真实 Redis 容器（`tests/SiNan.IntegrationTests/Containers`），
+用于验证 Redis 临时实例存储、事件通道隔离与跨节点行为。它们需要 Docker 端点；
+缺少 `SINAN_TEST_DATABASE` 或 Docker 时自动跳过，不会让默认测试运行失败。
+
 ## 4.1 首次管理员与登录
 
 ```powershell

@@ -235,7 +235,7 @@ HPA 自动扩缩未验证：kind 集群无法拉取 metrics-server 镜像。手�
 | 审批流程 | `ApprovalRequest` 聚合、迁移、`ApprovalService`、`ApprovalExecutor`、`/api/v1/approvals`；四眼原则，批准时仍校验权限 |
 | 分析 | `PlatformAnalysisService`：配置分析、服务分析、风险识别；`/api/v1/analysis/{configuration,services,risks}` |
 | AI 助手 | `/api/v1/assistant/{analysis,ask}`（确定性分析 + 可选模型总结）+ Portal「AI 助手」页面 |
-| 测试 | 单元 61、架构 6、集成 30（含 `McpToolTests` 与 `ApprovalFlowTests`），Release 构建 0 警告 |
+| 测试 | 单元 65、架构 6、集成 40（含 `McpToolTests`、`ApprovalFlowTests` 与 8 项 Testcontainers 用例），Release 构建 0 警告 |
 | 文档 | ADR-0020 |
 
 验收结果（设计文档 Phase 9）：
@@ -246,6 +246,18 @@ HPA 自动扩缩未验证：kind 集群无法拉取 metrics-server 镜像。手�
 4. **写操作具备安全保护**：写工具只产生 `Pending` 审批且**未发布**；自批准被拒绝；第二人批准后恰好执行一次；拒绝不执行。
 
 已知边界：`get_service_subscriptions` 无法实现（订阅为连接绑定的内存状态，无对外 API），工具显式返回不支持说明。
+
+## Phase 9 之后的增强
+
+| 项 | 内容 |
+| --- | --- |
+| 平台级 Trace 埋点 | 活动源 `SiNan.Platform`，覆盖配置、注册中心、审批、Nacos gRPC、Apollo 长轮询与 MCP 工具；显式 `Ok`/`Error` 状态（ADR-0021） |
+| 可观测性 instrumentation | gRPC Client、SqlClient、Entity Framework Core、Npgsql、Process（ADR-0022） |
+| Testcontainers 集成测试 | 8 项基于真实 Redis 容器的用例：临时实例存储、事件通道隔离、TTL 端到端过期、跨节点 Apollo 长轮询 / 注册中心订阅 / Nacos gRPC 推送、节点不重复收到自身事件 |
+| 验收报告 | `docs/acceptance/acceptance-report.md`（含 18 张截图与 3 份终端证据） |
+
+跨节点行为此前只由 Docker Compose 脚本验证，现已自动化为 `tests/SiNan.IntegrationTests/Containers` 下的集成测试；
+缺少 `SINAN_TEST_DATABASE` 或 Docker 端点时自动跳过。
 
 ## 未开始
 

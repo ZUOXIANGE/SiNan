@@ -49,11 +49,16 @@
 ```
 单元测试   65 通过 / 0 失败
 架构测试    6 通过 / 0 失败
-集成测试   32 通过 / 0 失败
+集成测试   40 通过 / 0 失败
 Release 构建 0 警告 0 错误
 ```
 
 完整输出见 [evidence/test-results.txt](evidence/test-results.txt)。
+
+其中 8 项集成测试基于 **Testcontainers** 启动真实 Redis，与 PostgreSQL 一起构成双节点共享状态：
+Redis 临时实例存储（写入/续约/过期扫描/移除）、配置与注册中心事件通道隔离、
+临时实例 TTL 端到端过期，以及三项跨节点验证（Apollo 长轮询、注册中心订阅、Nacos gRPC 推送）
+和「节点不会重复收到自己的事件」。这些用例在缺少 `SINAN_TEST_DATABASE` 或 Docker 端点时自动跳过。
 
 架构测试强制：适配器不得引用 `SiNan.Infrastructure`；Apollo 与 Nacos 适配器互不引用；
 `src` 不得引用 RedNb.Nacos / Com.Ctrip.Framework.Apollo（仅测试工程可用）。

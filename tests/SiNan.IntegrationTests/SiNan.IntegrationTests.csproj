@@ -16,6 +16,7 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="ModelContextProtocol" />
     <PackageReference Include="Npgsql" />
+    <PackageReference Include="Testcontainers.Redis" />
     <PackageReference Include="RedNb.Nacos" />
     <PackageReference Include="RedNb.Nacos.Grpc" />
     <PackageReference Include="Grpc.Net.Client" />

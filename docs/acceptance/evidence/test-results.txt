@@ -4,103 +4,103 @@
   SiNan.Domain -> D:\Code\SiNan\src\SiNan.Domain\bin\Release\net11.0\SiNan.Domain.dll
   SiNan.Observability -> D:\Code\SiNan\src\SiNan.Observability\bin\Release\net11.0\SiNan.Observability.dll
   SiNan.Application -> D:\Code\SiNan\src\SiNan.Application\bin\Release\net11.0\SiNan.Application.dll
-  SiNan.Identity -> D:\Code\SiNan\src\SiNan.Identity\bin\Release\net11.0\SiNan.Identity.dll
-  SiNan.Governance -> D:\Code\SiNan\src\SiNan.Governance\bin\Release\net11.0\SiNan.Governance.dll
-  SiNan.Infrastructure -> D:\Code\SiNan\src\SiNan.Infrastructure\bin\Release\net11.0\SiNan.Infrastructure.dll
   SiNan.Registry -> D:\Code\SiNan\src\SiNan.Registry\bin\Release\net11.0\SiNan.Registry.dll
-  SiNan.Compatibility -> D:\Code\SiNan\src\SiNan.Compatibility\bin\Release\net11.0\SiNan.Compatibility.dll
-  SiNan.Configuration -> D:\Code\SiNan\src\SiNan.Configuration\bin\Release\net11.0\SiNan.Configuration.dll
-  SiNan.Audit -> D:\Code\SiNan\src\SiNan.Audit\bin\Release\net11.0\SiNan.Audit.dll
   SiNan.Mcp -> D:\Code\SiNan\src\SiNan.Mcp\bin\Release\net11.0\SiNan.Mcp.dll
+  SiNan.Governance -> D:\Code\SiNan\src\SiNan.Governance\bin\Release\net11.0\SiNan.Governance.dll
+  SiNan.Configuration -> D:\Code\SiNan\src\SiNan.Configuration\bin\Release\net11.0\SiNan.Configuration.dll
+  SiNan.Infrastructure -> D:\Code\SiNan\src\SiNan.Infrastructure\bin\Release\net11.0\SiNan.Infrastructure.dll
+  SiNan.Identity -> D:\Code\SiNan\src\SiNan.Identity\bin\Release\net11.0\SiNan.Identity.dll
+  SiNan.Audit -> D:\Code\SiNan\src\SiNan.Audit\bin\Release\net11.0\SiNan.Audit.dll
+  SiNan.Compatibility -> D:\Code\SiNan\src\SiNan.Compatibility\bin\Release\net11.0\SiNan.Compatibility.dll
   SiNan.UnitTests -> D:\Code\SiNan\tests\SiNan.UnitTests\bin\Release\net11.0\SiNan.UnitTests.dll
 D:\Code\SiNan\tests\SiNan.UnitTests\bin\Release\net11.0\SiNan.UnitTests.dll (.NETCoreApp,Version=v11.0)的测试运行
   SiNan.Compatibility.Nacos -> D:\Code\SiNan\src\SiNan.Compatibility.Nacos\bin\Release\net11.0\SiNan.Compatibility.Nacos.dll
-总共 1 个测试文件与指定模式相匹配。
   SiNan.Compatibility.Apollo -> D:\Code\SiNan\src\SiNan.Compatibility.Apollo\bin\Release\net11.0\SiNan.Compatibility.Apollo.dll
+总共 1 个测试文件与指定模式相匹配。
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v4.0.2+d799250f0b (64-bit .NET 11.0.1)
-[xUnit.net 00:00:00.09]   Discovering: SiNan.UnitTests
+[xUnit.net 00:00:00.07]   Discovering: SiNan.UnitTests
 [xUnit.net 00:00:00.13]   Discovered:  SiNan.UnitTests
-[xUnit.net 00:00:00.21]   Starting:    SiNan.UnitTests
+[xUnit.net 00:00:00.16]   Starting:    SiNan.UnitTests
+  已通过 SiNan.UnitTests.Configuration.ApolloKeysTests.Namespace_normalisation_strips_the_properties_suffix(input: "  FX.apollo.properties  ", expected: "FX.apollo") [5 ms]
+  已通过 SiNan.UnitTests.Registry.InMemoryEphemeralInstanceStoreTests.Instances_can_be_found_by_coordinates [7 ms]
+  已通过 SiNan.UnitTests.Governance.ResourceGrantTests.Manage_covers_every_action [5 ms]
+  已通过 SiNan.UnitTests.Registry.ServiceInstanceTests.Invalid_ports_are_rejected(port: 0) [5 ms]
+  已通过 SiNan.UnitTests.Results.ResultTests.Value_of_a_successful_result_is_returned [5 ms]
+  已通过 SiNan.UnitTests.Events.SiNanEventTests.Event_domains_are_classified_by_prefix(eventType: "registry.instance.registered", isConfiguration: False, isRegistry: True) [8 ms]
   已通过 SiNan.UnitTests.Registry.ServiceDefinitionTests.Persistent_instances_are_rejected_on_ephemeral_services [5 ms]
-  已通过 SiNan.UnitTests.Registry.ServiceDefinitionTests.Protection_threshold_must_be_a_ratio [2 ms]
-  已通过 SiNan.UnitTests.Registry.ServiceDefinitionTests.Ephemeral_instances_are_allowed_on_persistent_services [< 1 ms]
-  已通过 SiNan.UnitTests.Registry.ServiceDefinitionTests.Service_uses_nacos_style_names_and_keys [< 1 ms]
-  已通过 SiNan.UnitTests.Registry.InMemoryEphemeralInstanceStoreTests.Instances_can_be_found_by_coordinates [17 ms]
-  已通过 SiNan.UnitTests.Diagnostics.SiNanActivitiesTests.A_successful_result_marks_the_span_ok_and_keeps_the_tags [32 ms]
-  已通过 SiNan.UnitTests.Results.ResultTests.Value_of_a_successful_result_is_returned [< 1 ms]
-  已通过 SiNan.UnitTests.Results.ResultTests.Value_of_a_failed_result_cannot_be_accessed [< 1 ms]
-  已通过 SiNan.UnitTests.Results.ResultTests.Success_result_carries_no_error [< 1 ms]
-  已通过 SiNan.UnitTests.Results.ResultTests.Failure_result_requires_an_error [< 1 ms]
-  已通过 SiNan.UnitTests.Results.ResultTests.Successful_result_cannot_carry_an_error [< 1 ms]
-  已通过 SiNan.UnitTests.Security.Pbkdf2PasswordHasherTests.Verify_rejects_malformed_hashes(hash: "not-a-hash") [< 1 ms]
-  已通过 SiNan.UnitTests.Security.Pbkdf2PasswordHasherTests.Verify_rejects_malformed_hashes(hash: "") [< 1 ms]
-  已通过 SiNan.UnitTests.Security.Pbkdf2PasswordHasherTests.Verify_rejects_malformed_hashes(hash: "pbkdf2-sha256$abc$AAAA$BBBB") [< 1 ms]
-  已通过 SiNan.UnitTests.Security.Pbkdf2PasswordHasherTests.Verify_rejects_malformed_hashes(hash: "pbkdf2-sha256$210000$not-base64$BBBB") [< 1 ms]
-  已通过 SiNan.UnitTests.Registry.InMemoryEphemeralInstanceStoreTests.Instances_expire_without_heartbeat_and_renew_with_it [4 ms]
-  已通过 SiNan.UnitTests.Registry.InMemoryEphemeralInstanceStoreTests.Expired_instances_are_reported_and_can_be_removed [1 ms]
-  已通过 SiNan.UnitTests.Diagnostics.SiNanActivitiesTests.An_exception_marks_the_span_as_an_error_and_is_rethrown [11 ms]
-  已通过 SiNan.UnitTests.Diagnostics.SiNanActivitiesTests.A_failed_result_marks_the_span_as_an_error_with_the_message [< 1 ms]
-  已通过 SiNan.UnitTests.Diagnostics.SiNanActivitiesTests.A_plain_value_operation_is_traced_without_a_status_change [1 ms]
-  已通过 SiNan.UnitTests.Caching.InMemoryConfigCacheTests.Latest_release_is_cached_and_invalidated [14 ms]
-  已通过 SiNan.UnitTests.Configuration.ConfigScopeTests.Apollo_scope_on_the_default_cluster_only_watches_the_default_key [3 ms]
-  已通过 SiNan.UnitTests.Governance.ResourceGrantTests.Manage_covers_every_action [1 ms]
+  已通过 SiNan.UnitTests.Configuration.ConfigScopeTests.Apollo_scope_on_the_default_cluster_only_watches_the_default_key [7 ms]
+  已通过 SiNan.UnitTests.Configuration.ApolloKeysTests.Namespace_normalisation_strips_the_properties_suffix(input: "datasources.json", expected: "datasources.json") [< 1 ms]
+  已通过 SiNan.UnitTests.Events.SiNanEventTests.Event_domains_are_classified_by_prefix(eventType: "configuration.rolled_back", isConfiguration: True, isRegistry: False) [< 1 ms]
+  已通过 SiNan.UnitTests.Configuration.ApolloKeysTests.Namespace_normalisation_strips_the_properties_suffix(input: "application", expected: "application") [< 1 ms]
+  已通过 SiNan.UnitTests.Events.SiNanEventTests.Event_domains_are_classified_by_prefix(eventType: "configuration.published", isConfiguration: True, isRegistry: False) [< 1 ms]
+  已通过 SiNan.UnitTests.Configuration.ApolloKeysTests.Namespace_normalisation_strips_the_properties_suffix(input: "application.properties", expected: "application") [< 1 ms]
+  已通过 SiNan.UnitTests.Registry.ServiceInstanceTests.Invalid_ports_are_rejected(port: 70000) [< 1 ms]
+  已通过 SiNan.UnitTests.Configuration.ApolloKeysTests.Protocol_and_internal_keys_use_documented_formats [< 1 ms]
   已通过 SiNan.UnitTests.Governance.ResourceGrantTests.Edit_never_implies_publish_rollback_or_delete [< 1 ms]
+  已通过 SiNan.UnitTests.Registry.ServiceInstanceTests.Health_state_can_be_updated [< 1 ms]
   已通过 SiNan.UnitTests.Governance.ResourceGrantTests.Wildcard_resource_matches_any_resource_of_the_same_type [< 1 ms]
   已通过 SiNan.UnitTests.Governance.ResourceGrantTests.A_grant_without_actions_is_rejected [< 1 ms]
-  已通过 SiNan.UnitTests.Primitives.AggregateRootTests.Domain_events_are_collected_and_can_be_cleared [< 1 ms]
-  已通过 SiNan.UnitTests.Configuration.ConfigScopeTests.Versions_increase_monotonically [7 ms]
-  已通过 SiNan.UnitTests.Primitives.AggregateRootTests.Entities_are_equal_when_ids_match [1 ms]
-  已通过 SiNan.UnitTests.Configuration.ConfigVersionTests.Restoring_items_replaces_the_snapshot [2 ms]
-  已通过 SiNan.UnitTests.Configuration.ConfigVersionTests.Content_versions_carry_the_md5_of_the_content [< 1 ms]
-  已通过 SiNan.UnitTests.Configuration.ConfigVersionTests.Item_versions_are_ordered_by_line_then_key [< 1 ms]
-  已通过 SiNan.UnitTests.Configuration.ConfigScopeTests.Apollo_scope_keeps_its_coordinates_and_watch_keys [5 ms]
-  已通过 SiNan.UnitTests.Configuration.ConfigScopeTests.Nacos_scope_uses_the_group_key_and_namespace_authorization [< 1 ms]
-  已通过 SiNan.UnitTests.Registry.ServiceInstanceTests.Invalid_ports_are_rejected(port: 0) [< 1 ms]
-  已通过 SiNan.UnitTests.Registry.ServiceInstanceTests.Invalid_ports_are_rejected(port: 70000) [< 1 ms]
-  已通过 SiNan.UnitTests.Registry.ServiceInstanceTests.Health_state_can_be_updated [< 1 ms]
   已通过 SiNan.UnitTests.Registry.ServiceInstanceTests.Instance_id_follows_the_nacos_format [< 1 ms]
-  已通过 SiNan.UnitTests.Registry.ServiceInstanceTests.Update_changes_weight_enabled_cluster_and_metadata [< 1 ms]
-  已通过 SiNan.UnitTests.Authorization.AuthorizationEvaluatorTests.Permissions_are_the_union_of_all_roles [6 ms]
-  已通过 SiNan.UnitTests.Events.SiNanEventTests.Event_domains_are_classified_by_prefix(eventType: "registry.instance.registered", isConfiguration: False, isRegistry: True) [3 ms]
-  已通过 SiNan.UnitTests.Events.SiNanEventTests.Event_domains_are_classified_by_prefix(eventType: "configuration.rolled_back", isConfiguration: True, isRegistry: False) [< 1 ms]
-  已通过 SiNan.UnitTests.Events.SiNanEventTests.Event_domains_are_classified_by_prefix(eventType: "configuration.published", isConfiguration: True, isRegistry: False) [< 1 ms]
-  已通过 SiNan.UnitTests.Configuration.GrayReleaseRuleTests.Gray_rule_only_matches_while_the_branch_is_active [10 ms]
+  已通过 SiNan.UnitTests.Results.ResultTests.Value_of_a_failed_result_cannot_be_accessed [1 ms]
+  已通过 SiNan.UnitTests.Configuration.ConfigVersionTests.Restoring_items_replaces_the_snapshot [12 ms]
+  已通过 SiNan.UnitTests.Configuration.ConfigVersionTests.Content_versions_carry_the_md5_of_the_content [< 1 ms]
+  已通过 SiNan.UnitTests.Authorization.AuthorizationEvaluatorTests.Permissions_are_the_union_of_all_roles [14 ms]
+  已通过 SiNan.UnitTests.Registry.ServiceDefinitionTests.Protection_threshold_must_be_a_ratio [3 ms]
+  已通过 SiNan.UnitTests.Registry.ServiceInstanceTests.Update_changes_weight_enabled_cluster_and_metadata [2 ms]
+  已通过 SiNan.UnitTests.Registry.ServiceDefinitionTests.Ephemeral_instances_are_allowed_on_persistent_services [< 1 ms]
+  已通过 SiNan.UnitTests.Security.Pbkdf2PasswordHasherTests.Verify_rejects_malformed_hashes(hash: "not-a-hash") [1 ms]
+  已通过 SiNan.UnitTests.Registry.ServiceDefinitionTests.Service_uses_nacos_style_names_and_keys [< 1 ms]
+  已通过 SiNan.UnitTests.Security.Pbkdf2PasswordHasherTests.Verify_rejects_malformed_hashes(hash: "") [< 1 ms]
+  已通过 SiNan.UnitTests.Security.Pbkdf2PasswordHasherTests.Verify_rejects_malformed_hashes(hash: "pbkdf2-sha256$abc$AAAA$BBBB") [< 1 ms]
+  已通过 SiNan.UnitTests.Configuration.ConfigVersionTests.Item_versions_are_ordered_by_line_then_key [2 ms]
+  已通过 SiNan.UnitTests.Security.Pbkdf2PasswordHasherTests.Verify_rejects_malformed_hashes(hash: "pbkdf2-sha256$210000$not-base64$BBBB") [< 1 ms]
+  已通过 SiNan.UnitTests.Registry.InMemoryEphemeralInstanceStoreTests.Instances_expire_without_heartbeat_and_renew_with_it [4 ms]
+  已通过 SiNan.UnitTests.Configuration.ConfigScopeTests.Versions_increase_monotonically [5 ms]
+  已通过 SiNan.UnitTests.Results.ResultTests.Success_result_carries_no_error [4 ms]
+  已通过 SiNan.UnitTests.Registry.InMemoryEphemeralInstanceStoreTests.Expired_instances_are_reported_and_can_be_removed [1 ms]
+  已通过 SiNan.UnitTests.Primitives.AggregateRootTests.Domain_events_are_collected_and_can_be_cleared [2 ms]
+  已通过 SiNan.UnitTests.Results.ResultTests.Failure_result_requires_an_error [< 1 ms]
+  已通过 SiNan.UnitTests.Caching.InMemoryConfigCacheTests.Latest_release_is_cached_and_invalidated [4 ms]
+  已通过 SiNan.UnitTests.Results.ResultTests.Successful_result_cannot_carry_an_error [1 ms]
+  已通过 SiNan.UnitTests.Configuration.GrayReleaseRuleTests.Gray_rule_only_matches_while_the_branch_is_active [19 ms]
   已通过 SiNan.UnitTests.Configuration.GrayReleaseRuleTests.Rule_matches_by_ip_or_label_for_the_same_application [< 1 ms]
   已通过 SiNan.UnitTests.Configuration.GrayReleaseRuleTests.Wildcards_match_any_client_value [< 1 ms]
-  已通过 SiNan.UnitTests.Authorization.AuthorizationEvaluatorTests.Edit_grant_does_not_allow_publishing [7 ms]
+  已通过 SiNan.UnitTests.Diagnostics.SiNanActivitiesTests.A_successful_result_marks_the_span_ok_and_keeps_the_tags [20 ms]
+  已通过 SiNan.UnitTests.Primitives.AggregateRootTests.Entities_are_equal_when_ids_match [2 ms]
+  已通过 SiNan.UnitTests.Authorization.AuthorizationEvaluatorTests.Edit_grant_does_not_allow_publishing [8 ms]
   已通过 SiNan.UnitTests.Authorization.AuthorizationEvaluatorTests.Disabled_and_unknown_users_are_denied [< 1 ms]
+  已通过 SiNan.UnitTests.Diagnostics.SiNanActivitiesTests.An_exception_marks_the_span_as_an_error_and_is_rethrown [3 ms]
   已通过 SiNan.UnitTests.Authorization.AuthorizationEvaluatorTests.Super_admin_is_allowed_for_any_permission [< 1 ms]
+  已通过 SiNan.UnitTests.Diagnostics.SiNanActivitiesTests.A_failed_result_marks_the_span_as_an_error_with_the_message [1 ms]
   已通过 SiNan.UnitTests.Authorization.AuthorizationEvaluatorTests.Role_grants_apply_to_their_members [< 1 ms]
+  已通过 SiNan.UnitTests.Configuration.ConfigScopeTests.Apollo_scope_keeps_its_coordinates_and_watch_keys [9 ms]
   已通过 SiNan.UnitTests.Authorization.AuthorizationEvaluatorTests.Role_permission_allows_and_missing_permission_denies [< 1 ms]
-  已通过 SiNan.UnitTests.Configuration.ApolloKeysTests.Namespace_normalisation_strips_the_properties_suffix(input: "  FX.apollo.properties  ", expected: "FX.apollo") [< 1 ms]
-  已通过 SiNan.UnitTests.Configuration.ApolloKeysTests.Namespace_normalisation_strips_the_properties_suffix(input: "datasources.json", expected: "datasources.json") [< 1 ms]
-  已通过 SiNan.UnitTests.Configuration.ApolloKeysTests.Namespace_normalisation_strips_the_properties_suffix(input: "application", expected: "application") [< 1 ms]
-  已通过 SiNan.UnitTests.Configuration.ApolloKeysTests.Namespace_normalisation_strips_the_properties_suffix(input: "application.properties", expected: "application") [< 1 ms]
-  已通过 SiNan.UnitTests.Configuration.ApolloKeysTests.Protocol_and_internal_keys_use_documented_formats [< 1 ms]
-  已通过 SiNan.UnitTests.Security.Pbkdf2PasswordHasherTests.Hash_uses_a_versioned_format_and_unique_salts [64 ms]
-  已通过 SiNan.UnitTests.Security.JwtTokenIssuerTests.Issued_token_carries_identity_roles_and_admin_flag [64 ms]
+  已通过 SiNan.UnitTests.Configuration.ConfigScopeTests.Nacos_scope_uses_the_group_key_and_namespace_authorization [< 1 ms]
+  已通过 SiNan.UnitTests.Diagnostics.SiNanActivitiesTests.A_plain_value_operation_is_traced_without_a_status_change [2 ms]
+  已通过 SiNan.UnitTests.Security.JwtTokenIssuerTests.Issued_token_carries_identity_roles_and_admin_flag [45 ms]
+[xUnit.net 00:00:00.69]   Finished:    SiNan.UnitTests
   已通过 SiNan.UnitTests.Security.JwtTokenIssuerTests.Issuer_requires_a_signing_key [< 1 ms]
-  已通过 SiNan.UnitTests.Security.JwtTokenIssuerTests.Issued_token_validates_with_the_configured_key [17 ms]
-  已通过 SiNan.UnitTests.Registry.InMemoryInstanceChangeNotifierTests.Subscribers_receive_changes_for_their_service [99 ms]
-[xUnit.net 00:00:00.85]   Finished:    SiNan.UnitTests
-  已通过 SiNan.UnitTests.Security.Pbkdf2PasswordHasherTests.Verify_accepts_the_original_password_and_rejects_others [96 ms]
-  已通过 SiNan.UnitTests.Messaging.InMemoryConfigChangeNotifierTests.Subscribers_receive_changes_for_their_watch_keys [153 ms]
-  已通过 SiNan.UnitTests.Registry.InMemoryInstanceChangeNotifierTests.Changes_for_other_services_are_not_delivered [412 ms]
-  已通过 SiNan.UnitTests.Messaging.InMemoryConfigChangeNotifierTests.Changes_for_other_keys_are_not_delivered [404 ms]
+  已通过 SiNan.UnitTests.Security.JwtTokenIssuerTests.Issued_token_validates_with_the_configured_key [10 ms]
+  已通过 SiNan.UnitTests.Security.Pbkdf2PasswordHasherTests.Hash_uses_a_versioned_format_and_unique_salts [56 ms]
+  已通过 SiNan.UnitTests.Registry.InMemoryInstanceChangeNotifierTests.Subscribers_receive_changes_for_their_service [78 ms]
+  已通过 SiNan.UnitTests.Messaging.InMemoryConfigChangeNotifierTests.Subscribers_receive_changes_for_their_watch_keys [78 ms]
+  已通过 SiNan.UnitTests.Security.Pbkdf2PasswordHasherTests.Verify_accepts_the_original_password_and_rejects_others [78 ms]
+  已通过 SiNan.UnitTests.Messaging.InMemoryConfigChangeNotifierTests.Changes_for_other_keys_are_not_delivered [409 ms]
+  已通过 SiNan.UnitTests.Registry.InMemoryInstanceChangeNotifierTests.Changes_for_other_services_are_not_delivered [409 ms]
 
 测试运行成功。
 测试总数: 65
      通过数: 65
-总时间: 1.5292 秒
+总时间: 1.0964 秒
   SiNan.ArchitectureTests -> D:\Code\SiNan\tests\SiNan.ArchitectureTests\bin\Release\net11.0\SiNan.ArchitectureTests.dll
 D:\Code\SiNan\tests\SiNan.ArchitectureTests\bin\Release\net11.0\SiNan.ArchitectureTests.dll (.NETCoreApp,Version=v11.0)的测试运行
 总共 1 个测试文件与指定模式相匹配。
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v4.0.2+d799250f0b (64-bit .NET 11.0.1)
-[xUnit.net 00:00:00.07]   Discovering: SiNan.ArchitectureTests
-[xUnit.net 00:00:00.11]   Discovered:  SiNan.ArchitectureTests
-[xUnit.net 00:00:00.14]   Starting:    SiNan.ArchitectureTests
-[xUnit.net 00:00:00.19]   Finished:    SiNan.ArchitectureTests
-  已通过 SiNan.ArchitectureTests.ModuleDependencyTests.Source_assemblies_must_not_reference_test_only_client_sdks [9 ms]
+[xUnit.net 00:00:00.06]   Discovering: SiNan.ArchitectureTests
+[xUnit.net 00:00:00.10]   Discovered:  SiNan.ArchitectureTests
+[xUnit.net 00:00:00.13]   Starting:    SiNan.ArchitectureTests
+[xUnit.net 00:00:00.18]   Finished:    SiNan.ArchitectureTests
+  已通过 SiNan.ArchitectureTests.ModuleDependencyTests.Source_assemblies_must_not_reference_test_only_client_sdks [11 ms]
   已通过 SiNan.ArchitectureTests.ModuleDependencyTests.Nacos_adapter_must_not_reference_apollo_adapter_or_infrastructure [< 1 ms]
   已通过 SiNan.ArchitectureTests.ModuleDependencyTests.Application_must_not_reference_infrastructure [< 1 ms]
   已通过 SiNan.ArchitectureTests.ModuleDependencyTests.Domain_must_not_reference_application_or_infrastructure [< 1 ms]
@@ -110,78 +110,1166 @@ D:\Code\SiNan\tests\SiNan.ArchitectureTests\bin\Release\net11.0\SiNan.Architectu
 测试运行成功。
 测试总数: 6
      通过数: 6
-总时间: 0.5771 秒
+总时间: 0.5770 秒
   SiNan.WebApi -> D:\Code\SiNan\src\SiNan.WebApi\bin\Release\net11.0\SiNan.WebApi.dll
   SiNan.IntegrationTests -> D:\Code\SiNan\tests\SiNan.IntegrationTests\bin\Release\net11.0\SiNan.IntegrationTests.dll
 D:\Code\SiNan\tests\SiNan.IntegrationTests\bin\Release\net11.0\SiNan.IntegrationTests.dll (.NETCoreApp,Version=v11.0)的测试运行
 总共 1 个测试文件与指定模式相匹配。
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v4.0.2+d799250f0b (64-bit .NET 11.0.1)
-[xUnit.net 00:00:00.08]   Discovering: SiNan.IntegrationTests
-[xUnit.net 00:00:00.12]   Discovered:  SiNan.IntegrationTests
-[xUnit.net 00:00:00.15]   Starting:    SiNan.IntegrationTests
-[23:32:18 WRN] The property 'ServiceInstance.Metadata' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
-[23:32:18 INF] HTTP GET /api/v1/platform/info responded 200 in 39.6434 ms
-[23:32:18 INF] HTTP GET /openapi/v1.json responded 200 in 200.3719 ms
-[23:32:18 INF] HTTP GET /health/live responded 200 in 11.3771 ms
-[23:32:19 WRN] HTTP/2 is not enabled for 127.0.0.1:5458. The endpoint is configured to use HTTP/1.1 and HTTP/2, but TLS is not enabled. HTTP/2 requires TLS application protocol negotiation. Connections to this endpoint will use HTTP/1.1.
-[23:32:19 WRN] HTTP/2 is not enabled for 127.0.0.1:5460. The endpoint is configured to use HTTP/1.1 and HTTP/2, but TLS is not enabled. HTTP/2 requires TLS application protocol negotiation. Connections to this endpoint will use HTTP/1.1.
-[23:32:19 WRN] HTTP/2 is not enabled for [::1]:5460. The endpoint is configured to use HTTP/1.1 and HTTP/2, but TLS is not enabled. HTTP/2 requires TLS application protocol negotiation. Connections to this endpoint will use HTTP/1.1.
-[23:32:19 WRN] HTTP/2 is not enabled for [::1]:5458. The endpoint is configured to use HTTP/1.1 and HTTP/2, but TLS is not enabled. HTTP/2 requires TLS application protocol negotiation. Connections to this endpoint will use HTTP/1.1.
+[xUnit.net 00:00:00.09]   Discovering: SiNan.IntegrationTests
+[xUnit.net 00:00:00.14]   Discovered:  SiNan.IntegrationTests
+[xUnit.net 00:00:00.16]   Starting:    SiNan.IntegrationTests
+[testcontainers.org 00:00:00.14] Connected to Docker:
+  Host: npipe://./pipe/docker_engine
+  Server Version: 27.5.1
+  Kernel Version: 6.18.33.2-microsoft-standard-WSL2
+  API Version: 1.47
+  Operating System: Kiri
+  Total Memory: 26.42 GB
+[testcontainers.org 00:00:00.31] Docker container dc9fdd674397 created
+[testcontainers.org 00:00:00.37] Start Docker container dc9fdd674397
+[testcontainers.org 00:00:00.57] Wait for Docker container dc9fdd674397 to complete readiness checks
+[09:51:41 WRN] The property 'ServiceInstance.Metadata' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+[09:51:41 INF] HTTP GET /api/v1/platform/info responded 200 in 37.9371 ms
+[09:51:41 INF] HTTP GET /openapi/v1.json responded 200 in 235.9264 ms
+[09:51:41 INF] HTTP GET /health/live responded 200 in 7.3970 ms
+[testcontainers.org 00:00:01.61] Docker container dc9fdd674397 ready
+[testcontainers.org 00:00:01.73] Docker container 1f70faae734f created
+[testcontainers.org 00:00:01.75] Start Docker container 1f70faae734f
+[testcontainers.org 00:00:01.75] Docker container cbd7db05ffbe created
+[testcontainers.org 00:00:01.76] Start Docker container cbd7db05ffbe
+[testcontainers.org 00:00:01.78] Docker container 55dfae7f912b created
+[testcontainers.org 00:00:01.78] Docker container 39294c219ff7 created
+[testcontainers.org 00:00:01.78] Start Docker container 55dfae7f912b
+[testcontainers.org 00:00:01.79] Docker container e9ac43ab2a7d created
+[testcontainers.org 00:00:01.79] Start Docker container 39294c219ff7
+[testcontainers.org 00:00:01.84] Start Docker container e9ac43ab2a7d
+[testcontainers.org 00:00:01.92] Wait for Docker container 1f70faae734f to complete readiness checks
+[testcontainers.org 00:00:01.92] Wait for Docker container cbd7db05ffbe to complete readiness checks
+[testcontainers.org 00:00:01.93] Execute "redis-cli ping" at Docker container cbd7db05ffbe
+[testcontainers.org 00:00:01.93] Execute "redis-cli ping" at Docker container 1f70faae734f
+[testcontainers.org 00:00:01.98] Wait for Docker container 39294c219ff7 to complete readiness checks
+[testcontainers.org 00:00:01.98] Wait for Docker container 55dfae7f912b to complete readiness checks
+[testcontainers.org 00:00:01.98] Execute "redis-cli ping" at Docker container 39294c219ff7
+[testcontainers.org 00:00:01.98] Execute "redis-cli ping" at Docker container 55dfae7f912b
+[testcontainers.org 00:00:02.03] Docker container 1f70faae734f ready
+[testcontainers.org 00:00:02.03] Docker container cbd7db05ffbe ready
+[testcontainers.org 00:00:02.03] Wait for Docker container e9ac43ab2a7d to complete readiness checks
+[testcontainers.org 00:00:02.03] Docker container 55dfae7f912b ready
+[testcontainers.org 00:00:02.04] Execute "redis-cli ping" at Docker container e9ac43ab2a7d
+[testcontainers.org 00:00:02.04] Docker container 39294c219ff7 ready
+[testcontainers.org 00:00:02.05] Docker container e9ac43ab2a7d ready
+[09:51:42 WRN] HTTP/2 is not enabled for 127.0.0.1:1928. The endpoint is configured to use HTTP/1.1 and HTTP/2, but TLS is not enabled. HTTP/2 requires TLS application protocol negotiation. Connections to this endpoint will use HTTP/1.1.
+[09:51:42 WRN] HTTP/2 is not enabled for [::1]:1928. The endpoint is configured to use HTTP/1.1 and HTTP/2, but TLS is not enabled. HTTP/2 requires TLS application protocol negotiation. Connections to this endpoint will use HTTP/1.1.
   已通过 SiNan.IntegrationTests.PlatformApiTests.Platform_info_lists_modules [1 s]
-  已通过 SiNan.IntegrationTests.PlatformApiTests.Openapi_document_describes_the_management_api [218 ms]
-  已通过 SiNan.IntegrationTests.PlatformApiTests.Liveness_probe_returns_ok [13 ms]
-[23:32:19 WRN] HTTP/2 is not enabled for 127.0.0.1:5459. The endpoint is configured to use HTTP/1.1 and HTTP/2, but TLS is not enabled. HTTP/2 requires TLS application protocol negotiation. Connections to this endpoint will use HTTP/1.1.
-[23:32:19 WRN] HTTP/2 is not enabled for [::1]:5459. The endpoint is configured to use HTTP/1.1 and HTTP/2, but TLS is not enabled. HTTP/2 requires TLS application protocol negotiation. Connections to this endpoint will use HTTP/1.1.
-  已通过 SiNan.IntegrationTests.Identity.IdentityFlowTests.Management_operations_are_authorized_and_audited [2 s]
-  已通过 SiNan.IntegrationTests.Configuration.ConfigurationFlowTests.Nacos_scope_publishes_content_with_md5 [2 s]
+  已通过 SiNan.IntegrationTests.PlatformApiTests.Openapi_document_describes_the_management_api [245 ms]
+  已通过 SiNan.IntegrationTests.PlatformApiTests.Liveness_probe_returns_ok [10 ms]
+[09:51:43 WRN] HTTP/2 is not enabled for 127.0.0.1:1929. The endpoint is configured to use HTTP/1.1 and HTTP/2, but TLS is not enabled. HTTP/2 requires TLS application protocol negotiation. Connections to this endpoint will use HTTP/1.1.
+[09:51:43 WRN] HTTP/2 is not enabled for [::1]:1929. The endpoint is configured to use HTTP/1.1 and HTTP/2, but TLS is not enabled. HTTP/2 requires TLS application protocol negotiation. Connections to this endpoint will use HTTP/1.1.
+[09:51:43 WRN] HTTP/2 is not enabled for 127.0.0.1:1930. The endpoint is configured to use HTTP/1.1 and HTTP/2, but TLS is not enabled. HTTP/2 requires TLS application protocol negotiation. Connections to this endpoint will use HTTP/1.1.
+[09:51:43 WRN] HTTP/2 is not enabled for [::1]:1930. The endpoint is configured to use HTTP/1.1 and HTTP/2, but TLS is not enabled. HTTP/2 requires TLS application protocol negotiation. Connections to this endpoint will use HTTP/1.1.
+[09:51:43 INF] Connecting to Redis.
+[09:51:43 INF] Connecting to Redis.
+[09:51:43 INF] HTTP GET /api/v1/overview responded 401 in 10.8355 ms
+[09:51:43 INF] Connecting to Redis.
+[09:51:43 INF] Connecting to Redis.
+[09:51:43 INF] Connecting to Redis.
+[09:51:44 INF] HTTP GET /api/v1/observability/summary responded 401 in 2.9580 ms
+[09:51:44 INF] HTTP GET /api/v1/users responded 401 in 375.5283 ms
+[09:51:44 INF] HTTP GET /api/v1/permissions responded 401 in 1.9688 ms
+[09:51:44 INF] Subscribed to configuration events as node migrator.
+[09:51:44 INF] Subscribed to registry events as node migrator.
+[09:51:44 INF] Subscribed to registry events as node migrator.
+[09:51:44 INF] Subscribed to registry events as node migrator.
+[09:51:44 INF] Subscribed to configuration events as node migrator.
+[09:51:44 INF] Subscribed to configuration events as node migrator.
+[09:51:44 INF] Subscribed to configuration events as node migrator.
+[09:51:44 INF] Subscribed to registry events as node migrator.
+[09:51:44 INF] Subscribed to configuration events as node migrator.
+[09:51:44 INF] Subscribed to registry events as node migrator.
+[09:51:44 INF] HTTP POST /nacos/v3/auth/user/admin responded 200 in 405.2587 ms
+[09:51:44 INF] HTTP POST /nacos/v3/auth/user/admin responded 200 in 347.8129 ms
+[09:51:44 INF] HTTP POST /nacos/v3/auth/user/admin responded 200 in 362.5177 ms
+[09:51:44 INF] HTTP POST /api/v1/auth/bootstrap responded 201 in 254.9178 ms
+[09:51:44 INF] HTTP POST /api/v1/auth/bootstrap responded 201 in 1021.7795 ms
+[09:51:44 INF] HTTP POST /api/v1/auth/bootstrap responded 201 in 254.5041 ms
+[09:51:44 INF] HTTP POST /api/v1/auth/bootstrap responded 201 in 441.5209 ms
+[09:51:44 INF] HTTP POST /api/v1/auth/bootstrap responded 201 in 696.0631 ms
+[09:51:44 INF] HTTP POST /api/v1/auth/bootstrap responded 201 in 666.6024 ms
+[09:51:44 INF] HTTP POST /api/v1/auth/bootstrap responded 201 in 751.7217 ms
+[09:51:44 INF] HTTP GET /nacos/v3/client/cs/config responded 403 in 10.0806 ms
+[09:51:44 INF] HTTP POST /api/v1/auth/bootstrap responded 409 in 45.0418 ms
+[09:51:44 INF] HTTP POST /api/v1/auth/login responded 401 in 49.6763 ms
+[09:51:44 INF] HTTP GET /health/ready responded 200 in 30.1297 ms
+[09:51:44 INF] HTTP GET /health/ready responded 200 in 3.1973 ms
+[09:51:44 INF] HTTP POST /nacos/v3/auth/user/login responded 200 in 151.1877 ms
+[09:51:44 INF] HTTP POST /nacos/v3/auth/user/login responded 200 in 189.4779 ms
+[09:51:44 INF] HTTP POST /api/v1/auth/login responded 200 in 105.0666 ms
+[09:51:44 INF] HTTP POST /api/v1/auth/login responded 200 in 160.4252 ms
+[09:51:44 INF] HTTP POST /api/v1/auth/login responded 200 in 183.1037 ms
+[09:51:44 INF] HTTP POST /api/v1/auth/login responded 200 in 183.0260 ms
+[09:51:44 INF] HTTP POST /api/v1/auth/login responded 200 in 154.9303 ms
+[09:51:44 INF] HTTP POST /api/v1/auth/login responded 200 in 202.2231 ms
+[09:51:44 INF] HTTP POST /api/v1/auth/login responded 200 in 188.5568 ms
+[09:51:44 DBG] Reading message.
+[09:51:44 DBG] Reading message.
+[09:51:44 DBG] Sending message.
+[09:51:44 INF] HTTP GET /api/v1/permissions responded 200 in 35.7276 ms
+[09:51:44 INF] HTTP POST /Request/request responded 200 in 57.2851 ms
+[09:51:44 INF] HTTP GET /api/v1/auth/me responded 200 in 106.6593 ms
+[09:51:44 DBG] Sending message.
+[09:51:44 DBG] Reading message.
+[09:51:44 INF] HTTP POST /api/v1/auth/bootstrap responded 201 in 152.0573 ms
+[09:51:44 DBG] Reading message.
+[09:51:44 DBG] Sending message.
+[09:51:44 INF] HTTP POST /api/v1/registry/services responded 201 in 173.3651 ms
+[09:51:44 INF] HTTP POST /api/v1/users responded 201 in 73.5398 ms
+[09:51:44 INF] HTTP POST /BiRequestStream/requestBiStream responded 200 in 53.2139 ms
+[09:51:44 INF] HTTP POST /api/v1/config/scopes/apollo responded 201 in 258.5995 ms
+[09:51:44 INF] HTTP POST /api/v1/config/scopes/nacos responded 201 in 270.8159 ms
+[09:51:44 INF] HTTP POST /api/v1/config/scopes/nacos responded 201 in 83.7339 ms
+[09:51:44 INF] HTTP POST /api/v1/config/scopes/apollo responded 201 in 248.9152 ms
+[09:51:44 INF] HTTP POST /api/v1/config/scopes/nacos responded 201 in 190.9057 ms
+[09:51:44 INF] HTTP POST /api/v1/config/scopes/nacos responded 201 in 279.3719 ms
+[09:51:44 INF] HTTP POST /api/v1/config/scopes/nacos responded 201 in 99.9698 ms
+[09:51:44 INF] HTTP GET /health/ready responded 200 in 39.4526 ms
+[09:51:44 DBG] Reading message.
+[09:51:44 INF] Connecting to Redis.
+[09:51:44 INF] Subscribed to configuration events as node expiry.
+[09:51:44 INF] Subscribed to registry events as node expiry.
+[09:51:44 INF] HTTP GET /api/v1/roles responded 200 in 174.0364 ms
+[09:51:44 INF] HTTP GET /health/ready responded 200 in 37.1307 ms
+[09:51:44 INF] Connecting to Redis.
+[09:51:44 INF] HTTP GET /api/v1/roles responded 200 in 138.0985 ms
+[09:51:44 INF] Subscribed to registry events as node node-self.
+[09:51:44 INF] Subscribed to configuration events as node node-self.
+[09:51:44 DBG] Sending message.
+[09:51:44 INF] HTTP POST /Request/request responded 200 in 84.8099 ms
+[09:51:44 INF] HTTP GET /health/ready responded 200 in 14.3262 ms
+[09:51:44 INF] HTTP PUT /api/v1/config/scopes/d8348086-a87c-4644-81e7-e23e1f3abecf/items/key responded 400 in 126.2700 ms
+[09:51:44 INF] HTTP POST /mcp responded 401 in 1.0045 ms
+[09:51:44 INF] HTTP PUT /api/v1/config/scopes/b8ef6c74-9470-4e69-9bb1-b24b9e3b7434/content responded 204 in 136.3704 ms
+[09:51:44 INF] HTTP PUT /api/v1/config/scopes/70944094-c094-4793-8812-4db9e879a6ed/content responded 204 in 136.2817 ms
+[09:51:44 INF] HTTP PUT /api/v1/config/scopes/d8348086-a87c-4644-81e7-e23e1f3abecf/content responded 204 in 56.1525 ms
+[09:51:45 INF] HTTP POST /api/v1/auth/login responded 200 in 100.3457 ms
+[09:51:45 INF] HTTP POST /api/v1/auth/login responded 200 in 99.1070 ms
+[09:51:45 INF] HTTP PUT /api/v1/config/scopes/9794c930-6316-48d8-a43f-79207c9e2b23/items/first responded 200 in 253.7245 ms
+[09:51:45 INF] HTTP PUT /api/v1/config/scopes/804dd85d-40cd-4e6b-97da-d9f74fbb7d49/items/mode responded 200 in 254.3870 ms
+[09:51:45 INF] Instance 127.0.0.1:13085 of DEFAULT_GROUP@@payments-185aac2a1f0b4dc6b578fb232311d7a3 is now healthy.
+[09:51:45 INF] HTTP POST /api/v1/registry/services/8da98826-c831-4af0-931a-ee9c7213ff20/instances responded 201 in 512.2971 ms
+[09:51:45 INF] HTTP POST /api/v1/config/scopes/b8ef6c74-9470-4e69-9bb1-b24b9e3b7434/publish responded 200 in 322.6602 ms
+[09:51:45 INF] HTTP POST /api/v1/config/scopes/70944094-c094-4793-8812-4db9e879a6ed/publish responded 200 in 321.5214 ms
+[09:51:45 INF] HTTP POST /api/v1/config/scopes/d8348086-a87c-4644-81e7-e23e1f3abecf/publish responded 200 in 271.5061 ms
+[09:51:45 INF] HTTP POST /api/v1/config/scopes/80a747b1-9bf8-4cba-bafa-f95b3a783402/publish responded 200 in 286.0138 ms
+[09:51:45 INF] HTTP PUT /api/v1/config/scopes/9478054e-5aaa-499e-9f92-2e2a92d2574e/items/mode responded 200 in 133.4607 ms
+[09:51:45 INF] HTTP POST /api/v1/config/scopes/9794c930-6316-48d8-a43f-79207c9e2b23/publish responded 200 in 205.1252 ms
+[09:51:45 INF] Connecting to Redis.
+[09:51:45 INF] HTTP POST /api/v1/config/scopes/804dd85d-40cd-4e6b-97da-d9f74fbb7d49/publish responded 200 in 203.1750 ms
+[09:51:45 INF] Subscribed to configuration events as node nacos-node-a.
+[09:51:45 INF] Subscribed to registry events as node nacos-node-a.
+[09:51:45 INF] HTTP GET /nacos/v3/client/cs/config responded 200 in 35.0636 ms
+[09:51:45 INF] HTTP GET /api/v1/audit responded 200 in 169.4667 ms
+[09:51:45 INF] HTTP GET /nacos/v3/client/cs/config responded 200 in 7.8603 ms
+[09:51:45 DBG] Sending message.
+[09:51:45 INF] HTTP POST /BiRequestStream/requestBiStream responded 200 in 799.3795 ms
+[09:51:45 DBG] Server (testhost 15.0.0.0) read JsonRpcRequest message from channel.
+  已通过 SiNan.IntegrationTests.Configuration.ConfigurationFlowTests.Nacos_scope_publishes_content_with_md5 [3 s]
+  已通过 SiNan.IntegrationTests.Identity.IdentityFlowTests.Management_operations_are_authorized_and_audited [4 s]
+  已通过 SiNan.IntegrationTests.Nacos.NacosHttpTests.Config_client_api_requires_authentication_and_serves_releases [2 s]
+[09:51:45 INF] Server (testhost 15.0.0.0), Client (testhost 15.0.0.0) method 'server/discover' request handler called.
+[09:51:45 INF] HTTP POST /api/v1/registry/services responded 201 in 104.8175 ms
+[09:51:45 INF] HTTP POST /api/v1/registry/services/8da98826-c831-4af0-931a-ee9c7213ff20/instances responded 201 in 135.3186 ms
+[09:51:45 DBG] Server (testhost 15.0.0.0), Client (testhost 15.0.0.0) sending message.
+[09:51:45 INF] HTTP POST /api/v1/auth/bootstrap responded 409 in 76.0999 ms
+[09:51:45 INF] Connecting to Redis.
+[09:51:45 INF] Server (testhost 15.0.0.0), Client (testhost 15.0.0.0) method 'server/discover' request handler completed in 20.2682ms.
+[09:51:45 INF] HTTP POST /nacos/v3/auth/user/admin responded 200 in 8.2117 ms
+[09:51:45 INF] Subscribed to registry events as node redis-store.
+[09:51:45 INF] Subscribed to configuration events as node redis-store.
+[09:51:45 WRN] HTTP/2 is not enabled for 127.0.0.1:5760. The endpoint is configured to use HTTP/1.1 and HTTP/2, but TLS is not enabled. HTTP/2 requires TLS application protocol negotiation. Connections to this endpoint will use HTTP/1.1.
+[09:51:45 WRN] HTTP/2 is not enabled for [::1]:5760. The endpoint is configured to use HTTP/1.1 and HTTP/2, but TLS is not enabled. HTTP/2 requires TLS application protocol negotiation. Connections to this endpoint will use HTTP/1.1.
+[09:51:45 DBG] Published event configuration.published for resource to sinan.events.configuration.
+[09:51:45 DBG] Published event registry.instance.registered for resource to sinan.events.registry.
+[09:51:46 WRN] HTTP/2 is not enabled for 127.0.0.1:5761. The endpoint is configured to use HTTP/1.1 and HTTP/2, but TLS is not enabled. HTTP/2 requires TLS application protocol negotiation. Connections to this endpoint will use HTTP/1.1.
+[09:51:46 WRN] HTTP/2 is not enabled for [::1]:5761. The endpoint is configured to use HTTP/1.1 and HTTP/2, but TLS is not enabled. HTTP/2 requires TLS application protocol negotiation. Connections to this endpoint will use HTTP/1.1.
+[09:51:46 INF] HTTP PUT /api/v1/users/97f83f8a-350f-4617-a34c-a05cfb8bec56/roles responded 204 in 84.7726 ms
+[09:51:46 INF] HTTP POST /api/v1/auth/bootstrap responded 201 in 142.0008 ms
+[09:51:46 INF] HTTP PUT /api/v1/config/scopes/37ce7797-a2e7-4e30-953f-d3587481f8ab/items/timeout responded 200 in 82.8618 ms
+[09:51:46 INF] HTTP POST /api/v1/auth/login responded 200 in 70.4178 ms
+[09:51:46 INF] HTTP POST /api/v1/auth/login responded 200 in 71.8110 ms
+[09:51:46 INF] HTTP POST /api/v1/auth/login responded 200 in 65.6122 ms
+[09:51:46 INF] HTTP POST /api/v1/auth/login responded 200 in 87.9565 ms
+[09:51:46 INF] HTTP POST /api/v1/users responded 201 in 88.9790 ms
+[09:51:46 INF] HTTP GET /api/v1/overview responded 200 in 16.9460 ms
+[09:51:46 DBG] Server (testhost 15.0.0.0) read JsonRpcRequest message from channel.
+[09:51:46 INF] Server (testhost 15.0.0.0), Client (testhost 15.0.0.0) method 'server/discover' request handler called.
+[09:51:46 DBG] Server (testhost 15.0.0.0), Client (testhost 15.0.0.0) sending message.
+[09:51:46 INF] Server (testhost 15.0.0.0), Client (testhost 15.0.0.0) method 'server/discover' request handler completed in 0.3296ms.
+[09:51:46 INF] HTTP POST /mcp responded 200 in 2.5942 ms
+[09:51:46 DBG] Server (testhost 15.0.0.0) read JsonRpcRequest message from channel.
+[09:51:46 INF] Server (testhost 15.0.0.0), Client (testhost 15.0.0.0) method 'tools/call' request handler called.
+[09:51:46 INF] HTTP POST /api/v1/config/scopes/37ce7797-a2e7-4e30-953f-d3587481f8ab/publish responded 200 in 94.0644 ms
+[09:51:46 INF] HTTP POST /api/v1/auth/login responded 200 in 86.5421 ms
+[09:51:46 INF] HTTP POST /api/v1/config/scopes/apollo responded 201 in 64.2687 ms
+[09:51:46 INF] "list_namespaces" completed. IsError = False.
+[09:51:46 DBG] Server (testhost 15.0.0.0), Client (testhost 15.0.0.0) sending message.
+[09:51:46 INF] Server (testhost 15.0.0.0), Client (testhost 15.0.0.0) method 'tools/call' request handler completed in 37.5816ms.
+[09:51:46 INF] HTTP POST /mcp responded 200 in 39.5342 ms
   已通过 SiNan.IntegrationTests.Nacos.NacosProtocolTests.Server_acknowledges_setup_and_pushes_configuration_changes [1 s]
-  已通过 SiNan.IntegrationTests.Nacos.NacosHttpTests.Config_client_api_requires_authentication_and_serves_releases [1 s]
-  已通过 SiNan.IntegrationTests.Diagnostics.TracingFlowTests.Configuration_operations_emit_tagged_spans_with_an_explicit_status [2 s]
-  已通过 SiNan.IntegrationTests.Nacos.NacosHttpTests.Instance_client_api_registers_lists_beats_and_deregisters [131 ms]
-  已通过 SiNan.IntegrationTests.Nacos.NacosHttpTests.Authentication_endpoints_match_the_nacos_behaviour [71 ms]
-  已通过 SiNan.IntegrationTests.Apollo.ApolloSdkTests.Official_client_receives_gray_releases_for_its_label [3 s]
-  已通过 SiNan.IntegrationTests.Mcp.McpToolTests.Tools_are_callable_authorized_and_audited [3 s]
-  已通过 SiNan.IntegrationTests.Governance.ApprovalFlowTests.Approvals_require_a_second_person_and_execute_once [3 s]
-  已通过 SiNan.IntegrationTests.Apollo.ApolloSdkTests.Official_client_discovers_the_config_service_through_the_meta_service [142 ms]
-  已通过 SiNan.IntegrationTests.Portal.PortalApiTests.Portal_apis_are_authorized_and_reflect_the_platform_state [3 s]
-  已通过 SiNan.IntegrationTests.Configuration.ConfigurationFlowTests.Apollo_scope_supports_items_publish_rollback_history_and_notifications [564 ms]
-  已通过 SiNan.IntegrationTests.Registry.RegistryFlowTests.Persistent_instances_are_health_checked_and_kind_conflicts_are_rejected [3 s]
-[23:32:21 INF] HTTP PUT /api/v1/users/f8f2ad08-79e1-47e6-bebd-4aec3b4aac3a/roles responded 204 in 16.5417 ms
-[23:32:21 INF] HTTP POST /api/v1/auth/login responded 200 in 41.2813 ms
-[23:32:21 INF] HTTP POST /api/v1/registry/services responded 201 in 17.5951 ms
-[23:32:21 INF] HTTP POST /api/v1/auth/login responded 200 in 29.1789 ms
-[23:32:21 INF] HTTP POST /api/v1/registry/services/324d3a7e-a13d-4dcf-a44d-bf2547938fda/instances responded 201 in 30.1397 ms
-[23:32:21 INF] HTTP GET /api/v1/config/scopes responded 200 in 25.5225 ms
-[23:32:21 INF] HTTP GET /notifications/v2 responded 200 in 159.4872 ms
-[23:32:21 INF] HTTP POST /api/v1/registry/services/324d3a7e-a13d-4dcf-a44d-bf2547938fda/instances responded 201 in 24.7865 ms
-[23:32:21 INF] HTTP GET /configs/apollo-sdk-1f6efc073f024d539140a6cc2089a319/default/application responded 200 in 5.1122 ms
-[23:32:21 INF] HTTP POST /api/v1/config/scopes/c306c92a-38d7-4dc1-88db-b6117735edbb/rollback responded 200 in 25.3321 ms
-[23:32:22 INF] HTTP GET /api/v1/registry/services/324d3a7e-a13d-4dcf-a44d-bf2547938fda/discovery responded 200 in 15.8930 ms
-[23:32:22 INF] HTTP POST /api/v1/config/scopes/259ef50d-4e89-4136-ab62-08124ff16238/publish responded 403 in 99.0872 ms
-[23:32:22 INF] HTTP POST /api/v1/grants responded 201 in 41.9718 ms
-[23:32:22 INF] HTTP POST /api/v1/config/scopes/259ef50d-4e89-4136-ab62-08124ff16238/publish responded 200 in 27.6771 ms
-[23:32:22 INF] HTTP POST /api/v1/config/scopes/84831678-7c20-482b-967c-a93bde93a1ff/publish responded 403 in 11.4086 ms
-[23:32:22 INF] HTTP POST /api/v1/auth/bootstrap responded 409 in 7.6776 ms
-[23:32:22 INF] HTTP POST /api/v1/auth/login responded 200 in 28.6747 ms
-[23:32:22 INF] HTTP POST /api/v1/config/scopes/apollo responded 201 in 15.1993 ms
-  已通过 SiNan.IntegrationTests.Registry.RegistryFlowTests.Disabled_instances_are_hidden_from_discovery_but_visible_in_management [172 ms]
-  已通过 SiNan.IntegrationTests.Apollo.ApolloProtocolTests.Long_poll_wakes_on_a_publish_that_happens_after_the_poll_started [3 s]
-  已通过 SiNan.IntegrationTests.Configuration.ConfigurationFlowTests.Publishing_requires_publish_permission_and_resource_grants_apply [465 ms]
-  已通过 SiNan.IntegrationTests.Apollo.ApolloSdkTests.Official_client_loads_configuration_and_follows_publish_and_rollback [639 ms]
-  已通过 SiNan.IntegrationTests.Configuration.ConfigurationFlowTests.Concurrent_scope_updates_are_rejected [72 ms]
-  已通过 SiNan.IntegrationTests.Apollo.ApolloProtocolTests.Cluster_fallback_and_public_namespaces_are_resolved [679 ms]
+  已通过 SiNan.IntegrationTests.Nacos.NacosHttpTests.Instance_client_api_registers_lists_beats_and_deregisters [267 ms]
+  已通过 SiNan.IntegrationTests.Nacos.NacosHttpTests.Authentication_endpoints_match_the_nacos_behaviour [136 ms]
+  已通过 SiNan.IntegrationTests.Apollo.ApolloSdkTests.Official_client_receives_gray_releases_for_its_label [5 s]
+  已通过 SiNan.IntegrationTests.Apollo.ApolloProtocolTests.Long_poll_wakes_on_a_publish_that_happens_after_the_poll_started [5 s]
+  已通过 SiNan.IntegrationTests.Registry.RegistryFlowTests.Persistent_instances_are_health_checked_and_kind_conflicts_are_rejected [5 s]
+  已通过 SiNan.IntegrationTests.Containers.RedisEphemeralInstanceStoreTests.Instances_are_stored_renewed_and_removed [1 s]
+[09:51:46 INF] HTTP PUT /api/v1/config/scopes/78f9b612-54e1-4e80-9c11-2931d390ed63/items/timeout responded 200 in 93.0684 ms
+[09:51:46 INF] HTTP PUT /api/v1/users/db311969-a266-4a7c-ba33-dbd17a381f0b/roles responded 204 in 75.9606 ms
+[09:51:46 INF] HTTP POST /api/v1/registry/services/72963403-6404-424c-b3fc-d8e142086ad9/instances responded 201 in 96.2329 ms
+[09:51:46 INF] HTTP POST /api/v1/config/scopes/37ce7797-a2e7-4e30-953f-d3587481f8ab/rollback responded 200 in 133.1850 ms
+[09:51:46 INF] Connecting to Redis.
+[09:51:46 INF] Subscribed to configuration events as node redis-expiry.
+[09:51:46 INF] Subscribed to registry events as node redis-expiry.
+[09:51:46 INF] HTTP POST /api/v1/auth/login responded 200 in 55.2305 ms
+[09:51:46 INF] HTTP GET /api/v1/config/scopes/37ce7797-a2e7-4e30-953f-d3587481f8ab/releases/latest responded 200 in 49.6942 ms
+[09:51:46 INF] HTTP POST /api/v1/config/scopes/78f9b612-54e1-4e80-9c11-2931d390ed63/publish responded 200 in 82.2892 ms
+[09:51:46 INF] HTTP GET /services/config responded 200 in 3.1438 ms
+[09:51:46 INF] HTTP DELETE /api/v1/config/scopes/b8ef6c74-9470-4e69-9bb1-b24b9e3b7434 responded 204 in 222.9011 ms
+[09:51:46 INF] HTTP PUT /api/v1/registry/services/72963403-6404-424c-b3fc-d8e142086ad9/instances responded 200 in 79.9074 ms
+  已通过 SiNan.IntegrationTests.Mcp.McpToolTests.Tools_are_callable_authorized_and_audited [5 s]
+  已通过 SiNan.IntegrationTests.Apollo.ApolloSdkTests.Official_client_discovers_the_config_service_through_the_meta_service [438 ms]
+  已通过 SiNan.IntegrationTests.Governance.ApprovalFlowTests.Approvals_require_a_second_person_and_execute_once [5 s]
+  已通过 SiNan.IntegrationTests.Portal.PortalApiTests.Portal_apis_are_authorized_and_reflect_the_platform_state [5 s]
+  已通过 SiNan.IntegrationTests.Registry.RegistryFlowTests.Disabled_instances_are_hidden_from_discovery_but_visible_in_management [455 ms]
+  已通过 SiNan.IntegrationTests.Configuration.ConfigurationFlowTests.Apollo_scope_supports_items_publish_rollback_history_and_notifications [1 s]
+[09:51:46 DBG] Reading message.
+[09:51:46 DBG] Sending message.
+[09:51:46 INF] Instance 127.0.0.1:13085 of DEFAULT_GROUP@@payments-185aac2a1f0b4dc6b578fb232311d7a3 is now unhealthy.
+[09:51:46 DBG] Reading message.
+[09:51:46 DBG] Sending message.
+[09:51:46 DBG] Reading message.
+[testcontainers.org 00:00:06.64] Delete Docker container 1f70faae734f
+[09:51:47 DBG] Reading message.
+[09:51:47 DBG] Sending message.
+[09:51:47 DBG] Published event registry.instance.registered for public@@DEFAULT_GROUP@@expiry-b67833831e1044508c09f1ed392b590c to sinan.events.registry.
+[09:51:47 ERR] Unhandled exception while processing /apollo/DEV/notifications/v2.
+System.ObjectDisposedException: Cannot access a disposed object.
+Object name: 'IServiceProvider'.
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ThrowHelper.ThrowObjectDisposedException()
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.GetService(ServiceIdentifier serviceIdentifier, ServiceProviderEngineScope serviceProviderEngineScope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope.GetService(Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService(IServiceProvider provider, Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService[T](IServiceProvider provider)
+   at Microsoft.AspNetCore.Http.HttpResults.StatusCodeHttpResult.ExecuteAsync(HttpContext httpContext)
+   at Microsoft.AspNetCore.Http.RequestDelegateFactory.ExecuteTaskResult[T](Task`1 task, HttpContext httpContext)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at SiNan.WebApi.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in D:\Code\SiNan\src\SiNan.WebApi\Middleware\ExceptionHandlingMiddleware.cs:line 24
+[09:51:47 DBG] Reading message.
+[09:51:47 DBG] Sending message.
+[09:51:47 DBG] Reading message.
+[09:51:47 DBG] Sending message.
+[09:51:47 DBG] Reading message.
+[09:51:47 DBG] Reading message.
+[09:51:47 DBG] Sending message.
+[09:51:47 DBG] Reading message.
+[09:51:47 DBG] Sending message.
+[09:51:47 DBG] Reading message.
+[09:51:47 DBG] Reading message.
+[09:51:47 DBG] Sending message.
+  已通过 SiNan.IntegrationTests.Containers.RedisEventChannelTests.Configuration_and_registry_events_stay_on_their_own_channel [2 s]
+  已通过 SiNan.IntegrationTests.Apollo.ApolloSdkTests.Official_client_loads_configuration_and_follows_publish_and_rollback [786 ms]
+  已通过 SiNan.IntegrationTests.Configuration.ConfigurationFlowTests.Publishing_requires_publish_permission_and_resource_grants_apply [847 ms]
+  已通过 SiNan.IntegrationTests.Apollo.ApolloProtocolTests.Cluster_fallback_and_public_namespaces_are_resolved [1 s]
+  已通过 SiNan.IntegrationTests.Configuration.ConfigurationFlowTests.Concurrent_scope_updates_are_rejected [106 ms]
+  已通过 SiNan.IntegrationTests.Nacos.NacosSdkTests.Unauthenticated_clients_are_rejected [4 s]
+[09:51:48 DBG] Published event registry.instance.registered for public@@DEFAULT_GROUP@@self-service-f87106ac9825480ebcbac243d1d17670 to sinan.events.registry.
+[09:51:48 ERR] Unhandled exception while processing /notifications/v2.
+System.ObjectDisposedException: Cannot access a disposed object.
+Object name: 'IServiceProvider'.
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ThrowHelper.ThrowObjectDisposedException()
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.GetService(ServiceIdentifier serviceIdentifier, ServiceProviderEngineScope serviceProviderEngineScope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope.GetService(Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService(IServiceProvider provider, Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService[T](IServiceProvider provider)
+   at Microsoft.AspNetCore.Http.HttpResults.StatusCodeHttpResult.ExecuteAsync(HttpContext httpContext)
+   at Microsoft.AspNetCore.Http.RequestDelegateFactory.ExecuteTaskResult[T](Task`1 task, HttpContext httpContext)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at SiNan.WebApi.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in D:\Code\SiNan\src\SiNan.WebApi\Middleware\ExceptionHandlingMiddleware.cs:line 24
+[09:51:48 ERR] Unhandled exception while processing /notifications/v2.
+System.ObjectDisposedException: Cannot access a disposed object.
+Object name: 'IServiceProvider'.
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ThrowHelper.ThrowObjectDisposedException()
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.GetService(ServiceIdentifier serviceIdentifier, ServiceProviderEngineScope serviceProviderEngineScope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope.GetService(Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService(IServiceProvider provider, Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService[T](IServiceProvider provider)
+   at Microsoft.AspNetCore.Http.HttpResults.StatusCodeHttpResult.ExecuteAsync(HttpContext httpContext)
+   at Microsoft.AspNetCore.Http.RequestDelegateFactory.ExecuteTaskResult[T](Task`1 task, HttpContext httpContext)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at SiNan.WebApi.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in D:\Code\SiNan\src\SiNan.WebApi\Middleware\ExceptionHandlingMiddleware.cs:line 24
+[09:51:48 ERR] Unhandled exception while processing /notifications/v2.
+System.ObjectDisposedException: Cannot access a disposed object.
+Object name: 'IServiceProvider'.
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ThrowHelper.ThrowObjectDisposedException()
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.GetService(ServiceIdentifier serviceIdentifier, ServiceProviderEngineScope serviceProviderEngineScope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.ServiceProviderEngineScope.GetService(Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService(IServiceProvider provider, Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService[T](IServiceProvider provider)
+   at Microsoft.AspNetCore.Http.HttpResults.StatusCodeHttpResult.ExecuteAsync(HttpContext httpContext)
+   at Microsoft.AspNetCore.Http.RequestDelegateFactory.ExecuteTaskResult[T](Task`1 task, HttpContext httpContext)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at SiNan.WebApi.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in D:\Code\SiNan\src\SiNan.WebApi\Middleware\ExceptionHandlingMiddleware.cs:line 24
+[testcontainers.org 00:00:07.98] Delete Docker container cbd7db05ffbe
+[09:51:48 DBG] Reading message.
+[09:51:48 DBG] Sending message.
+[09:51:48 DBG] Reading message.
+[09:51:48 DBG] Sending message.
+[09:51:48 INF] Removed 1 expired ephemeral instances.
+[09:51:48 DBG] Reading message.
+[09:51:48 DBG] Sending message.
+[09:51:48 DBG] Sending message.
+[09:51:48 DBG] Reading message.
+[09:51:48 DBG] Reading message.
+[09:51:48 DBG] Sending message.
+[09:51:48 DBG] Sending message.
+[09:51:48 DBG] Reading message.
+[09:51:49 DBG] Reading message.
+[09:51:49 DBG] Sending message.
+[09:51:49 INF] Error reading message.
+System.IO.IOException: The client reset the request stream.
+   at System.IO.Pipelines.Pipe.GetReadResult(ReadResult& result)
+   at System.IO.Pipelines.Pipe.GetReadAsyncResult()
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http2.Http2MessageBody.ReadAsync(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Grpc.AspNetCore.Server.Internal.PipeExtensions.ReadStreamMessageAsync[T](PipeReader input, HttpContextServerCallContext serverCallContext, Func`2 deserializer, CancellationToken cancellationToken)
+[09:51:49 INF] Error reading message.
+System.IO.IOException: The client reset the request stream.
+   at System.IO.Pipelines.Pipe.GetReadResult(ReadResult& result)
+   at System.IO.Pipelines.Pipe.GetReadAsyncResult()
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http2.Http2MessageBody.ReadAsync(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Grpc.AspNetCore.Server.Internal.PipeExtensions.ReadStreamMessageAsync[T](PipeReader input, HttpContextServerCallContext serverCallContext, Func`2 deserializer, CancellationToken cancellationToken)
+[09:51:49 INF] Service method 'requestBiStream' canceled.
+System.IO.IOException: The client reset the request stream.
+   at System.IO.Pipelines.Pipe.GetReadResult(ReadResult& result)
+   at System.IO.Pipelines.Pipe.GetReadAsyncResult()
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http2.Http2MessageBody.ReadAsync(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Grpc.AspNetCore.Server.Internal.PipeExtensions.ReadStreamMessageAsync[T](PipeReader input, HttpContextServerCallContext serverCallContext, Func`2 deserializer, CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Grpc.AspNetCore.Server.Internal.HttpContextStreamReader`1.<MoveNext>g__MoveNextAsync|13_0(ValueTask`1 readStreamTask)
+   at Grpc.Core.AsyncStreamReaderExtensions.ReadAllAsyncCore[T](IAsyncStreamReader`1 streamReader, CancellationToken cancellationToken)+MoveNext()
+   at Grpc.Core.AsyncStreamReaderExtensions.ReadAllAsyncCore[T](IAsyncStreamReader`1 streamReader, CancellationToken cancellationToken)+System.Threading.Tasks.Sources.IValueTaskSource<System.Boolean>.GetResult()
+   at SiNan.Compatibility.Nacos.NacosBiStreamService.requestBiStream(IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream, ServerCallContext context) in D:\Code\SiNan\src\SiNan.Compatibility.Nacos\NacosGrpcServices.cs:line 538
+   at SiNan.Compatibility.Nacos.NacosBiStreamService.requestBiStream(IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream, ServerCallContext context) in D:\Code\SiNan\src\SiNan.Compatibility.Nacos\NacosGrpcServices.cs:line 538
+   at SiNan.Compatibility.Nacos.NacosBiStreamService.requestBiStream(IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream, ServerCallContext context) in D:\Code\SiNan\src\SiNan.Compatibility.Nacos\NacosGrpcServices.cs:line 602
+   at Grpc.Shared.Server.DuplexStreamingServerMethodInvoker`3.Invoke(HttpContext httpContext, ServerCallContext serverCallContext, IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream)
+   at Grpc.Shared.Server.DuplexStreamingServerMethodInvoker`3.Invoke(HttpContext httpContext, ServerCallContext serverCallContext, IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream)
+   at Grpc.AspNetCore.Server.Internal.CallHandlers.DuplexStreamingServerCallHandler`3.HandleCallAsyncCore(HttpContext httpContext, HttpContextServerCallContext serverCallContext)
+   at Grpc.AspNetCore.Server.Internal.CallHandlers.ServerCallHandlerBase`3.<HandleCallAsync>g__AwaitHandleCall|8_0(HttpContextServerCallContext serverCallContext, Method`2 method, Task handleCall)
+[09:51:49 INF] Service method 'requestBiStream' canceled.
+System.IO.IOException: The client reset the request stream.
+   at System.IO.Pipelines.Pipe.GetReadResult(ReadResult& result)
+   at System.IO.Pipelines.Pipe.GetReadAsyncResult()
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http2.Http2MessageBody.ReadAsync(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Grpc.AspNetCore.Server.Internal.PipeExtensions.ReadStreamMessageAsync[T](PipeReader input, HttpContextServerCallContext serverCallContext, Func`2 deserializer, CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Grpc.AspNetCore.Server.Internal.HttpContextStreamReader`1.<MoveNext>g__MoveNextAsync|13_0(ValueTask`1 readStreamTask)
+   at Grpc.Core.AsyncStreamReaderExtensions.ReadAllAsyncCore[T](IAsyncStreamReader`1 streamReader, CancellationToken cancellationToken)+MoveNext()
+   at Grpc.Core.AsyncStreamReaderExtensions.ReadAllAsyncCore[T](IAsyncStreamReader`1 streamReader, CancellationToken cancellationToken)+System.Threading.Tasks.Sources.IValueTaskSource<System.Boolean>.GetResult()
+   at SiNan.Compatibility.Nacos.NacosBiStreamService.requestBiStream(IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream, ServerCallContext context) in D:\Code\SiNan\src\SiNan.Compatibility.Nacos\NacosGrpcServices.cs:line 538
+   at SiNan.Compatibility.Nacos.NacosBiStreamService.requestBiStream(IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream, ServerCallContext context) in D:\Code\SiNan\src\SiNan.Compatibility.Nacos\NacosGrpcServices.cs:line 538
+   at SiNan.Compatibility.Nacos.NacosBiStreamService.requestBiStream(IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream, ServerCallContext context) in D:\Code\SiNan\src\SiNan.Compatibility.Nacos\NacosGrpcServices.cs:line 602
+   at Grpc.Shared.Server.DuplexStreamingServerMethodInvoker`3.Invoke(HttpContext httpContext, ServerCallContext serverCallContext, IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream)
+   at Grpc.Shared.Server.DuplexStreamingServerMethodInvoker`3.Invoke(HttpContext httpContext, ServerCallContext serverCallContext, IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream)
+   at Grpc.AspNetCore.Server.Internal.CallHandlers.DuplexStreamingServerCallHandler`3.HandleCallAsyncCore(HttpContext httpContext, HttpContextServerCallContext serverCallContext)
+   at Grpc.AspNetCore.Server.Internal.CallHandlers.ServerCallHandlerBase`3.<HandleCallAsync>g__AwaitHandleCall|8_0(HttpContextServerCallContext serverCallContext, Method`2 method, Task handleCall)
+[09:51:49 DBG] Reading message.
+[09:51:49 DBG] Sending message.
+[09:51:49 DBG] Reading message.
+[09:51:49 DBG] Sending message.
+[09:51:49 DBG] Reading message.
+[09:51:49 DBG] Reading message.
+[09:51:49 DBG] Sending message.
+[09:51:49 DBG] Reading message.
+[09:51:49 DBG] Sending message.
+[09:51:49 DBG] Reading message.
+[09:51:49 DBG] Reading message.
+[09:51:49 DBG] Sending message.
+[09:51:49 DBG] Reading message.
+[09:51:49 DBG] Sending message.
+[09:51:49 DBG] Reading message.
+[09:51:49 DBG] Sending message.
+[09:51:49 DBG] Reading message.
+[09:51:49 DBG] Sending message.
+[09:51:49 INF] Removed 1 expired ephemeral instances.
+[09:51:49 INF] Error reading message.
+System.IO.IOException: The client reset the request stream.
+   at System.IO.Pipelines.Pipe.GetReadResult(ReadResult& result)
+   at System.IO.Pipelines.Pipe.GetReadAsyncResult()
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http2.Http2MessageBody.ReadAsync(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Grpc.AspNetCore.Server.Internal.PipeExtensions.ReadStreamMessageAsync[T](PipeReader input, HttpContextServerCallContext serverCallContext, Func`2 deserializer, CancellationToken cancellationToken)
+[09:51:49 INF] Service method 'requestBiStream' canceled.
+System.IO.IOException: The client reset the request stream.
+   at System.IO.Pipelines.Pipe.GetReadResult(ReadResult& result)
+   at System.IO.Pipelines.Pipe.GetReadAsyncResult()
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http2.Http2MessageBody.ReadAsync(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Grpc.AspNetCore.Server.Internal.PipeExtensions.ReadStreamMessageAsync[T](PipeReader input, HttpContextServerCallContext serverCallContext, Func`2 deserializer, CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Grpc.AspNetCore.Server.Internal.HttpContextStreamReader`1.<MoveNext>g__MoveNextAsync|13_0(ValueTask`1 readStreamTask)
+   at Grpc.Core.AsyncStreamReaderExtensions.ReadAllAsyncCore[T](IAsyncStreamReader`1 streamReader, CancellationToken cancellationToken)+MoveNext()
+   at Grpc.Core.AsyncStreamReaderExtensions.ReadAllAsyncCore[T](IAsyncStreamReader`1 streamReader, CancellationToken cancellationToken)+System.Threading.Tasks.Sources.IValueTaskSource<System.Boolean>.GetResult()
+   at SiNan.Compatibility.Nacos.NacosBiStreamService.requestBiStream(IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream, ServerCallContext context) in D:\Code\SiNan\src\SiNan.Compatibility.Nacos\NacosGrpcServices.cs:line 538
+   at SiNan.Compatibility.Nacos.NacosBiStreamService.requestBiStream(IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream, ServerCallContext context) in D:\Code\SiNan\src\SiNan.Compatibility.Nacos\NacosGrpcServices.cs:line 538
+   at SiNan.Compatibility.Nacos.NacosBiStreamService.requestBiStream(IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream, ServerCallContext context) in D:\Code\SiNan\src\SiNan.Compatibility.Nacos\NacosGrpcServices.cs:line 602
+   at Grpc.Shared.Server.DuplexStreamingServerMethodInvoker`3.Invoke(HttpContext httpContext, ServerCallContext serverCallContext, IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream)
+   at Grpc.Shared.Server.DuplexStreamingServerMethodInvoker`3.Invoke(HttpContext httpContext, ServerCallContext serverCallContext, IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream)
+   at Grpc.AspNetCore.Server.Internal.CallHandlers.DuplexStreamingServerCallHandler`3.HandleCallAsyncCore(HttpContext httpContext, HttpContextServerCallContext serverCallContext)
+   at Grpc.AspNetCore.Server.Internal.CallHandlers.ServerCallHandlerBase`3.<HandleCallAsync>g__AwaitHandleCall|8_0(HttpContextServerCallContext serverCallContext, Method`2 method, Task handleCall)
+[09:51:49 INF] Error reading message.
+System.IO.IOException: The client reset the request stream.
+   at System.IO.Pipelines.Pipe.GetReadResult(ReadResult& result)
+   at System.IO.Pipelines.Pipe.GetReadAsyncResult()
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http2.Http2MessageBody.ReadAsync(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Grpc.AspNetCore.Server.Internal.PipeExtensions.ReadStreamMessageAsync[T](PipeReader input, HttpContextServerCallContext serverCallContext, Func`2 deserializer, CancellationToken cancellationToken)
+[09:51:49 INF] Service method 'requestBiStream' canceled.
+System.IO.IOException: The client reset the request stream.
+   at System.IO.Pipelines.Pipe.GetReadResult(ReadResult& result)
+   at System.IO.Pipelines.Pipe.GetReadAsyncResult()
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http2.Http2MessageBody.ReadAsync(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Grpc.AspNetCore.Server.Internal.PipeExtensions.ReadStreamMessageAsync[T](PipeReader input, HttpContextServerCallContext serverCallContext, Func`2 deserializer, CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Grpc.AspNetCore.Server.Internal.HttpContextStreamReader`1.<MoveNext>g__MoveNextAsync|13_0(ValueTask`1 readStreamTask)
+   at Grpc.Core.AsyncStreamReaderExtensions.ReadAllAsyncCore[T](IAsyncStreamReader`1 streamReader, CancellationToken cancellationToken)+MoveNext()
+   at Grpc.Core.AsyncStreamReaderExtensions.ReadAllAsyncCore[T](IAsyncStreamReader`1 streamReader, CancellationToken cancellationToken)+System.Threading.Tasks.Sources.IValueTaskSource<System.Boolean>.GetResult()
+   at SiNan.Compatibility.Nacos.NacosBiStreamService.requestBiStream(IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream, ServerCallContext context) in D:\Code\SiNan\src\SiNan.Compatibility.Nacos\NacosGrpcServices.cs:line 538
+   at SiNan.Compatibility.Nacos.NacosBiStreamService.requestBiStream(IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream, ServerCallContext context) in D:\Code\SiNan\src\SiNan.Compatibility.Nacos\NacosGrpcServices.cs:line 538
+   at SiNan.Compatibility.Nacos.NacosBiStreamService.requestBiStream(IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream, ServerCallContext context) in D:\Code\SiNan\src\SiNan.Compatibility.Nacos\NacosGrpcServices.cs:line 602
+   at Grpc.Shared.Server.DuplexStreamingServerMethodInvoker`3.Invoke(HttpContext httpContext, ServerCallContext serverCallContext, IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream)
+   at Grpc.Shared.Server.DuplexStreamingServerMethodInvoker`3.Invoke(HttpContext httpContext, ServerCallContext serverCallContext, IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream)
+   at Grpc.AspNetCore.Server.Internal.CallHandlers.DuplexStreamingServerCallHandler`3.HandleCallAsyncCore(HttpContext httpContext, HttpContextServerCallContext serverCallContext)
+   at Grpc.AspNetCore.Server.Internal.CallHandlers.ServerCallHandlerBase`3.<HandleCallAsync>g__AwaitHandleCall|8_0(HttpContextServerCallContext serverCallContext, Method`2 method, Task handleCall)
+[testcontainers.org 00:00:09.30] Delete Docker container 55dfae7f912b
+  已通过 SiNan.IntegrationTests.Containers.RedisEphemeralInstanceStoreTests.An_instance_whose_ttl_elapsed_is_reported_by_the_expiry_scan [1 s]
   已通过 SiNan.IntegrationTests.Apollo.ApolloProtocolTests.Notifications_endpoint_validates_input_and_reports_changes [1 s]
-  已通过 SiNan.IntegrationTests.Nacos.NacosSdkTests.Unauthenticated_clients_are_rejected [3 s]
-  已通过 SiNan.IntegrationTests.Apollo.ApolloProtocolTests.Config_endpoint_serves_releases_and_reports_not_modified [105 ms]
-  已通过 SiNan.IntegrationTests.Apollo.ApolloProtocolTests.Meta_service_returns_instances_for_the_environment [3 ms]
-  已通过 SiNan.IntegrationTests.Apollo.ApolloProtocolTests.Gray_release_is_served_to_matching_clients_only [196 ms]
+  已通过 SiNan.IntegrationTests.Apollo.ApolloProtocolTests.Config_endpoint_serves_releases_and_reports_not_modified [227 ms]
+  已通过 SiNan.IntegrationTests.Apollo.ApolloProtocolTests.Meta_service_returns_instances_for_the_environment [7 ms]
   已通过 SiNan.IntegrationTests.Nacos.NacosSdkTests.Naming_register_query_subscribe_and_deregister_work_with_the_sdk [1 s]
-  已通过 SiNan.IntegrationTests.Nacos.NacosSdkTests.Configuration_publish_get_listen_and_remove_work_with_the_sdk [503 ms]
-[xUnit.net 00:00:09.29]   Finished:    SiNan.IntegrationTests
+  已通过 SiNan.IntegrationTests.Apollo.ApolloProtocolTests.Gray_release_is_served_to_matching_clients_only [302 ms]
+  已通过 SiNan.IntegrationTests.Containers.CrossNodeNacosPushTests.A_publish_on_one_node_pushes_to_a_nacos_listener_on_another [4 s]
+[09:51:49 DBG] Reading message.
+[09:51:49 DBG] Sending message.
+[09:51:49 DBG] Sending message.
+[09:51:49 DBG] Reading message.
+[09:51:49 DBG] Reading message.
+[09:51:49 DBG] Sending message.
+[09:51:49 DBG] Reading message.
+[09:51:49 DBG] Sending message.
+[09:51:49 DBG] Reading message.
+[09:51:49 DBG] Sending message.
+[09:51:49 DBG] Reading message.
+[09:51:49 DBG] Sending message.
+[09:51:49 INF] Error reading message.
+System.IO.IOException: The client reset the request stream.
+   at System.IO.Pipelines.Pipe.GetReadResult(ReadResult& result)
+   at System.IO.Pipelines.Pipe.GetReadAsyncResult()
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http2.Http2MessageBody.ReadAsync(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Grpc.AspNetCore.Server.Internal.PipeExtensions.ReadStreamMessageAsync[T](PipeReader input, HttpContextServerCallContext serverCallContext, Func`2 deserializer, CancellationToken cancellationToken)
+[09:51:49 INF] Service method 'requestBiStream' canceled.
+System.IO.IOException: The client reset the request stream.
+   at System.IO.Pipelines.Pipe.GetReadResult(ReadResult& result)
+   at System.IO.Pipelines.Pipe.GetReadAsyncResult()
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http2.Http2MessageBody.ReadAsync(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Grpc.AspNetCore.Server.Internal.PipeExtensions.ReadStreamMessageAsync[T](PipeReader input, HttpContextServerCallContext serverCallContext, Func`2 deserializer, CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Grpc.AspNetCore.Server.Internal.HttpContextStreamReader`1.<MoveNext>g__MoveNextAsync|13_0(ValueTask`1 readStreamTask)
+   at Grpc.Core.AsyncStreamReaderExtensions.ReadAllAsyncCore[T](IAsyncStreamReader`1 streamReader, CancellationToken cancellationToken)+MoveNext()
+   at Grpc.Core.AsyncStreamReaderExtensions.ReadAllAsyncCore[T](IAsyncStreamReader`1 streamReader, CancellationToken cancellationToken)+System.Threading.Tasks.Sources.IValueTaskSource<System.Boolean>.GetResult()
+   at SiNan.Compatibility.Nacos.NacosBiStreamService.requestBiStream(IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream, ServerCallContext context) in D:\Code\SiNan\src\SiNan.Compatibility.Nacos\NacosGrpcServices.cs:line 538
+   at SiNan.Compatibility.Nacos.NacosBiStreamService.requestBiStream(IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream, ServerCallContext context) in D:\Code\SiNan\src\SiNan.Compatibility.Nacos\NacosGrpcServices.cs:line 538
+   at SiNan.Compatibility.Nacos.NacosBiStreamService.requestBiStream(IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream, ServerCallContext context) in D:\Code\SiNan\src\SiNan.Compatibility.Nacos\NacosGrpcServices.cs:line 602
+   at Grpc.Shared.Server.DuplexStreamingServerMethodInvoker`3.Invoke(HttpContext httpContext, ServerCallContext serverCallContext, IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream)
+   at Grpc.Shared.Server.DuplexStreamingServerMethodInvoker`3.Invoke(HttpContext httpContext, ServerCallContext serverCallContext, IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream)
+   at Grpc.AspNetCore.Server.Internal.CallHandlers.DuplexStreamingServerCallHandler`3.HandleCallAsyncCore(HttpContext httpContext, HttpContextServerCallContext serverCallContext)
+   at Grpc.AspNetCore.Server.Internal.CallHandlers.ServerCallHandlerBase`3.<HandleCallAsync>g__AwaitHandleCall|8_0(HttpContextServerCallContext serverCallContext, Method`2 method, Task handleCall)
+[09:51:49 INF] Error reading message.
+System.IO.IOException: The client reset the request stream.
+   at System.IO.Pipelines.Pipe.GetReadResult(ReadResult& result)
+   at System.IO.Pipelines.Pipe.GetReadAsyncResult()
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http2.Http2MessageBody.ReadAsync(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Grpc.AspNetCore.Server.Internal.PipeExtensions.ReadStreamMessageAsync[T](PipeReader input, HttpContextServerCallContext serverCallContext, Func`2 deserializer, CancellationToken cancellationToken)
+[09:51:49 INF] Service method 'requestBiStream' canceled.
+System.IO.IOException: The client reset the request stream.
+   at System.IO.Pipelines.Pipe.GetReadResult(ReadResult& result)
+   at System.IO.Pipelines.Pipe.GetReadAsyncResult()
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http2.Http2MessageBody.ReadAsync(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Grpc.AspNetCore.Server.Internal.PipeExtensions.ReadStreamMessageAsync[T](PipeReader input, HttpContextServerCallContext serverCallContext, Func`2 deserializer, CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Grpc.AspNetCore.Server.Internal.HttpContextStreamReader`1.<MoveNext>g__MoveNextAsync|13_0(ValueTask`1 readStreamTask)
+   at Grpc.Core.AsyncStreamReaderExtensions.ReadAllAsyncCore[T](IAsyncStreamReader`1 streamReader, CancellationToken cancellationToken)+MoveNext()
+   at Grpc.Core.AsyncStreamReaderExtensions.ReadAllAsyncCore[T](IAsyncStreamReader`1 streamReader, CancellationToken cancellationToken)+System.Threading.Tasks.Sources.IValueTaskSource<System.Boolean>.GetResult()
+   at SiNan.Compatibility.Nacos.NacosBiStreamService.requestBiStream(IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream, ServerCallContext context) in D:\Code\SiNan\src\SiNan.Compatibility.Nacos\NacosGrpcServices.cs:line 538
+   at SiNan.Compatibility.Nacos.NacosBiStreamService.requestBiStream(IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream, ServerCallContext context) in D:\Code\SiNan\src\SiNan.Compatibility.Nacos\NacosGrpcServices.cs:line 538
+   at SiNan.Compatibility.Nacos.NacosBiStreamService.requestBiStream(IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream, ServerCallContext context) in D:\Code\SiNan\src\SiNan.Compatibility.Nacos\NacosGrpcServices.cs:line 602
+   at Grpc.Shared.Server.DuplexStreamingServerMethodInvoker`3.Invoke(HttpContext httpContext, ServerCallContext serverCallContext, IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream)
+   at Grpc.Shared.Server.DuplexStreamingServerMethodInvoker`3.Invoke(HttpContext httpContext, ServerCallContext serverCallContext, IAsyncStreamReader`1 requestStream, IServerStreamWriter`1 responseStream)
+   at Grpc.AspNetCore.Server.Internal.CallHandlers.DuplexStreamingServerCallHandler`3.HandleCallAsyncCore(HttpContext httpContext, HttpContextServerCallContext serverCallContext)
+   at Grpc.AspNetCore.Server.Internal.CallHandlers.ServerCallHandlerBase`3.<HandleCallAsync>g__AwaitHandleCall|8_0(HttpContextServerCallContext serverCallContext, Method`2 method, Task handleCall)
+[09:51:49 INF] Removed 1 expired ephemeral instances.
+[09:51:50 DBG] Published event registry.instance.expired for public@@DEFAULT_GROUP@@expiry-b67833831e1044508c09f1ed392b590c to sinan.events.registry.
+[09:51:50 ERR] Failed executing DbCommand (28ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+SELECT s."Id", s."CreatedAt", s."GroupName", s."IsEphemeral", s."NamespaceId", s."ProtectionThreshold", s."ServiceName", s."UpdatedAt"
+FROM registry.services AS s
+ORDER BY s."NamespaceId", s."GroupName", s."ServiceName"
+[09:51:50 ERR] An exception occurred while iterating over the results of a query for context type 'SiNan.Infrastructure.Persistence.SiNanDbContext'.
+Npgsql.PostgresException (0x80004005): 57P01: terminating connection due to administrator command
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: FATAL
+    SqlState: 57P01
+    MessageText: terminating connection due to administrator command
+    File: postgres.c
+    Line: 3432
+    Routine: ProcessInterrupts
+Npgsql.PostgresException (0x80004005): 57P01: terminating connection due to administrator command
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: FATAL
+    SqlState: 57P01
+    MessageText: terminating connection due to administrator command
+    File: postgres.c
+    Line: 3432
+    Routine: ProcessInterrupts
+[09:51:50 ERR] Persistent instance health check failed.
+Npgsql.PostgresException (0x80004005): 57P01: terminating connection due to administrator command
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at SiNan.Infrastructure.Persistence.Stores.ServiceStore.ListServicesAsync(String namespaceId, CancellationToken cancellationToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Persistence\Stores\ServiceStore.cs:line 34
+   at SiNan.Infrastructure.Registry.InstanceHealthCheckHostedService.ProbeAllAsync(CancellationToken cancellationToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Registry\InstanceHealthCheckHostedService.cs:line 57
+   at SiNan.Infrastructure.Registry.InstanceHealthCheckHostedService.ExecuteAsync(CancellationToken stoppingToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Registry\InstanceHealthCheckHostedService.cs:line 29
+  Exception data:
+    Severity: FATAL
+    SqlState: 57P01
+    MessageText: terminating connection due to administrator command
+    File: postgres.c
+    Line: 3432
+    Routine: ProcessInterrupts
+[09:51:50 INF] HTTP POST /api/v1/auth/bootstrap responded 201 in 63.3866 ms
+[09:51:50 INF] HTTP POST /api/v1/auth/login responded 200 in 31.9415 ms
+[09:51:50 INF] HTTP GET /api/v1/registry/services/ed334445-8fcc-4595-ad36-180392513f1a/discovery responded 200 in 21.1645 ms
+[09:51:50 INF] HTTP POST /api/v1/config/scopes/nacos responded 201 in 26.7361 ms
+[testcontainers.org 00:00:10.60] Delete Docker container e9ac43ab2a7d
+[09:51:50 INF] HTTP PUT /api/v1/config/scopes/dbd8c64b-db3b-4dc0-bbf3-f48bf562f3fb/content responded 204 in 28.2391 ms
+  已通过 SiNan.IntegrationTests.Nacos.NacosSdkTests.Configuration_publish_get_listen_and_remove_work_with_the_sdk [559 ms]
+  已通过 SiNan.IntegrationTests.Containers.EphemeralInstanceExpiryTests.An_instance_without_heartbeats_expires_and_publishes_the_change [6 s]
+[09:51:51 ERR] Persistent instance health check failed.
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at SiNan.Infrastructure.Persistence.Stores.ServiceStore.ListServicesAsync(String namespaceId, CancellationToken cancellationToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Persistence\Stores\ServiceStore.cs:line 34
+   at SiNan.Infrastructure.Registry.InstanceHealthCheckHostedService.ProbeAllAsync(CancellationToken cancellationToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Registry\InstanceHealthCheckHostedService.cs:line 57
+   at SiNan.Infrastructure.Registry.InstanceHealthCheckHostedService.ExecuteAsync(CancellationToken stoppingToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Registry\InstanceHealthCheckHostedService.cs:line 29
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+[09:51:52 ERR] An error occurred using the connection to database 'sinan_test_a44ae68d090a442ab724a354ee88400a' on server 'tcp://127.0.0.1:5432'.
+[09:51:52 ERR] An exception occurred while iterating over the results of a query for context type 'SiNan.Infrastructure.Persistence.SiNanDbContext'.
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+[09:51:52 ERR] Persistent instance health check failed.
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at SiNan.Infrastructure.Persistence.Stores.ServiceStore.ListServicesAsync(String namespaceId, CancellationToken cancellationToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Persistence\Stores\ServiceStore.cs:line 34
+   at SiNan.Infrastructure.Registry.InstanceHealthCheckHostedService.ProbeAllAsync(CancellationToken cancellationToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Registry\InstanceHealthCheckHostedService.cs:line 57
+   at SiNan.Infrastructure.Registry.InstanceHealthCheckHostedService.ExecuteAsync(CancellationToken stoppingToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Registry\InstanceHealthCheckHostedService.cs:line 29
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+[09:51:52 INF] Connecting to Redis.
+[09:51:52 INF] Subscribed to registry events as node node-a-registry.
+[09:51:52 INF] Subscribed to configuration events as node node-a-registry.
+  已通过 SiNan.IntegrationTests.Diagnostics.TracingFlowTests.Configuration_operations_emit_tagged_spans_with_an_explicit_status [1 s]
   已通过 SiNan.IntegrationTests.Registry.RegistryFlowTests.Ephemeral_instances_register_renew_expire_and_deregister [4 s]
-  已通过 SiNan.IntegrationTests.Registry.RegistryFlowTests.Instance_changes_notify_subscribers [281 ms]
+  已通过 SiNan.IntegrationTests.Registry.RegistryFlowTests.Instance_changes_notify_subscribers [314 ms]
+  已通过 SiNan.IntegrationTests.Containers.CrossNodeNotificationTests.A_node_never_receives_its_own_event_twice [7 s]
+[09:51:52 INF] HTTP POST /api/v1/auth/bootstrap responded 409 in 9.7344 ms
+[09:51:52 INF] HTTP POST /api/v1/auth/login responded 200 in 30.1293 ms
+[09:51:52 INF] Connecting to Redis.
+[09:51:52 INF] Subscribed to registry events as node node-b-registry.
+[09:51:52 INF] Subscribed to configuration events as node node-b-registry.
+[09:51:53 ERR] An error occurred using the connection to database 'sinan_test_a44ae68d090a442ab724a354ee88400a' on server 'tcp://127.0.0.1:5432'.
+[09:51:53 ERR] An exception occurred while iterating over the results of a query for context type 'SiNan.Infrastructure.Persistence.SiNanDbContext'.
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+[09:51:53 ERR] Persistent instance health check failed.
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at SiNan.Infrastructure.Persistence.Stores.ServiceStore.ListServicesAsync(String namespaceId, CancellationToken cancellationToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Persistence\Stores\ServiceStore.cs:line 34
+   at SiNan.Infrastructure.Registry.InstanceHealthCheckHostedService.ProbeAllAsync(CancellationToken cancellationToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Registry\InstanceHealthCheckHostedService.cs:line 57
+   at SiNan.Infrastructure.Registry.InstanceHealthCheckHostedService.ExecuteAsync(CancellationToken stoppingToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Registry\InstanceHealthCheckHostedService.cs:line 29
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+[09:51:54 ERR] An error occurred using the connection to database 'sinan_test_a44ae68d090a442ab724a354ee88400a' on server 'tcp://127.0.0.1:5432'.
+[09:51:54 ERR] An exception occurred while iterating over the results of a query for context type 'SiNan.Infrastructure.Persistence.SiNanDbContext'.
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+[09:51:54 ERR] Persistent instance health check failed.
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at SiNan.Infrastructure.Persistence.Stores.ServiceStore.ListServicesAsync(String namespaceId, CancellationToken cancellationToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Persistence\Stores\ServiceStore.cs:line 34
+   at SiNan.Infrastructure.Registry.InstanceHealthCheckHostedService.ProbeAllAsync(CancellationToken cancellationToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Registry\InstanceHealthCheckHostedService.cs:line 57
+   at SiNan.Infrastructure.Registry.InstanceHealthCheckHostedService.ExecuteAsync(CancellationToken stoppingToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Registry\InstanceHealthCheckHostedService.cs:line 29
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+[09:51:55 INF] HTTP POST /api/v1/registry/services responded 201 in 26.3379 ms
+[09:51:55 INF] HTTP POST /api/v1/registry/services/676c701c-e745-4a8c-b428-314c127af9da/instances responded 201 in 33.7700 ms
+[09:51:55 DBG] Published event registry.instance.registered for public@@DEFAULT_GROUP@@cross-service-d51809a967ff43d6a9b2f5c5711692d7 to sinan.events.registry.
+  已通过 SiNan.IntegrationTests.Containers.CrossNodeNotificationTests.An_instance_registered_on_one_node_notifies_a_subscriber_on_another [3 s]
+[09:51:55 INF] Connecting to Redis.
+[09:51:55 INF] Subscribed to registry events as node node-a.
+[09:51:55 INF] Subscribed to configuration events as node node-a.
+[09:51:55 ERR] An error occurred using the connection to database 'sinan_test_a44ae68d090a442ab724a354ee88400a' on server 'tcp://127.0.0.1:5432'.
+[09:51:55 ERR] An exception occurred while iterating over the results of a query for context type 'SiNan.Infrastructure.Persistence.SiNanDbContext'.
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+[09:51:55 ERR] Persistent instance health check failed.
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at SiNan.Infrastructure.Persistence.Stores.ServiceStore.ListServicesAsync(String namespaceId, CancellationToken cancellationToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Persistence\Stores\ServiceStore.cs:line 34
+   at SiNan.Infrastructure.Registry.InstanceHealthCheckHostedService.ProbeAllAsync(CancellationToken cancellationToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Registry\InstanceHealthCheckHostedService.cs:line 57
+   at SiNan.Infrastructure.Registry.InstanceHealthCheckHostedService.ExecuteAsync(CancellationToken stoppingToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Registry\InstanceHealthCheckHostedService.cs:line 29
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+[09:51:55 INF] Connecting to Redis.
+[09:51:55 INF] Subscribed to registry events as node node-b.
+[09:51:55 INF] Subscribed to configuration events as node node-b.
+[09:51:56 INF] HTTP POST /api/v1/config/scopes/apollo responded 201 in 25.5926 ms
+[09:51:56 INF] HTTP PUT /api/v1/config/scopes/06eab2d9-5c42-408b-bb34-e511b1122158/items/first responded 200 in 25.8996 ms
+[09:51:56 INF] HTTP POST /api/v1/config/scopes/06eab2d9-5c42-408b-bb34-e511b1122158/publish responded 200 in 30.9052 ms
+[09:51:56 DBG] Published event configuration.published for cross-3a48dae8e513472c8270bc5bf4ed1ae4+default+application to sinan.events.configuration.
+[09:51:56 ERR] An error occurred using the connection to database 'sinan_test_a44ae68d090a442ab724a354ee88400a' on server 'tcp://127.0.0.1:5432'.
+[09:51:56 ERR] An exception occurred while iterating over the results of a query for context type 'SiNan.Infrastructure.Persistence.SiNanDbContext'.
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+[09:51:56 ERR] Persistent instance health check failed.
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at SiNan.Infrastructure.Persistence.Stores.ServiceStore.ListServicesAsync(String namespaceId, CancellationToken cancellationToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Persistence\Stores\ServiceStore.cs:line 34
+   at SiNan.Infrastructure.Registry.InstanceHealthCheckHostedService.ProbeAllAsync(CancellationToken cancellationToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Registry\InstanceHealthCheckHostedService.cs:line 57
+   at SiNan.Infrastructure.Registry.InstanceHealthCheckHostedService.ExecuteAsync(CancellationToken stoppingToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Registry\InstanceHealthCheckHostedService.cs:line 29
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+[09:51:57 ERR] An error occurred using the connection to database 'sinan_test_a44ae68d090a442ab724a354ee88400a' on server 'tcp://127.0.0.1:5432'.
+[09:51:57 ERR] An exception occurred while iterating over the results of a query for context type 'SiNan.Infrastructure.Persistence.SiNanDbContext'.
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+[09:51:57 ERR] Persistent instance health check failed.
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at SiNan.Infrastructure.Persistence.Stores.ServiceStore.ListServicesAsync(String namespaceId, CancellationToken cancellationToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Persistence\Stores\ServiceStore.cs:line 34
+   at SiNan.Infrastructure.Registry.InstanceHealthCheckHostedService.ProbeAllAsync(CancellationToken cancellationToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Registry\InstanceHealthCheckHostedService.cs:line 57
+   at SiNan.Infrastructure.Registry.InstanceHealthCheckHostedService.ExecuteAsync(CancellationToken stoppingToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Registry\InstanceHealthCheckHostedService.cs:line 29
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+[09:51:58 INF] HTTP PUT /api/v1/config/scopes/06eab2d9-5c42-408b-bb34-e511b1122158/items/second responded 200 in 25.3860 ms
+[09:51:58 INF] HTTP POST /api/v1/config/scopes/06eab2d9-5c42-408b-bb34-e511b1122158/publish responded 200 in 28.5338 ms
+[09:51:58 DBG] Published event configuration.published for cross-3a48dae8e513472c8270bc5bf4ed1ae4+default+application to sinan.events.configuration.
+[09:51:58 INF] HTTP GET /notifications/v2 responded 200 in 1891.2933 ms
+[testcontainers.org 00:00:17.98] Delete Docker container 39294c219ff7
+[09:51:58 ERR] An error occurred using the connection to database 'sinan_test_a44ae68d090a442ab724a354ee88400a' on server 'tcp://127.0.0.1:5432'.
+[09:51:58 ERR] An exception occurred while iterating over the results of a query for context type 'SiNan.Infrastructure.Persistence.SiNanDbContext'.
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+[09:51:58 ERR] Persistent instance health check failed.
+Npgsql.PostgresException (0x80004005): 3D000: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|207_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|38_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at SiNan.Infrastructure.Persistence.Stores.ServiceStore.ListServicesAsync(String namespaceId, CancellationToken cancellationToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Persistence\Stores\ServiceStore.cs:line 34
+   at SiNan.Infrastructure.Registry.InstanceHealthCheckHostedService.ProbeAllAsync(CancellationToken cancellationToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Registry\InstanceHealthCheckHostedService.cs:line 57
+   at SiNan.Infrastructure.Registry.InstanceHealthCheckHostedService.ExecuteAsync(CancellationToken stoppingToken) in D:\Code\SiNan\src\SiNan.Infrastructure\Registry\InstanceHealthCheckHostedService.cs:line 29
+  Exception data:
+    Severity: FATAL
+    SqlState: 3D000
+    MessageText: database "sinan_test_a44ae68d090a442ab724a354ee88400a" does not exist
+    File: postinit.c
+    Line: 1038
+    Routine: InitPostgres
+[xUnit.net 00:00:18.46]   Finished:    SiNan.IntegrationTests
+  已通过 SiNan.IntegrationTests.Containers.CrossNodeNotificationTests.A_publish_on_one_node_wakes_a_long_poll_on_another [3 s]
 
 测试运行成功。
-测试总数: 32
-     通过数: 32
-总时间: 9.6846 秒
+测试总数: 40
+     通过数: 40
+总时间: 18.8991 秒
