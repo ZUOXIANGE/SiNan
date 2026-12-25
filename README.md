@@ -1,5 +1,18 @@
 # SiNan（司南）
 
+[![CI](https://img.shields.io/github/actions/workflow/status/ZUOXIANGE/SiNan/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white&style=flat-square)](https://github.com/ZUOXIANGE/SiNan/actions/workflows/ci.yml)
+[![Stars](https://img.shields.io/github/stars/ZUOXIANGE/SiNan?style=flat-square&logo=github&logoColor=white)](https://github.com/ZUOXIANGE/SiNan/stargazers)
+[![Forks](https://img.shields.io/github/forks/ZUOXIANGE/SiNan?style=flat-square&logo=github&logoColor=white)](https://github.com/ZUOXIANGE/SiNan/forks)
+[![Last Commit](https://img.shields.io/github/last-commit/ZUOXIANGE/SiNan?style=flat-square&logo=git&logoColor=white)](https://github.com/ZUOXIANGE/SiNan/commits/main)
+
+[![License](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square)](LICENSE)
+[![.NET](https://img.shields.io/badge/.NET-11-512BD4?style=flat-square&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-19-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Redis](https://img.shields.io/badge/Redis-8-DC382D?style=flat-square&logo=redis&logoColor=white)](https://redis.io/)
+
 **Cloud Native Configuration & Service Discovery Platform**
 云原生配置管理与服务注册发现平台 —— 基于 .NET 11，兼容 Apollo 与 Nacos 生态，提供统一配置、统一服务发现、统一权限、统一审计与统一可观测性。
 
