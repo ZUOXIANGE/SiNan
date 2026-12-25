@@ -18,7 +18,7 @@ SiNan 不是 Apollo / Nacos 的简单复刻，而是一个可逐步整合企业�
 
 ## 系统界面截图
 
-门户采用 React + TypeScript + Vite + Ant Design，支持中英文、深色主题与响应式布局。以下截图由 `web/e2e/screenshots.spec.ts` 自动采集，完整证据见 [验收报告](docs/acceptance/acceptance-report.md)。
+门户采用 React + TypeScript + Vite + Ant Design，支持中英文与深色主题。以下截图由 `web/e2e/screenshots.spec.ts` 自动采集，完整证据见 [验收报告](docs/acceptance/acceptance-report.md)。
 
 ### 总览
 
@@ -50,14 +50,9 @@ SiNan 不是 Apollo / Nacos 的简单复刻，而是一个可逐步整合企业�
   </tr>
 </table>
 
-### 深色主题与移动端
+### 深色主题
 
-<table>
-  <tr>
-    <td width="50%" align="center"><b>深色主题</b><br /><img src="docs/acceptance/screenshots/12-dark-theme.png" alt="深色主题" width="100%" /></td>
-    <td width="50%" align="center"><b>移动端响应式布局</b><br /><img src="docs/acceptance/screenshots/13-mobile.png" alt="移动端布局" width="40%" /></td>
-  </tr>
-</table>
+![深色主题](docs/acceptance/screenshots/12-dark-theme.png)
 
 ### 可观测性后端（OpenObserve）
 
