@@ -149,9 +149,11 @@ jobs:
           cat /tmp/sinan-portal.log
           exit 1
 
+      # Evidence capture specs (screenshots.spec.ts / openobserve.spec.ts) need
+      # seeded data and an OpenObserve backend, which this job does not provide.
       - name: Portal e2e smoke
         working-directory: web
-        run: npm run e2e
+        run: npx playwright test e2e/portal.spec.ts
 
       - name: Upload e2e artifacts
         if: failure()
