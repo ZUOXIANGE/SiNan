@@ -54,6 +54,22 @@ internal sealed class ServiceStore(SiNanDbContext dbContext) : IServiceStore
             .Where(instance => instance.ServiceId == serviceId)
             .ToListAsync(cancellationToken);
 
+    public async Task<(int Online, int Offline)> CountPersistentInstancesAsync(
+        CancellationToken cancellationToken = default)
+    {
+        var total = await dbContext.ServiceInstances.CountAsync(cancellationToken);
+
+        if (total == 0)
+        {
+            return (0, 0);
+        }
+
+        var online = await dbContext.ServiceInstances
+            .CountAsync(instance => instance.Enabled && instance.Healthy, cancellationToken);
+
+        return (online, total - online);
+    }
+
     public Task<ServiceInstance?> FindPersistentInstanceAsync(
         Guid serviceId,
         string ip,

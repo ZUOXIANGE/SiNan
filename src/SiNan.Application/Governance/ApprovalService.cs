@@ -16,6 +16,8 @@ public sealed record ApprovalSummary(
     string RequestedByName,
     string Reason,
     string PayloadJson,
+    int RequiredApprovals,
+    IReadOnlyList<ApprovalDecision> Decisions,
     DateTimeOffset CreatedAt,
     Guid? DecidedBy,
     string? DecidedByName,
@@ -37,10 +39,11 @@ public sealed class ApprovalService(IApprovalStore store, TimeProvider timeProvi
         Guid requestedBy,
         string requestedByName,
         string reason,
+        int requiredApprovals = 1,
         CancellationToken cancellationToken = default) =>
         SiNanActivities.TraceResultAsync(
             "approval.create",
-            () => CreateCoreAsync(operation, resourceType, resourceId, payloadJson, requestedBy, requestedByName, reason, cancellationToken),
+            () => CreateCoreAsync(operation, resourceType, resourceId, payloadJson, requestedBy, requestedByName, reason, requiredApprovals, cancellationToken),
             ("approval.operation", operation.ToString()),
             ("approval.resource_type", resourceType.ToString()),
             ("approval.resource_id", resourceId));
@@ -53,6 +56,7 @@ public sealed class ApprovalService(IApprovalStore store, TimeProvider timeProvi
         Guid requestedBy,
         string requestedByName,
         string reason,
+        int requiredApprovals,
         CancellationToken cancellationToken = default)
     {
         try
@@ -66,7 +70,8 @@ public sealed class ApprovalService(IApprovalStore store, TimeProvider timeProvi
                 requestedBy,
                 requestedByName,
                 reason,
-                timeProvider.GetUtcNow());
+                timeProvider.GetUtcNow(),
+                requiredApprovals);
 
             await store.AddAsync(request, cancellationToken);
             await store.SaveChangesAsync(cancellationToken);
@@ -169,6 +174,8 @@ public sealed class ApprovalService(IApprovalStore store, TimeProvider timeProvi
         request.RequestedByName,
         request.Reason,
         request.PayloadJson,
+        request.RequiredApprovals,
+        request.Decisions.ToArray(),
         request.CreatedAt,
         request.DecidedBy,
         request.DecidedByName,

@@ -190,6 +190,198 @@ public sealed class RedisEphemeralInstanceStore(
         return expired;
     }
 
+    /// <summary>
+    /// Counts live instances without reading every service in turn: the expiry
+    /// sorted set yields the live members in one call, and the hashes are read
+    /// through a single pipelined batch instead of one round trip per service.
+    /// </summary>
+    public async Task<(int Online, int Offline)> CountAsync(CancellationToken cancellationToken = default)
+    {
+        var database = connection.GetDatabase();
+        var now = timeProvider.GetUtcNow();
+
+        var members = await database.SortedSetRangeByScoreAsync(
+            ExpiryKey,
+            start: now.ToUnixTimeMilliseconds() + 1);
+
+        if (members.Length == 0)
+        {
+            return (0, 0);
+        }
+
+        var byService = new Dictionary<string, List<RedisValue>>(StringComparer.Ordinal);
+
+        foreach (var member in members)
+        {
+            var parts = member.ToString().Split('|', 2);
+
+            if (parts.Length != 2)
+            {
+                continue;
+            }
+
+            if (!byService.TryGetValue(parts[0], out var instanceIds))
+            {
+                instanceIds = [];
+                byService[parts[0]] = instanceIds;
+            }
+
+            instanceIds.Add(parts[1]);
+        }
+
+        var batch = database.CreateBatch();
+        var reads = byService
+            .Select(entry => batch.HashGetAsync(HashKey(entry.Key), entry.Value.ToArray()))
+            .ToArray();
+
+        batch.Execute();
+
+        var online = 0;
+        var offline = 0;
+
+        foreach (var entries in await Task.WhenAll(reads))
+        {
+            foreach (var entry in entries)
+            {
+                var record = JsonSerializer.Deserialize<InstanceRecord>(entry.ToString(), Json);
+
+                if (record is null || record.ExpiresAt <= now)
+                {
+                    continue;
+                }
+
+                if (record.Enabled && record.Healthy)
+                {
+                    online++;
+                }
+                else
+                {
+                    offline++;
+                }
+            }
+        }
+
+        return (online, offline);
+    }
+
+    /// <summary>
+    /// Returns every instance whose TTL has not elapsed as durable snapshot rows.
+    /// Snapshot payloads are the same JSON as the Redis hash values, so restoring
+    /// them requires no translation.
+    /// </summary>
+    public async Task<IReadOnlyList<EphemeralSnapshotRecord>> ListLiveAsync(CancellationToken cancellationToken = default)
+    {
+        var database = connection.GetDatabase();
+        var now = timeProvider.GetUtcNow();
+
+        var members = await database.SortedSetRangeByScoreAsync(
+            ExpiryKey,
+            start: now.ToUnixTimeMilliseconds() + 1);
+
+        if (members.Length == 0)
+        {
+            return [];
+        }
+
+        var byService = new Dictionary<string, List<RedisValue>>(StringComparer.Ordinal);
+        foreach (var member in members)
+        {
+            var parts = member.ToString().Split('|', 2);
+            if (parts.Length != 2)
+            {
+                continue;
+            }
+
+            if (!byService.TryGetValue(parts[0], out var ids))
+            {
+                ids = [];
+                byService[parts[0]] = ids;
+            }
+
+            ids.Add(parts[1]);
+        }
+
+        var batch = database.CreateBatch();
+        var reads = byService
+            .Select(entry => batch.HashGetAsync(HashKey(entry.Key), entry.Value.ToArray()))
+            .ToArray();
+        batch.Execute();
+
+        var records = new List<EphemeralSnapshotRecord>();
+        foreach (var entries in await Task.WhenAll(reads))
+        {
+            foreach (var entry in entries)
+            {
+                if (entry.IsNullOrEmpty)
+                {
+                    continue;
+                }
+
+                var record = JsonSerializer.Deserialize<InstanceRecord>(entry.ToString(), Json);
+                if (record is not null && record.ExpiresAt > now)
+                {
+                    records.Add(new EphemeralSnapshotRecord(
+                        record.ServiceKey,
+                        record.InstanceId,
+                        entry.ToString(),
+                        record.ExpiresAt.ToUnixTimeMilliseconds()));
+                }
+            }
+        }
+
+        return records;
+    }
+
+    /// <summary>
+    /// Restores snapshot rows into Redis after a Redis failure or restart.
+    /// </summary>
+    public async Task RestoreAsync(
+        IReadOnlyList<EphemeralSnapshotRecord> records,
+        CancellationToken cancellationToken = default)
+    {
+        if (records.Count == 0)
+        {
+            return;
+        }
+
+        var database = connection.GetDatabase();
+        var batch = database.CreateBatch();
+        var writes = new List<Task>();
+
+        foreach (var record in records)
+        {
+            writes.Add(batch.HashSetAsync(HashKey(record.ServiceKey), record.InstanceId, record.Payload));
+            writes.Add(batch.SortedSetAddAsync(ExpiryKey, Member(record.ServiceKey, record.InstanceId), record.ExpiresAtUnixMs));
+        }
+
+        batch.Execute();
+        await Task.WhenAll(writes);
+    }
+
+    internal static EphemeralInstanceState? FromPayload(string payload)
+    {
+        var record = JsonSerializer.Deserialize<InstanceRecord>(payload, Json);
+        return record is null ? null : FromRecord(record);
+    }
+
+    /// <summary>Serializes fallback state into the same format as Redis hash values.</summary>
+    internal static string Serialize(EphemeralInstanceState state) => JsonSerializer.Serialize(
+        new InstanceRecord(
+            state.ServiceId,
+            state.ServiceKey,
+            state.InstanceId,
+            state.Instance.Id,
+            state.Instance.Ip,
+            state.Instance.Port,
+            state.Instance.Weight,
+            state.Instance.Healthy,
+            state.Instance.Enabled,
+            state.Instance.ClusterName,
+            state.Instance.Metadata,
+            state.Instance.CreatedAt,
+            state.ExpiresAt),
+        Json);
+
     private static string HashKey(string serviceKey) => $"sinan:registry:ephemeral:{serviceKey}";
 
     private static string Member(string serviceKey, string instanceId) => $"{serviceKey}|{instanceId}";

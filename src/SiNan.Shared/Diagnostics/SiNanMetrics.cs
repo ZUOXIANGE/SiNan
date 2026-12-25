@@ -35,4 +35,16 @@ public static class SiNanMetrics
 
     public static readonly Histogram<double> PushLatencyMilliseconds =
         Meter.CreateHistogram<double>("sinan.push.latency.ms", unit: "ms", description: "Push latency.");
+
+    public static readonly Counter<long> PushDroppedCount =
+        Meter.CreateCounter<long>("sinan.push.dropped.count", description: "Pushes dropped by connection backpressure.");
+
+    public static readonly Counter<long> ConnectionLimitRejectedCount =
+        Meter.CreateCounter<long>("sinan.connection.rejected.count", description: "Connections or subscriptions rejected by a configured quota.");
+
+    public static readonly Counter<long> FullResyncCount =
+        Meter.CreateCounter<long>("sinan.resync.count", description: "Full state resynchronisations after a channel reconnect.");
+
+    public static readonly Counter<long> EphemeralFallbackCount =
+        Meter.CreateCounter<long>("sinan.registry.ephemeral_fallback.count", description: "Ephemeral instance operations served from the durable snapshot fallback.");
 }

@@ -16,7 +16,8 @@ public sealed record CreateApprovalRequest(
     ResourceType ResourceType,
     string ResourceId,
     string PayloadJson,
-    string? Reason);
+    string? Reason,
+    int RequiredApprovals = 1);
 
 public sealed record DecideApprovalRequest(string? Comment);
 
@@ -71,6 +72,7 @@ public static class ApprovalEndpoints
                     currentUser.UserId.Value,
                     currentUser.Username ?? "unknown",
                     request.Reason ?? string.Empty,
+                    request.RequiredApprovals,
                     cancellationToken);
 
                 return result.ToHttpResult(id => Results.Created($"/api/v1/approvals/{id}", new { approvalId = id }));
@@ -105,6 +107,13 @@ public static class ApprovalEndpoints
                 if (!approved.IsSuccess)
                 {
                     return approved.ToHttpResult(Results.Ok);
+                }
+
+                // Multi-step requests stay pending until every required approver
+                // has decided; only the final approval executes the operation.
+                if (approved.Value.Status != ApprovalStatus.Approved)
+                {
+                    return Results.Ok(approved.Value);
                 }
 
                 var executed = await executor.ExecuteAsync(

@@ -25,6 +25,7 @@ dist/
 !.env.example
 *.log
 logs/
+.workbuddy/
 
 # OS
 .DS_Store

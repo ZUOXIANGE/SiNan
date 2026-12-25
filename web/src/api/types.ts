@@ -237,6 +237,22 @@ export interface ServiceInfoView {
   protectionTriggered: boolean;
 }
 
+export interface SubscriptionSnapshot {
+  connectionId: string;
+  userId: string | null;
+  hasPushStream: boolean;
+  configListeners: string[];
+  serviceSubscriptions: string[];
+  registeredInstances: number;
+}
+
+export interface SubscriptionOverview {
+  connections: number;
+  configListenerCount: number;
+  serviceSubscriptionCount: number;
+  items: SubscriptionSnapshot[];
+}
+
 export interface UserSummary {
   id: string;
   username: string;

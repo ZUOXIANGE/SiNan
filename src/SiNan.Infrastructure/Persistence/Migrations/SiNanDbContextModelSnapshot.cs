@@ -16,7 +16,7 @@ partial class SiNanDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261221113231_ApprovalRequests";
+    public override string LastMigrationId => "20261225020901_MultiStepApprovals";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -473,6 +473,11 @@ partial class SiNanDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(64)
                     .HasColumnType("character varying(64)");
 
+                b.Property<int>("RequiredApprovals")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer")
+                    .HasDefaultValue(1);
+
                 b.Property<string>("ResourceId")
                     .IsRequired()
                     .HasMaxLength(256)
@@ -786,6 +791,33 @@ partial class SiNanDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("instances", "registry");
             });
 
+        modelBuilder.Entity("SiNan.Infrastructure.Persistence.Entities.EphemeralInstanceSnapshot", b =>
+            {
+                b.Property<string>("ServiceKey")
+                    .HasMaxLength(512)
+                    .HasColumnType("character varying(512)");
+
+                b.Property<string>("InstanceId")
+                    .HasMaxLength(256)
+                    .HasColumnType("character varying(256)");
+
+                b.Property<long>("ExpiresAtUnixMs")
+                    .HasColumnType("bigint");
+
+                b.Property<string>("Payload")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<DateTimeOffset>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.HasKey("ServiceKey", "InstanceId");
+
+                b.HasIndex("ExpiresAtUnixMs");
+
+                b.ToTable("ephemeral_instance_snapshots", "registry");
+            });
+
         modelBuilder.Entity("SiNan.Infrastructure.Persistence.Entities.OutboxMessage", b =>
             {
                 var id = b.Property<long>("Id")
@@ -862,6 +894,39 @@ partial class SiNanDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("Status", "NextAttemptAt");
 
                 b.ToTable("outbox_messages", "platform");
+            });
+
+        modelBuilder.Entity("SiNan.Domain.Governance.ApprovalRequest", b =>
+            {
+                b.OwnsMany("SiNan.Domain.Governance.ApprovalDecision", "Decisions", b1 =>
+                    {
+                        b1.Property<Guid>("ApprovalRequestId");
+
+                        b1.Property<int>("__synthesizedOrdinal")
+                            .ValueGeneratedOnAdd();
+
+                        b1.Property<Guid>("ApproverId");
+
+                        b1.Property<string>("ApproverName")
+                            .IsRequired();
+
+                        b1.Property<string>("Comment");
+
+                        b1.Property<DateTimeOffset>("DecidedAt");
+
+                        b1.HasKey("ApprovalRequestId", "__synthesizedOrdinal");
+
+                        b1.ToTable("approval_requests", "governance");
+
+                        b1
+                            .ToJson("Decisions")
+                            .HasColumnType("jsonb");
+
+                        b1.WithOwner()
+                            .HasForeignKey("ApprovalRequestId");
+                    });
+
+                b.Navigation("Decisions");
             });
 
         modelBuilder.Entity("SiNan.Domain.Identity.RolePermission", b =>

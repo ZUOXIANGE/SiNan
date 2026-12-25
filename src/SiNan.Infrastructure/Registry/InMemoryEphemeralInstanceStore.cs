@@ -148,4 +148,79 @@ public sealed class InMemoryEphemeralInstanceStore(TimeProvider timeProvider) : 
 
         return Task.FromResult<IReadOnlyList<ExpiredEphemeralInstance>>(expired);
     }
+
+    /// <summary>Seeds the degraded fallback from durable PostgreSQL snapshots.</summary>
+    public Task RestoreAsync(IReadOnlyList<EphemeralSnapshotRecord> records, CancellationToken cancellationToken = default)
+    {
+        var now = timeProvider.GetUtcNow();
+
+        foreach (var record in records)
+        {
+            var state = RedisEphemeralInstanceStore.FromPayload(record.Payload);
+            if (state is null || state.ExpiresAt <= now)
+            {
+                continue;
+            }
+
+            _services.GetOrAdd(state.ServiceKey, _ => new ConcurrentDictionary<string, EphemeralInstanceState>(StringComparer.Ordinal))
+                [state.InstanceId] = state;
+        }
+
+        return Task.CompletedTask;
+    }
+
+    /// <summary>Exports live fallback state as durable snapshot rows.</summary>
+    public Task<IReadOnlyList<EphemeralSnapshotRecord>> ListLiveAsync(CancellationToken cancellationToken = default)
+    {
+        var now = timeProvider.GetUtcNow();
+        var records = new List<EphemeralSnapshotRecord>();
+
+        foreach (var instances in _services.Values)
+        {
+            foreach (var state in instances.Values)
+            {
+                if (state.ExpiresAt <= now)
+                {
+                    continue;
+                }
+
+                records.Add(new EphemeralSnapshotRecord(
+                    state.ServiceKey,
+                    state.InstanceId,
+                    RedisEphemeralInstanceStore.Serialize(state),
+                    state.ExpiresAt.ToUnixTimeMilliseconds()));
+            }
+        }
+
+        return Task.FromResult<IReadOnlyList<EphemeralSnapshotRecord>>(records);
+    }
+
+    public Task<(int Online, int Offline)> CountAsync(CancellationToken cancellationToken = default)
+    {
+        var now = timeProvider.GetUtcNow();
+        var online = 0;
+        var offline = 0;
+
+        foreach (var instances in _services.Values)
+        {
+            foreach (var state in instances.Values)
+            {
+                if (state.ExpiresAt <= now)
+                {
+                    continue;
+                }
+
+                if (state.Instance.Enabled && state.Instance.Healthy)
+                {
+                    online++;
+                }
+                else
+                {
+                    offline++;
+                }
+            }
+        }
+
+        return Task.FromResult((online, offline));
+    }
 }

@@ -36,6 +36,12 @@ internal sealed class ExceptionHandlingMiddleware(
         {
             await WriteProblemAsync(context, StatusCodes.Status400BadRequest, exception.Code, exception.Message);
         }
+        catch (OperationCanceledException) when (context.RequestAborted.IsCancellationRequested)
+        {
+            // The client closed the connection or a load generator ended its
+            // measurement window; this is not a server error.
+            context.Response.StatusCode = 499;
+        }
         catch (Exception exception)
         {
             logger.LogError(exception, "Unhandled exception while processing {Path}.", context.Request.Path);

@@ -14,7 +14,7 @@
 | 8 | Apollo 首次请求（无 releaseKey）返回 304 会导致客户端致命异常 | 兼容层必须避免 | Phase 4 |
 | 9 | Apollo AccessKey 签名必须使用未解码原始 query string | 签名校验失败 | Phase 4 |
 | 10 | Apollo 增量同步依赖历史 Release，而 3.0 起历史 Release 会被物理删除 | 增量同步可能不可用 | Phase 4 决策 |
-| 11 | Apollo 官方仅支持 MySQL，SiNan 使用 PostgreSQL | 数据模型不等价，需要迁移工具 | Phase 3/4 |
+| 11 | Apollo 官方仅支持 MySQL，SiNan 使用 PostgreSQL | 数据模型不等价，需要迁移工具 | **已解决**：`tools/SiNan.Migration` + `docs/migration/configuration-migration.md` |
 | 12 | 不实现 Nacos 1.x/2.x、不实现 Console API、不实现 AI Registry | 部分客户端或工具不可用 | 设计文档要求，已在矩阵标注 |
 
 ## 环境相关
@@ -50,8 +50,8 @@
 | # | 问题 | 说明 |
 | --- | --- | --- |
 | C1 | 灰度发布未实现 | Apollo gray rule 与 Nacos tag/beta 留到 Phase 4/6；当前 `GrantAction` 与权限模型已为其预留动作 |
-| C2 | 订阅不持久化 | 订阅与长轮询/推送连接绑定，节点重启后由客户端重连重建 |
-| C3 | 跨节点通知依赖 Redis 事件通道 | 单节点可用进程内通知；跨节点链路在 Phase 8 多节点测试中验证 |
+| C2 | 订阅不持久化 | 订阅与长轮询/推送连接绑定；节点通道重连后由 `IFullResyncSignal` 全量重放当前状态（R6），节点重启后客户端重连重建 |
+| C3 | 跨节点通知依赖 Redis 事件通道 | 单节点可用进程内通知；跨节点链路已由 `CrossNodeNotificationTests` 与 `CrossNodeNacosPushTests` 验证 |
 
 ## Apollo 兼容
 
@@ -70,7 +70,7 @@
 | --- | --- | --- |
 | N1 | 连接按客户端回传的 `connectionId` 关联 | 客户端不回传该 header 时退化为按 HTTP/2 传输 ID 建键，跨传输推送依赖「同主体回退投递」（ADR-0017） |
 | N2 | 同主体回退投递可能造成多余推送 | 同一账号下的其他连接也会收到该推送；客户端按类型分派，未命中本地缓存即忽略 |
-| N3 | 监听与订阅为连接绑定的内存状态 | 节点重启后由客户端重连重建；未实现服务端重连后的自动重订阅（redo） |
+| N3 | 监听与订阅为连接绑定的内存状态 | 节点重启后由客户端重连重建；通道重连后的全量重同步已实现（`NacosFullResyncHostedService`） |
 | N4 | Fuzzy Watch、Admin API、Console API、AI Registry 未实现 | 首版范围外，已在兼容性矩阵标注 |
 | N5 | CAS（`casMd5`）、加密配置（`encryptedDataKey`）未实现 | 请求字段已解析但未生效；发布始终按最后写入者生效 |
 | N6 | tag / beta / gray 配置未实现 | 灰度仅覆盖 Apollo；Nacos 客户端使用 tag 时将读取不到对应配置 |
@@ -80,12 +80,12 @@
 
 | # | 问题 | 说明 |
 | --- | --- | --- |
-| W1 | 审批流未实现 | 设计文档 8.4 的审批没有后端模型；Portal 只提供风险操作二次确认 |
-| W2 | 订阅关系视图未实现 | 注册中心订阅是连接绑定的内存状态，没有对外 API（设计文档 8.3） |
+| W1 | 门户审批流已接入 | 后端支持 1–5 人顺序审批（`RequiredApprovals` / `ApprovalDecisions`），门户有审批页；并行审批未建模 |
+| W2 | 订阅关系视图仅显示本节点 | 可观测性页展示 `GET /api/v1/registry/subscriptions` 的实时快照（连接、配置监听、服务订阅、注册实例）；订阅与连接绑定，多节点需分别查看 |
 | W3 | 可观测性页面不查询时序指标 | 只展示节点自身能廉价给出的事实与 OpenObserve 深链；QPS / 延迟 / 错误率需在 OpenObserve 中查看（ADR-0012、ADR-0018） |
 | W4 | 配置对比仅支持发布内容行级 diff | 不支持跨作用域对比，也不做语义级比较 |
 | W5 | 前端权限隐藏不是安全边界 | 页面与按钮按权限隐藏，服务端仍实时强制；撤销立即生效 |
-| W6 | 端到端测试依赖本机已安装的 Chrome | Playwright 使用 `channel: 'chrome'`，不下载浏览器；无 Chrome 的环境需改为 `chromium` |
+| W6 | 端到端浏览器来源 | 本机默认 `channel: 'chrome'`；CI 设置 `PLAYWRIGHT_CHANNEL=chromium` 并由 Playwright 安装浏览器 |
 
 ## Cloud Native
 
@@ -94,14 +94,14 @@
 | K1 | HPA 自动扩缩未验证 | kind 集群无法拉取 metrics-server 镜像；手动扩缩容、节点排空与故障恢复均已在双节点集群验证 |
 | K2 | 数据库迁移是前向的 | 回滚应用镜像不会回滚表结构；升级前必须备份（运维指南第 5 节） |
 | K3 | Chart 不内置有状态组件 | 需要外部 PostgreSQL 与 Redis；SiNan 自身不在本地磁盘保存状态 |
-| K4 | 外部配置数据导入未实现 | 现有 Apollo / Nacos 数据需通过管理 API 或 Portal 迁移，平台不会自动导入 |
-| K5 | 镜像未接入镜像仓库流水线 | CI 只构建与测试，未推送镜像；Phase 8 之后按需补齐 |
+| K4 | 外部配置数据导入已实现 | `sinan-migrate` 支持 Apollo MySQL 与 Nacos 导出只读导入，带 `--dry-run` 与 JSON 报告 |
+| K5 | 镜像推送流水线已接入 | `.github/workflows/images.yml` 推送 GHCR 镜像并输出固定 digest；生产应按 digest 部署 |
 
 ## MCP 与 AI
 
 | # | 问题 | 说明 |
 | --- | --- | --- |
-| M1 | `get_service_subscriptions` 无法实现 | 订阅是连接绑定的内存状态，平台没有对外 API；工具显式返回不支持说明 |
+| M1 | `get_service_subscriptions` 返回本节点订阅快照 | 通过 `ISubscriptionSnapshotProvider` 读取连接绑定订阅；多节点部署时只覆盖当前节点 |
 | M2 | 写工具必须人工审批 | 写工具只创建审批请求，自动化场景无法无人值守（有意取舍，见 ADR-0020） |
 | M3 | AI 助手默认没有模型 | 未配置 `Assistant:Endpoint`/`ApiKey` 时只返回确定性分析；模型不可达时自动降级 |
 | M4 | 仅提供 Streamable HTTP 传输 | 不提供 stdio 传输；智能体需通过 HTTP 接入 `/mcp` |
@@ -111,13 +111,13 @@
 
 | # | 问题 | 说明 |
 | --- | --- | --- |
-| R1 | 临时实例依赖 Redis TTL | 心跳只刷新过期时间；Redis 故障会丢失临时实例，客户端需重新注册 |
+| R1 | 临时实例依赖 Redis TTL | 心跳刷新过期时间；Redis 故障时由 PostgreSQL 定时快照降级并在恢复后回放（R5），极端情况下仍可能丢失最近一个快照周期内的变更 |
 | R2 | 内存状态存储仅限开发与测试 | 生产必须启用 Redis（`Infrastructure:Redis:Enabled=true`） |
 | R3 | 持久实例健康检查为 TCP 探测 | 注册后初始 `healthy=false`，需探测通过；不支持应用层健康语义 |
-| R4 | 订阅为连接绑定的内存状态 | 节点重启后由客户端重连重建 |
-| R5 | 跨节点同步尚无自动化多节点测试 | 实现已就绪（共享状态 + 事件通道），Phase 8 验证 |
+| R4 | 订阅为连接绑定的内存状态 | 节点重启后由客户端重连重建；通道重连后全量重同步（R6） |
+| R5 | 跨节点同步自动化多节点测试 | **已验证**：`CrossNodeNotificationTests`、`CrossNodeNacosPushTests`、`MultiNodeRecoveryTests` |
 
 ## 未验证项（不得宣称兼容）
 
-- Nacos：CAS、加密配置、tag/beta/gray、Fuzzy Watch、持久实例心跳、多节点一致性。
-- Apollo：Meta Server 端到端、灰度发布、回滚、Release History、Admin/OpenAPI、AccessKey 签名、增量同步。
+- Nacos：CAS、加密配置、tag/beta/gray、Fuzzy Watch、Admin/Console/AI Registry。
+- Apollo：Admin/OpenAPI 全集、AccessKey 签名、增量同步。

@@ -79,7 +79,7 @@ public static class NacosHttpEndpoints
                 return AccessDenied();
             }
 
-            var parameters = ReadInstanceParameters(context);
+            var parameters = await ReadInstanceParameters(context, cancellationToken);
 
             if (parameters.HeartBeat)
             {
@@ -125,7 +125,7 @@ public static class NacosHttpEndpoints
                 return AccessDenied();
             }
 
-            var parameters = ReadInstanceParameters(context);
+            var parameters = await ReadInstanceParameters(context, cancellationToken);
             var result = await registry.DeregisterInstanceAsync(
                 parameters.NamespaceId,
                 parameters.GroupName,
@@ -255,12 +255,19 @@ public static class NacosHttpEndpoints
         IReadOnlyDictionary<string, string> Metadata,
         bool HeartBeat);
 
-    private static InstanceParameters ReadInstanceParameters(HttpContext context)
+    private static async Task<InstanceParameters> ReadInstanceParameters(
+        HttpContext context,
+        CancellationToken cancellationToken)
     {
         var query = context.Request.Query;
+        var form = context.Request.HasFormContentType
+            ? await context.Request.ReadFormAsync(cancellationToken)
+            : null;
+
+        string? Read(string key) => query[key].FirstOrDefault() ?? form?[key].FirstOrDefault();
 
         var metadata = new Dictionary<string, string>(StringComparer.Ordinal);
-        var rawMetadata = query["metadata"].FirstOrDefault();
+        var rawMetadata = Read("metadata");
 
         if (!string.IsNullOrWhiteSpace(rawMetadata))
         {
@@ -281,17 +288,22 @@ public static class NacosHttpEndpoints
             }
         }
 
+        // RedNb.Nacos sends heartbeats as form encoded "beat=true", while raw
+        // Nacos 3.3 HTTP clients use the "heartBeat=true" query parameter.
+        var heartBeat = bool.TryParse(Read("heartBeat"), out var heartBeatQuery) && heartBeatQuery
+                        || bool.TryParse(Read("beat"), out var beatForm) && beatForm;
+
         return new InstanceParameters(
-            NacosRequestService.NormalizeTenant(query["namespaceId"].FirstOrDefault()),
-            query["groupName"].FirstOrDefault() ?? "DEFAULT_GROUP",
-            query["serviceName"].FirstOrDefault() ?? string.Empty,
-            query["ip"].FirstOrDefault() ?? string.Empty,
-            int.TryParse(query["port"].FirstOrDefault(), out var port) ? port : 0,
-            double.TryParse(query["weight"].FirstOrDefault(), out var weight) ? weight : 1.0,
-            !bool.TryParse(query["enabled"].FirstOrDefault(), out var enabled) || enabled,
-            !bool.TryParse(query["ephemeral"].FirstOrDefault(), out var ephemeral) || ephemeral,
-            query["clusterName"].FirstOrDefault() ?? "DEFAULT",
+            NacosRequestService.NormalizeTenant(Read("namespaceId")),
+            Read("groupName") ?? "DEFAULT_GROUP",
+            Read("serviceName") ?? string.Empty,
+            Read("ip") ?? string.Empty,
+            int.TryParse(Read("port"), out var port) ? port : 0,
+            double.TryParse(Read("weight"), out var weight) ? weight : 1.0,
+            !bool.TryParse(Read("enabled"), out var enabled) || enabled,
+            !bool.TryParse(Read("ephemeral"), out var ephemeral) || ephemeral,
+            Read("clusterName") ?? "DEFAULT",
             metadata,
-            bool.TryParse(query["heartBeat"].FirstOrDefault(), out var heartBeat) && heartBeat);
+            heartBeat);
     }
 }

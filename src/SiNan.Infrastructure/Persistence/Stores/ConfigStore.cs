@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using SiNan.Application.Abstractions;
 using SiNan.Domain.Configuration;
 
@@ -11,6 +12,12 @@ internal sealed class ConfigStore(SiNanDbContext dbContext) : IConfigStore
 
     public Task<ConfigScope?> FindScopeAsync(Guid id, CancellationToken cancellationToken = default) =>
         dbContext.ConfigScopes.FirstOrDefaultAsync(scope => scope.Id == id, cancellationToken);
+
+    public Task<ConfigScope?> FindScopeNoTrackingAsync(Guid id, CancellationToken cancellationToken = default) =>
+        dbContext.ConfigScopes.AsNoTracking().FirstOrDefaultAsync(scope => scope.Id == id, cancellationToken);
+
+    public async Task ReloadScopeAsync(ConfigScope scope, CancellationToken cancellationToken = default) =>
+        await dbContext.Entry(scope).ReloadAsync(cancellationToken);
 
     public Task<ConfigScope?> FindApolloScopeAsync(
         string appId,
@@ -218,7 +225,19 @@ internal sealed class ConfigStore(SiNanDbContext dbContext) : IConfigStore
         {
             throw new ConcurrencyConflictException("The configuration scope was modified concurrently.", exception);
         }
+        catch (DbUpdateException exception) when (IsVersionConflict(exception))
+        {
+            // Two nodes computed the same NextVersion before either committed.
+            throw new ConcurrencyConflictException("The configuration scope was modified concurrently.", exception);
+        }
     }
+
+    private static bool IsVersionConflict(DbUpdateException exception) =>
+        exception.InnerException is PostgresException
+        {
+            SqlState: "23505",
+            ConstraintName: "IX_versions_ScopeId_Version"
+        };
 
     private void Hydrate(ConfigVersion version)
     {

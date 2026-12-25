@@ -10,6 +10,12 @@ public interface IConfigStore
 {
     Task<ConfigScope?> FindScopeAsync(Guid id, CancellationToken cancellationToken = default);
 
+    /// <summary>Reads a scope without attaching it to the change tracker (e.g. for authorization).</summary>
+    Task<ConfigScope?> FindScopeNoTrackingAsync(Guid id, CancellationToken cancellationToken = default);
+
+    /// <summary>Refreshes a tracked scope from the database before allocating a new version.</summary>
+    Task ReloadScopeAsync(ConfigScope scope, CancellationToken cancellationToken = default);
+
     Task<ConfigScope?> FindApolloScopeAsync(
         string appId,
         string environment,

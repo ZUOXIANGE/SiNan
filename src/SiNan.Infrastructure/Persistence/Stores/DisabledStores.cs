@@ -89,6 +89,10 @@ internal sealed class DisabledConfigStore : IConfigStore
 {
     public Task<ConfigScope?> FindScopeAsync(Guid id, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
+    public Task<ConfigScope?> FindScopeNoTrackingAsync(Guid id, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task ReloadScopeAsync(ConfigScope scope, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
     public Task<ConfigScope?> FindApolloScopeAsync(string appId, string environment, string cluster, string namespaceName, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
     public Task<ConfigScope?> FindPublicApolloScopeAsync(string environment, string cluster, string namespaceName, string excludeAppId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
@@ -161,6 +165,8 @@ internal sealed class DisabledServiceStore : IServiceStore
     public Task RemoveServiceAsync(ServiceDefinition service, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
     public Task<IReadOnlyList<ServiceInstance>> ListPersistentInstancesAsync(Guid serviceId, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
+
+    public Task<(int Online, int Offline)> CountPersistentInstancesAsync(CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 
     public Task<ServiceInstance?> FindPersistentInstanceAsync(Guid serviceId, string ip, int port, string clusterName, CancellationToken cancellationToken = default) => throw DisabledStore.Create();
 

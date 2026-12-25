@@ -2,6 +2,7 @@ using Grpc.Core;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using System.Text.Json;
 using SiNan.Application.Configuration;
 using SiNan.Application.Registry;
@@ -19,7 +20,8 @@ public sealed class NacosRequestService(
     ConfigService configuration,
     RegistryService registry,
     NacosConnectionRegistry connections,
-    NacosClientAuthenticator authenticator) : Request.RequestBase
+    NacosClientAuthenticator authenticator,
+    IOptions<NacosOptions> options) : Request.RequestBase
 {
     public override async Task<Payload> request(Payload payload, ServerCallContext context)
     {
@@ -67,10 +69,18 @@ public sealed class NacosRequestService(
                 });
         }
 
-        var connection = connections.GetOrAdd(
-            NacosConnectionRegistry.ResolveConnectionId(headers, transportId),
-            transportId);
-        connection.UserId = principal?.UserId;
+        if (!connections.TryGetOrAdd(
+                NacosConnectionRegistry.ResolveConnectionId(headers, transportId),
+                transportId,
+                out var connection,
+                out var rejection))
+        {
+            return NacosPayloadCodec.Create(
+                NacosTypes.ErrorResponse,
+                NacosResponseBase.Fail<NacosResponseBase>(null, 429, rejection ?? "connection limit reached"));
+        }
+
+        connection!.UserId = principal?.UserId;
 
         return type switch
         {
@@ -193,6 +203,29 @@ public sealed class NacosRequestService(
 
         var changed = new List<NacosConfigListenContext>();
 
+        if (request.Listen)
+        {
+            var prospective = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var listenContext in request.ConfigListenContexts)
+            {
+                var tenant = NormalizeTenant(listenContext.Tenant);
+                var notificationKey = $"{listenContext.DataId}+{listenContext.Group}+{tenant}";
+                prospective.Add($"{notificationKey}@@{listenContext.Tenant}");
+            }
+
+            var additional = prospective.Count(key => !connection.Listeners.ContainsKey(key));
+            if (connection.Listeners.Count + additional > Math.Max(options.Value.MaxListenersPerConnection, 1))
+            {
+                SiNanMetrics.ConnectionLimitRejectedCount.Add(1);
+                return NacosPayloadCodec.Create(
+                    NacosTypes.ErrorResponse,
+                    NacosResponseBase.Fail<NacosResponseBase>(
+                        request.RequestId,
+                        429,
+                        $"listener limit reached ({options.Value.MaxListenersPerConnection})"));
+            }
+        }
+
         foreach (var listenContext in request.ConfigListenContexts)
         {
             var tenant = NormalizeTenant(listenContext.Tenant);
@@ -272,15 +305,30 @@ public sealed class NacosRequestService(
 
         var register = await RegisterAsync(namespaceId, request.GroupName, request.ServiceName, request.Instance, cluster, cancellationToken);
 
+        var instanceKey = BuildInstanceKey(
+            namespaceId,
+            request.GroupName,
+            request.ServiceName,
+            request.Instance.Ip,
+            request.Instance.Port,
+            cluster);
+
+        if (register.IsSuccess && request.Instance.Ephemeral
+            && !connection.RegisteredInstances.ContainsKey(instanceKey)
+            && connection.RegisteredInstances.Count >= Math.Max(options.Value.MaxRegisteredInstancesPerConnection, 1))
+        {
+            SiNanMetrics.ConnectionLimitRejectedCount.Add(1);
+            return NacosPayloadCodec.Create(
+                NacosTypes.ErrorResponse,
+                NacosResponseBase.Fail<NacosResponseBase>(
+                    request.RequestId,
+                    429,
+                    $"registered instance limit reached ({options.Value.MaxRegisteredInstancesPerConnection})"));
+        }
+
         if (register.IsSuccess && request.Instance.Ephemeral)
         {
-            connection.RegisteredInstances[BuildInstanceKey(
-                namespaceId,
-                request.GroupName,
-                request.ServiceName,
-                request.Instance.Ip,
-                request.Instance.Port,
-                cluster)] = new NacosRegisteredInstance(
+            connection.RegisteredInstances[instanceKey] = new NacosRegisteredInstance(
                 namespaceId,
                 request.GroupName,
                 request.ServiceName,
@@ -382,6 +430,18 @@ public sealed class NacosRequestService(
         var namespaceId = NormalizeTenant(request.Namespace);
         var serviceKey = $"{namespaceId}@@{request.GroupName}@@{request.ServiceName}";
         var key = $"{serviceKey}@@{request.Clusters}";
+
+        if (request.Subscribe && !connection.Subscriptions.ContainsKey(key)
+            && connection.Subscriptions.Count >= Math.Max(options.Value.MaxSubscriptionsPerConnection, 1))
+        {
+            SiNanMetrics.ConnectionLimitRejectedCount.Add(1);
+            return NacosPayloadCodec.Create(
+                NacosTypes.ErrorResponse,
+                NacosResponseBase.Fail<NacosResponseBase>(
+                    request.RequestId,
+                    429,
+                    $"subscription limit reached ({options.Value.MaxSubscriptionsPerConnection})"));
+        }
 
         if (request.Subscribe)
         {
@@ -516,7 +576,7 @@ public sealed class NacosRequestService(
         string cluster) => $"{namespaceId}@@{group}@@{serviceName}|{ip}|{port}|{cluster}";
 
     internal static string NormalizeTenant(string? tenant) =>
-        string.IsNullOrWhiteSpace(tenant) ? "public" : tenant;
+        SiNan.Compatibility.CompatibilityConventions.NormalizeTenant(tenant);
 
     private static string? ReadRequestId(JsonElement body) =>
         body.ValueKind == JsonValueKind.Object && body.TryGetProperty("requestId", out var requestId)
@@ -551,10 +611,22 @@ public sealed class NacosBiStreamService(
 
                 // The setup payload carries the connection id assigned by ServerCheck,
                 // which is what ties this stream to the unary calls of the same client.
-                connection ??= connections.GetOrAdd(
-                    NacosConnectionRegistry.ResolveConnectionId(headers, transportId),
-                    transportId);
-                connection.Writer ??= responseStream;
+                if (connection is null)
+                {
+                    if (!connections.TryGetOrAdd(
+                            NacosConnectionRegistry.ResolveConnectionId(headers, transportId),
+                            transportId,
+                            out connection,
+                            out var rejection))
+                    {
+                        await responseStream.WriteAsync(NacosPayloadCodec.Create(
+                            NacosTypes.ErrorResponse,
+                            NacosResponseBase.Fail<NacosResponseBase>(null, 429, rejection ?? "connection limit reached")));
+                        return;
+                    }
+                }
+
+                connection!.AttachWriter(responseStream);
 
                 switch (type)
                 {

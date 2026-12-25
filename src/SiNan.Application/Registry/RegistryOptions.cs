@@ -17,4 +17,10 @@ public sealed class RegistryOptions
     public int HealthCheckIntervalSeconds { get; set; } = 5;
 
     public int HealthCheckTimeoutMilliseconds { get; set; } = 1000;
+
+    /// <summary>
+    /// Interval for persisting live ephemeral instance snapshots to PostgreSQL
+    /// so that a Redis failure does not lose service discovery state (risk R5).
+    /// </summary>
+    public int SnapshotIntervalSeconds { get; set; } = 15;
 }

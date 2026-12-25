@@ -24,6 +24,7 @@ public sealed class SiNanReadTools(
     RegistryService registry,
     PlatformAnalysisService analysis,
     IRecentInstanceActivity activity,
+    ISubscriptionSnapshotProvider subscriptions,
     HealthCheckService health)
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
@@ -345,7 +346,7 @@ public sealed class SiNanReadTools(
             cancellationToken);
 
     [McpServerTool]
-    [Description("Returns the subscriptions of a service. Subscriptions are connection bound and are not exposed by the platform.")]
+    [Description("Returns the connection-bound subscriptions of a service from the local node snapshot.")]
     public Task<McpToolResponse> get_service_subscriptions(
         [Description("The service identifier.")] Guid serviceId,
         CancellationToken cancellationToken = default) =>
@@ -355,9 +356,39 @@ public sealed class SiNanReadTools(
             ResourceType.Service,
             serviceId.ToString(),
             GrantAction.View,
-            () => throw new NotSupportedException(
-                "Service subscriptions are connection bound in-memory state and are not exposed by the platform. "
-                + "Use get_instance_health and the observability endpoint for the active listener counts."),
+            async () =>
+            {
+                var service = await registry.GetServiceAsync(serviceId, cancellationToken);
+                if (!service.IsSuccess)
+                {
+                    return new McpToolResponse(false, service.Error.Message, null);
+                }
+
+                var key = $"{service.Value.NamespaceId}@@{service.Value.GroupName}@@{service.Value.ServiceName}";
+                var snapshot = subscriptions.GetSnapshot();
+                var matches = snapshot.Items
+                    .Where(item => item.ServiceSubscriptions.Contains(key, StringComparer.Ordinal))
+                    .Select(item => new
+                    {
+                        item.ConnectionId,
+                        item.UserId,
+                        item.HasPushStream,
+                        subscriptions = item.ServiceSubscriptions
+                            .Where(entry => entry == key)
+                            .ToArray(),
+                        configListeners = item.ConfigListeners.Count,
+                        registeredInstances = item.RegisteredInstances
+                    })
+                    .ToArray();
+
+                return new McpToolResponse(true, null, new
+                {
+                    serviceKey = key,
+                    totalConnections = snapshot.Connections,
+                    subscriberCount = matches.Length,
+                    subscribers = matches
+                });
+            },
             cancellationToken);
 
     [McpServerTool]

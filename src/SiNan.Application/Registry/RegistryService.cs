@@ -491,31 +491,17 @@ public sealed class RegistryService(
 
     /// <summary>
     /// Instance totals across every service for the portal overview. An instance
-    /// counts as online when it is both enabled and healthy. The services are read
-    /// sequentially because the stores are scoped and not safe for concurrent use.
+    /// counts as online when it is both enabled and healthy. The stores answer
+    /// with aggregates, so the cost does not grow with the number of services.
     /// </summary>
     public async Task<InstanceCounts> CountInstancesAsync(CancellationToken cancellationToken = default)
     {
-        var all = await services.ListServicesAsync(null, cancellationToken);
-        var online = 0;
-        var offline = 0;
+        var persistent = await services.CountPersistentInstancesAsync(cancellationToken);
+        var ephemeral = await ephemeralInstances.CountAsync(cancellationToken);
 
-        foreach (var service in all)
-        {
-            foreach (var instance in await CollectInstancesAsync(service, cancellationToken))
-            {
-                if (instance.Enabled && instance.Healthy)
-                {
-                    online++;
-                }
-                else
-                {
-                    offline++;
-                }
-            }
-        }
-
-        return new InstanceCounts(online, offline);
+        return new InstanceCounts(
+            persistent.Online + ephemeral.Online,
+            persistent.Offline + ephemeral.Offline);
     }
 
     public Task<Result<ServiceInfoView>> GetServiceInfoAsync(

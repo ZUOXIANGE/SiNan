@@ -35,7 +35,7 @@ internal sealed class RequireConfigPermissionFilter(string permissionCode, Grant
             && Guid.TryParse(raw?.ToString(), out var scopeId))
         {
             var store = services.GetRequiredService<IConfigStore>();
-            var scope = await store.FindScopeAsync(scopeId, httpContext.RequestAborted);
+            var scope = await store.FindScopeNoTrackingAsync(scopeId, httpContext.RequestAborted);
 
             if (scope is not null)
             {

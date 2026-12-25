@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Http.Json;
 using Com.Ctrip.Framework.Apollo;
 using Microsoft.Extensions.Configuration;
@@ -87,6 +88,83 @@ public class ApolloSdkTests(PostgresIdentityFactory factory) : IClassFixture<Pos
         Assert.Equal("formal", formalRoot["mode"]);
     }
 
+    [RequiresPostgresFact]
+    public async Task Official_client_writes_and_reloads_the_local_cache_directory()
+    {
+        using var admin = await _context.CreateAdminClientAsync();
+        var appId = $"apollo-cache-{Guid.NewGuid():n}";
+        var scopeId = await _context.CreateScopeAsync(admin, appId);
+
+        await ApolloTestContext.PutItemAsync(admin, scopeId, "cached", "from-server");
+        await ApolloTestContext.PublishAsync(admin, scopeId);
+
+        var cacheDir = CreateCacheDirectory();
+        using (var options = CreateOptions(appId, cacheDir))
+        {
+            var root = BuildConfiguration(options);
+            Assert.Equal("from-server", root["cached"]);
+        }
+
+        // The Apollo .NET client persists each namespace under
+        // <LocalCacheDir>/config-cache/... as a properties file.
+        var cacheFiles = Directory.GetFiles(cacheDir, "*", SearchOption.AllDirectories);
+        Assert.Contains(cacheFiles, path =>
+            path.Contains("config-cache", StringComparison.OrdinalIgnoreCase)
+            && File.ReadAllText(path).Contains("\"cached\":\"from-server\"", StringComparison.Ordinal));
+
+        // A new client in the same app with no reachable server must still be
+        // able to load the published value from the local cache.
+        using var offlineOptions = new ApolloOptions
+        {
+            AppId = appId,
+            ConfigServer = ["http://localhost"],
+            Namespaces = ["application"],
+            LocalCacheDir = cacheDir,
+            HttpMessageHandler = new UnavailableHandler(),
+            Timeout = 500,
+            RefreshInterval = 60_000
+        };
+
+        var offlineRoot = BuildConfiguration(offlineOptions);
+        Assert.Equal("from-server", offlineRoot["cached"]);
+    }
+
+    [RequiresPostgresFact]
+    public async Task Official_client_recovers_after_a_server_disconnect()
+    {
+        using var admin = await _context.CreateAdminClientAsync();
+        var appId = $"apollo-reconnect-{Guid.NewGuid():n}";
+        var scopeId = await _context.CreateScopeAsync(admin, appId);
+
+        await ApolloTestContext.PutItemAsync(admin, scopeId, "mode", "before");
+        await ApolloTestContext.PublishAsync(admin, scopeId);
+
+        using var disconnect = new ToggleableFailureHandler(factory.CreateServerHandler());
+        using var options = new ApolloOptions
+        {
+            AppId = appId,
+            ConfigServer = ["http://localhost"],
+            Namespaces = ["application"],
+            LocalCacheDir = CreateCacheDirectory(),
+            HttpMessageHandler = disconnect,
+            Timeout = 1000,
+            RefreshInterval = 2000
+        };
+
+        var root = BuildConfiguration(options);
+        Assert.Equal("before", root["mode"]);
+
+        // Simulate the config service becoming unavailable.
+        disconnect.Fail = true;
+        await ApolloTestContext.PutItemAsync(admin, scopeId, "mode", "after");
+        await ApolloTestContext.PublishAsync(admin, scopeId);
+        await Task.Delay(TimeSpan.FromSeconds(3));
+
+        // Restore the connection: long polling / periodic refresh must converge.
+        disconnect.Fail = false;
+        await WaitForAsync(() => root["mode"], value => value == "after", TimeSpan.FromSeconds(45));
+    }
+
     private ApolloOptions CreateOptions(string appId, string cacheDir) => new()
     {
         AppId = appId,
@@ -97,6 +175,22 @@ public class ApolloSdkTests(PostgresIdentityFactory factory) : IClassFixture<Pos
         Timeout = 5000,
         RefreshInterval = 60_000
     };
+
+    private sealed class UnavailableHandler : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            Task.FromException<HttpResponseMessage>(new HttpRequestException("simulated offline config service"));
+    }
+
+    private sealed class ToggleableFailureHandler(HttpMessageHandler inner) : DelegatingHandler(inner)
+    {
+        public volatile bool Fail;
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            Fail
+                ? Task.FromException<HttpResponseMessage>(new HttpRequestException("simulated disconnect", null, HttpStatusCode.ServiceUnavailable))
+                : base.SendAsync(request, cancellationToken);
+    }
 
     private static IConfigurationRoot BuildConfiguration(ApolloOptions options)
     {

@@ -7,6 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 using RedNb.Nacos;
 using RedNb.Nacos.Config;
 using RedNb.Nacos.Grpc;
+using SiNan.Application.Abstractions;
 using SiNan.WebApi;
 using Xunit;
 
@@ -67,6 +68,86 @@ public class CrossNodeNacosPushTests(SharedStateFixture fixture) : IClassFixture
 
                 var content = await received.Task;
                 Assert.Contains("port: 9090", content);
+            }
+        }
+        finally
+        {
+            await nodeA.StopAsync();
+            await nodeB.StopAsync();
+        }
+    }
+
+    [RequiresContainersFact]
+    public async Task Full_resync_pushes_current_state_to_active_listeners_after_a_channel_reconnect()
+    {
+        Assert.True(fixture.IsAvailable, fixture.UnavailableReason);
+
+        var (httpA, grpcA) = FindPortPair();
+        var (httpB, grpcB) = FindPortPair();
+
+        await using var nodeA = BuildNode(httpA, grpcA, "resync-node-a");
+        await using var nodeB = BuildNode(httpB, grpcB, "resync-node-b");
+
+        await nodeA.StartAsync();
+        await nodeB.StartAsync();
+
+        try
+        {
+            await EnsureNacosAdministratorAsync(httpA);
+
+            var dataId = $"resync-{Guid.NewGuid():n}.yaml";
+            var publisher = await NacosGrpcFactory.CreateConfigServiceAsync(Options(httpA));
+            var subscriber = await NacosGrpcFactory.CreateConfigServiceAsync(Options(httpB));
+
+            await using (publisher)
+            await using (subscriber)
+            {
+                Assert.True(await publisher.PublishConfigAsync(dataId, "DEFAULT_GROUP", "version: 1\n", "yaml"));
+
+                var received = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
+                await subscriber.AddListenerAsync(
+                    dataId,
+                    "DEFAULT_GROUP",
+                    new CallbackListener(info => received.TrySetResult(info.Content)));
+
+                await Task.Delay(TimeSpan.FromSeconds(2));
+                Assert.False(received.Task.IsCompleted, "no push should happen before the resync signal");
+
+                long resyncs = 0;
+                long pushes = 0;
+                using var listener = new System.Diagnostics.Metrics.MeterListener();
+                listener.SetMeasurementEventCallback<long>((instrument, measurement, _, _) =>
+                {
+                    if (instrument == SiNan.Shared.Diagnostics.SiNanMetrics.FullResyncCount)
+                    {
+                        Interlocked.Add(ref resyncs, measurement);
+                    }
+                });
+                listener.SetMeasurementEventCallback<double>((instrument, _, _, _) =>
+                {
+                    if (instrument == SiNan.Shared.Diagnostics.SiNanMetrics.PushLatencyMilliseconds)
+                    {
+                        Interlocked.Increment(ref pushes);
+                    }
+                });
+                listener.EnableMeasurementEvents(SiNan.Shared.Diagnostics.SiNanMetrics.FullResyncCount);
+                listener.EnableMeasurementEvents(SiNan.Shared.Diagnostics.SiNanMetrics.PushLatencyMilliseconds);
+                listener.Start();
+
+                // Simulate the Redis event channel reconnecting after missed events.
+                nodeB.Services.GetRequiredService<IFullResyncSignal>().Request();
+
+                var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(20);
+                while (DateTimeOffset.UtcNow < deadline && (resyncs == 0 || pushes == 0))
+                {
+                    await Task.Delay(100);
+                }
+
+                Assert.True(resyncs > 0, "full resync did not run");
+                Assert.True(pushes > 0, "full resync did not push current state to the active listener");
+                // The SDK deduplicates pushes whose MD5 matches its local cache,
+                // so unchanged content is intentionally not raised to callbacks.
+                Assert.Equal("version: 1\n", await subscriber.GetConfigAsync(dataId, "DEFAULT_GROUP", 5000));
             }
         }
         finally

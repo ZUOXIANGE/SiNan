@@ -1,5 +1,5 @@
 import { apiClient } from './client';
-import type { InstanceSummary, ServiceInfoView, ServiceSummary } from './types';
+import type { InstanceSummary, ServiceInfoView, ServiceSummary, SubscriptionOverview } from './types';
 
 export async function fetchServices(namespaceId?: string): Promise<ServiceSummary[]> {
   const { data } = await apiClient.get<ServiceSummary[]>('/registry/services', {
@@ -87,5 +87,11 @@ export async function fetchDiscovery(
   params: { healthyOnly?: boolean; clusters?: string }
 ): Promise<ServiceInfoView> {
   const { data } = await apiClient.get<ServiceInfoView>(`/registry/services/${serviceId}/discovery`, { params });
+  return data;
+}
+
+/** Live connection-bound subscription snapshot of the queried node. */
+export async function fetchSubscriptions(): Promise<SubscriptionOverview> {
+  const { data } = await apiClient.get<SubscriptionOverview>('/registry/subscriptions');
   return data;
 }

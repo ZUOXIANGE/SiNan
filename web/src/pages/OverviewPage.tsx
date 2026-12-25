@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { Suspense, lazy, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Alert, Button, Card, Col, List, Row, Space, Table, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
@@ -6,12 +6,17 @@ import { ReloadOutlined } from '@ant-design/icons';
 import { fetchOverview } from '../api/overview';
 import { describeError } from '../api/client';
 import type { InstanceActivityEntry, RecentConfigChange } from '../api/types';
-import { EChart } from '../components/EChart';
 import { PageHeader } from '../components/PageHeader';
 import { StatCard } from '../components/StatCard';
 import { ErrorState, LoadingState } from '../components/StateViews';
 import { useI18n } from '../i18n';
 import { formatDateTime } from '../utils/format';
+
+// ECharts is ~180 KB gzipped; load it after the first paint so the shell and
+// overview data become interactive before charts hydrate (debt 33).
+const EChart = lazy(() =>
+  import('../components/EChart').then((module) => ({ default: module.EChart }))
+);
 
 export function OverviewPage() {
   const { t } = useI18n();
@@ -175,16 +180,18 @@ export function OverviewPage() {
             </Space>
           </Card>
         </Col>
-        <Col xs={24} lg={8}>
-          <Card size="small" title={t('registry.instances')}>
-            <EChart option={instanceChart} height={220} />
-          </Card>
-        </Col>
-        <Col xs={24} lg={8}>
-          <Card size="small" title={t('overview.resources')}>
-            <EChart option={resourceChart} height={220} />
-          </Card>
-        </Col>
+        <Suspense fallback={null}>
+          <Col xs={24} lg={8}>
+            <Card size="small" title={t('registry.instances')}>
+              <EChart option={instanceChart} height={220} />
+            </Card>
+          </Col>
+          <Col xs={24} lg={8}>
+            <Card size="small" title={t('overview.resources')}>
+              <EChart option={resourceChart} height={220} />
+            </Card>
+          </Col>
+        </Suspense>
       </Row>
 
       <Card size="small" title={t('overview.recentConfig')} style={{ marginTop: 16 }}>

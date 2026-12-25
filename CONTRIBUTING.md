@@ -2,7 +2,7 @@
 
 ## 工作方式
 
-本项目按设计文档（`司南.md`）的阶段推进，每次任务遵循：
+本项目按 [实施计划](docs/project/implementation-plan.md) 与 [验收报告](docs/acceptance/acceptance-report.md) 记录的阶段推进，每次任务遵循：
 
 ```
 Understand → Research → Design → Implement → Test → Review → Document → Report

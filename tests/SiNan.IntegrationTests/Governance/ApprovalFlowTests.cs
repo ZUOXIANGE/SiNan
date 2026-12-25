@@ -139,6 +139,108 @@ public class ApprovalFlowTests(PostgresIdentityFactory factory) : IClassFixture<
         Assert.NotEqual(Guid.Empty, viewer);
     }
 
+    [RequiresPostgresFact]
+    public async Task Multi_step_approval_requires_two_distinct_approvers_before_executing()
+    {
+        var suffix = Guid.NewGuid().ToString("n")[..8];
+        using var requester = factory.CreateClient();
+        var rootToken = await BootstrapAndLoginAsync(requester, "root", "Root#Password1");
+        requester.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", rootToken);
+
+        var first = await CreateUserAsync(requester, $"approver-a-{suffix}", "ApproverA#1");
+        var second = await CreateUserAsync(requester, $"approver-b-{suffix}", "ApproverB#1");
+
+        using var firstClient = factory.CreateClient();
+        firstClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
+            "Bearer",
+            await LoginAsync(requester, $"approver-a-{suffix}", "ApproverA#1"));
+
+        using var secondClient = factory.CreateClient();
+        secondClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
+            "Bearer",
+            await LoginAsync(requester, $"approver-b-{suffix}", "ApproverB#1"));
+
+        var scope = await requester.PostAsJsonAsync(
+            "/api/v1/config/scopes/apollo",
+            new
+            {
+                appId = $"multi-approval-{suffix}",
+                environment = "DEV",
+                cluster = "default",
+                @namespace = "application",
+                format = "Properties"
+            });
+        Assert.Equal(HttpStatusCode.Created, scope.StatusCode);
+        using var scopeDocument = JsonDocument.Parse(await scope.Content.ReadAsStringAsync());
+        var scopeId = scopeDocument.RootElement.GetProperty("scopeId").GetGuid();
+
+        await requester.PutAsJsonAsync(
+            $"/api/v1/config/scopes/{scopeId}/items/mode",
+            new { value = "two-step", type = "String", comment = "test" });
+
+        var invalid = await requester.PostAsJsonAsync(
+            "/api/v1/approvals",
+            new
+            {
+                operation = "PublishConfig",
+                resourceType = "App",
+                resourceId = $"multi-approval-{suffix}",
+                payloadJson = JsonSerializer.Serialize(new { scopeId, name = "invalid", comment = "test" }, Json),
+                reason = "invalid threshold",
+                requiredApprovals = 6
+            });
+        Assert.Equal(HttpStatusCode.BadRequest, invalid.StatusCode);
+
+        var create = await requester.PostAsJsonAsync(
+            "/api/v1/approvals",
+            new
+            {
+                operation = "PublishConfig",
+                resourceType = "App",
+                resourceId = $"multi-approval-{suffix}",
+                payloadJson = JsonSerializer.Serialize(new { scopeId, name = "two-step release", comment = "test" }, Json),
+                reason = "two approvers required",
+                requiredApprovals = 2
+            });
+        Assert.Equal(HttpStatusCode.Created, create.StatusCode);
+        using var createdDocument = JsonDocument.Parse(await create.Content.ReadAsStringAsync());
+        var approvalId = createdDocument.RootElement.GetProperty("approvalId").GetGuid();
+
+        var firstDecision = await firstClient.PostAsJsonAsync(
+            $"/api/v1/approvals/{approvalId}/approve",
+            new { comment = "first" });
+        Assert.Equal(HttpStatusCode.OK, firstDecision.StatusCode);
+        using var firstDocument = JsonDocument.Parse(await firstDecision.Content.ReadAsStringAsync());
+        Assert.Equal("Pending", firstDocument.RootElement.GetProperty("status").GetString());
+        Assert.Equal(2, firstDocument.RootElement.GetProperty("requiredApprovals").GetInt32());
+        Assert.Equal(1, firstDocument.RootElement.GetProperty("decisions").GetArrayLength());
+
+        // Nothing is published after the first approval.
+        Assert.Equal(
+            HttpStatusCode.NotFound,
+            (await requester.GetAsync($"/api/v1/config/scopes/{scopeId}/releases/latest")).StatusCode);
+
+        // The same approver cannot decide twice.
+        var duplicate = await firstClient.PostAsJsonAsync(
+            $"/api/v1/approvals/{approvalId}/approve",
+            new { comment = "duplicate" });
+        Assert.Equal(HttpStatusCode.Conflict, duplicate.StatusCode);
+
+        var secondDecision = await secondClient.PostAsJsonAsync(
+            $"/api/v1/approvals/{approvalId}/approve",
+            new { comment = "second" });
+        Assert.Equal(HttpStatusCode.OK, secondDecision.StatusCode);
+        using var secondDocument = JsonDocument.Parse(await secondDecision.Content.ReadAsStringAsync());
+        Assert.Equal("Executed", secondDocument.RootElement.GetProperty("status").GetString());
+        Assert.Equal(2, secondDocument.RootElement.GetProperty("decisions").GetArrayLength());
+
+        var release = await requester.GetFromJsonAsync<JsonElement>($"/api/v1/config/scopes/{scopeId}/releases/latest", Json);
+        Assert.Equal("two-step release", release.GetProperty("name").GetString());
+
+        Assert.NotEqual(Guid.Empty, first);
+        Assert.NotEqual(Guid.Empty, second);
+    }
+
     private static async Task<string> BootstrapAndLoginAsync(HttpClient client, string username, string password)
     {
         var bootstrap = await client.PostAsJsonAsync(

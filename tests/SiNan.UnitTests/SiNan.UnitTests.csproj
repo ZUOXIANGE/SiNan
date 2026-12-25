@@ -7,6 +7,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\SiNan.Application\SiNan.Application.csproj" />
+    <ProjectReference Include="..\..\src\SiNan.Compatibility.Nacos\SiNan.Compatibility.Nacos.csproj" />
     <ProjectReference Include="..\..\src\SiNan.Domain\SiNan.Domain.csproj" />
     <ProjectReference Include="..\..\src\SiNan.Infrastructure\SiNan.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\SiNan.Shared\SiNan.Shared.csproj" />

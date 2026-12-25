@@ -61,4 +61,10 @@ public interface IEphemeralInstanceStore
         DateTimeOffset now,
         int batchSize,
         CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Counts live ephemeral instances across every service, so that the overview
+    /// does not have to read them service by service.
+    /// </summary>
+    Task<(int Online, int Offline)> CountAsync(CancellationToken cancellationToken = default);
 }

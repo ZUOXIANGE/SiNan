@@ -125,4 +125,59 @@ public class RedisEphemeralInstanceStoreTests(SharedStateFixture fixture) : ICla
         var removed = await store.RemoveAsync(service.ServiceKey, instanceId);
         Assert.NotNull(removed);
     }
+
+    [RequiresContainersFact]
+    public async Task Counting_reports_online_and_offline_instances_without_reading_every_service()
+    {
+        Assert.True(fixture.IsAvailable, fixture.UnavailableReason);
+
+        using var node = fixture.CreateNode(
+            "redis-count",
+            configure: builder => builder.UseSetting("Registry:ExpiryScanIntervalSeconds", "600"));
+
+        using var client = node.CreateClient();
+
+        var store = node.Services.GetRequiredService<IEphemeralInstanceStore>();
+        var now = node.Services.GetRequiredService<TimeProvider>().GetUtcNow();
+
+        var before = await store.CountAsync();
+
+        var service = new ServiceDefinition(
+            Guid.NewGuid(),
+            "public",
+            "DEFAULT_GROUP",
+            $"count-{Guid.NewGuid():n}",
+            isEphemeral: true,
+            now);
+
+        var instances = new[]
+        {
+            (Port: 18101, Healthy: true, Enabled: true),
+            (Port: 18102, Healthy: false, Enabled: true),
+            (Port: 18103, Healthy: true, Enabled: false)
+        };
+
+        foreach (var candidate in instances)
+        {
+            var instance = new ServiceInstance(
+                Guid.NewGuid(),
+                service.Id,
+                "127.0.0.1",
+                candidate.Port,
+                1.0,
+                candidate.Healthy,
+                candidate.Enabled,
+                ephemeral: true,
+                "DEFAULT",
+                new Dictionary<string, string>(),
+                now);
+
+            await store.UpsertAsync(service, instance, instance.BuildInstanceId(service), TimeSpan.FromMinutes(5));
+        }
+
+        var after = await store.CountAsync();
+
+        Assert.Equal(before.Online + 1, after.Online);
+        Assert.Equal(before.Offline + 2, after.Offline);
+    }
 }

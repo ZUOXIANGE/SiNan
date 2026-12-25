@@ -62,6 +62,10 @@ internal sealed class CreateApprovalRequestValidator : AbstractValidator<CreateA
             .WithMessage("The payload must be a JSON object.");
 
         RuleFor(request => request.Reason).MaximumLength(1024);
+        RuleFor(request => request.RequiredApprovals)
+            .InclusiveBetween(
+                SiNan.Domain.Governance.ApprovalRequest.MinRequiredApprovals,
+                SiNan.Domain.Governance.ApprovalRequest.MaxRequiredApprovals);
     }
 
     private static bool BeJson(string? value)

@@ -21,13 +21,24 @@ public enum ApprovalOperation
     DeregisterInstance = 4
 }
 
+/// <summary>One approval decision in a potentially multi-step approval chain.</summary>
+public sealed record ApprovalDecision(
+    Guid ApproverId,
+    string ApproverName,
+    string? Comment,
+    DateTimeOffset DecidedAt);
+
 /// <summary>
 /// A request to perform a risky operation. The operation is only executed after
-/// a second person approves it, so an automated caller (for example an AI agent
+/// the configured number of distinct approvers (at least one, none of them the
+/// requester) have approved it, so an automated caller (for example an AI agent
 /// through MCP) can never change production state on its own.
 /// </summary>
 public sealed class ApprovalRequest : AggregateRoot<Guid>
 {
+    public const int MinRequiredApprovals = 1;
+    public const int MaxRequiredApprovals = 5;
+
     private ApprovalRequest()
         : base(Guid.Empty)
     {
@@ -42,12 +53,20 @@ public sealed class ApprovalRequest : AggregateRoot<Guid>
         Guid requestedBy,
         string requestedByName,
         string reason,
-        DateTimeOffset now)
+        DateTimeOffset now,
+        int requiredApprovals = MinRequiredApprovals)
         : base(id)
     {
         if (string.IsNullOrWhiteSpace(payloadJson))
         {
             throw new DomainException("approval.payload_required", "The operation payload is required.");
+        }
+
+        if (requiredApprovals is < MinRequiredApprovals or > MaxRequiredApprovals)
+        {
+            throw new DomainException(
+                "approval.invalid_required_approvals",
+                $"Required approvals must be between {MinRequiredApprovals} and {MaxRequiredApprovals}.");
         }
 
         Operation = operation;
@@ -57,6 +76,7 @@ public sealed class ApprovalRequest : AggregateRoot<Guid>
         RequestedBy = requestedBy;
         RequestedByName = requestedByName;
         Reason = reason;
+        RequiredApprovals = requiredApprovals;
         Status = ApprovalStatus.Pending;
         CreatedAt = now;
     }
@@ -74,6 +94,10 @@ public sealed class ApprovalRequest : AggregateRoot<Guid>
     public string RequestedByName { get; private set; } = string.Empty;
 
     public string Reason { get; private set; } = string.Empty;
+
+    public int RequiredApprovals { get; private set; } = MinRequiredApprovals;
+
+    public List<ApprovalDecision> Decisions { get; private set; } = [];
 
     public ApprovalStatus Status { get; private set; }
 
@@ -102,6 +126,20 @@ public sealed class ApprovalRequest : AggregateRoot<Guid>
                 "The requester may not approve their own request.");
         }
 
+        if (Decisions.Any(decision => decision.ApproverId == approverId))
+        {
+            throw new DomainException(
+                "approval.duplicate_approver",
+                "Each approver may decide a request only once.");
+        }
+
+        Decisions.Add(new ApprovalDecision(approverId, approverName, comment, now));
+
+        if (Decisions.Count < RequiredApprovals)
+        {
+            return;
+        }
+
         Status = ApprovalStatus.Approved;
         DecidedBy = approverId;
         DecidedByName = approverName;
@@ -113,6 +151,14 @@ public sealed class ApprovalRequest : AggregateRoot<Guid>
     {
         EnsurePending();
 
+        if (Decisions.Any(decision => decision.ApproverId == approverId))
+        {
+            throw new DomainException(
+                "approval.duplicate_approver",
+                "Each approver may decide a request only once.");
+        }
+
+        Decisions.Add(new ApprovalDecision(approverId, approverName, comment, now));
         Status = ApprovalStatus.Rejected;
         DecidedBy = approverId;
         DecidedByName = approverName;

@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Scalar.AspNetCore;
 using Serilog;
 using SiNan.Compatibility.Apollo;
 using SiNan.Compatibility.Nacos;
@@ -76,8 +77,12 @@ public static class SiNanWebHost
 
         app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false });
 
-        // API documentation: the OpenAPI document is served at /openapi/v1.json.
+        // API documentation: the OpenAPI document is served at /openapi/v1.json,
+        // with an interactive Scalar reference at /api-reference.
         app.MapOpenApi();
+        app.MapScalarApiReference("/api-reference", options => options
+            .WithTitle("SiNan API")
+            .WithOpenApiRoutePattern("/openapi/v1.json"));
         app.MapHealthChecks("/health/ready", new HealthCheckOptions
         {
             Predicate = check => check.Tags.Contains("ready")
@@ -96,6 +101,7 @@ public static class SiNanWebHost
         app.MapAuditEndpoints();
         app.MapConfigurationEndpoints();
         app.MapRegistryEndpoints();
+        app.MapSubscriptionEndpoints();
         app.MapApolloCompatibilityEndpoints();
         app.MapApolloAdminEndpoints();
 

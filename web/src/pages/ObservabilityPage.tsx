@@ -1,20 +1,89 @@
 import { useQuery } from '@tanstack/react-query';
-import { Alert, Button, Card, Col, Descriptions, List, Row, Space, Statistic, Tag } from 'antd';
+import { Alert, Button, Card, Col, Descriptions, List, Row, Space, Statistic, Table, Tag, Typography } from 'antd';
+import type { ColumnsType } from 'antd/es/table';
 import { ReloadOutlined, LinkOutlined } from '@ant-design/icons';
 import { fetchObservability } from '../api/overview';
+import { fetchSubscriptions } from '../api/registry';
 import { describeError } from '../api/client';
+import type { SubscriptionSnapshot } from '../api/types';
 import { PageHeader } from '../components/PageHeader';
 import { ErrorState, LoadingState } from '../components/StateViews';
 import { useI18n } from '../i18n';
+import { useAuthStore } from '../stores/authStore';
 import { formatBytes, formatDateTime, formatDuration } from '../utils/format';
 
 export function ObservabilityPage() {
   const { t } = useI18n();
+  const canViewSubscriptions = useAuthStore((state) => state.hasPermission('registry:view'));
   const { data, isLoading, error, refetch, isFetching } = useQuery({
     queryKey: ['observability'],
     queryFn: fetchObservability,
     refetchInterval: 15000
   });
+  const subscriptions = useQuery({
+    queryKey: ['subscriptions'],
+    queryFn: fetchSubscriptions,
+    refetchInterval: 15000,
+    enabled: canViewSubscriptions
+  });
+
+  const subscriptionColumns: ColumnsType<SubscriptionSnapshot> = [
+    {
+      title: t('observability.connectionId'),
+      dataIndex: 'connectionId',
+      key: 'connectionId',
+      render: (value: string) => (
+        <Typography.Text className="mono" copyable={{ text: value }}>
+          {value.length > 18 ? `${value.slice(0, 18)}...` : value}
+        </Typography.Text>
+      )
+    },
+    {
+      title: t('observability.pushStream'),
+      dataIndex: 'hasPushStream',
+      key: 'hasPushStream',
+      width: 110,
+      render: (value: boolean) => <Tag color={value ? 'green' : 'default'}>{value ? t('common.yes') : t('common.no')}</Tag>
+    },
+    {
+      title: t('observability.configListeners'),
+      dataIndex: 'configListeners',
+      key: 'configListeners',
+      render: (values: string[]) =>
+        values.length ? (
+          <Space size={[4, 4]} wrap>
+            {values.map((value) => (
+              <Tag key={value}>{value}</Tag>
+            ))}
+          </Space>
+        ) : (
+          t('common.empty')
+        )
+    },
+    {
+      title: t('observability.serviceSubscriptions'),
+      dataIndex: 'serviceSubscriptions',
+      key: 'serviceSubscriptions',
+      render: (values: string[]) =>
+        values.length ? (
+          <Space size={[4, 4]} wrap>
+            {values.map((value) => (
+              <Tag key={value} color="blue">
+                {value}
+              </Tag>
+            ))}
+          </Space>
+        ) : (
+          t('common.empty')
+        )
+    },
+    {
+      title: t('observability.registeredInstances'),
+      dataIndex: 'registeredInstances',
+      key: 'registeredInstances',
+      width: 140
+    }
+  ];
 
   if (isLoading) {
     return <LoadingState />;
@@ -151,6 +220,52 @@ export function ObservabilityPage() {
           </Card>
         </Col>
       </Row>
+
+      {canViewSubscriptions ? (
+        <Card
+          size="small"
+          title={t('observability.subscriptions')}
+          style={{ marginTop: 16 }}
+          extra={
+            <Button icon={<ReloadOutlined />} loading={subscriptions.isFetching} onClick={() => subscriptions.refetch()}>
+              {t('action.refresh')}
+            </Button>
+          }
+        >
+          <Alert type="info" showIcon style={{ marginBottom: 12 }} message={t('observability.subscriptionNote')} />
+          {subscriptions.error ? (
+            <Alert type="error" showIcon message={describeError(subscriptions.error)} />
+          ) : (
+            <>
+              <Row gutter={16} style={{ marginBottom: 12 }}>
+                <Col span={8}>
+                  <Statistic title={t('observability.connections')} value={subscriptions.data?.connections ?? 0} />
+                </Col>
+                <Col span={8}>
+                  <Statistic
+                    title={t('observability.configListeners')}
+                    value={subscriptions.data?.configListenerCount ?? 0}
+                  />
+                </Col>
+                <Col span={8}>
+                  <Statistic
+                    title={t('observability.serviceSubscriptions')}
+                    value={subscriptions.data?.serviceSubscriptionCount ?? 0}
+                  />
+                </Col>
+              </Row>
+              <Table
+                rowKey="connectionId"
+                size="small"
+                loading={subscriptions.isLoading}
+                columns={subscriptionColumns}
+                dataSource={subscriptions.data?.items ?? []}
+                pagination={{ pageSize: 10, showSizeChanger: true }}
+              />
+            </>
+          )}
+        </Card>
+      ) : null}
     </>
   );
 }

@@ -152,6 +152,7 @@ public sealed class SiNanWriteTools(
                     currentUser.UserId.Value,
                     currentUser.Username ?? "unknown",
                     reason ?? string.Empty,
+                    1,
                     cancellationToken);
 
                 if (!result.IsSuccess)

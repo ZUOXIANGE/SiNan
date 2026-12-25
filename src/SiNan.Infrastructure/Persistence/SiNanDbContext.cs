@@ -60,6 +60,8 @@ public sealed class SiNanDbContext(DbContextOptions<SiNanDbContext> options) : D
 
     public DbSet<ServiceInstance> ServiceInstances => Set<ServiceInstance>();
 
+    public DbSet<EphemeralInstanceSnapshot> EphemeralInstanceSnapshots => Set<EphemeralInstanceSnapshot>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema(PlatformSchema);

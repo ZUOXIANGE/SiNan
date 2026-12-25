@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>SiNan.LoadTests</RootNamespace>
+    <AssemblyName>sinan-loadtests</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SiNan.WebApi\SiNan.WebApi.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" />
+    <PackageReference Include="Grpc.Net.Client" />
+    <PackageReference Include="Npgsql" />
+    <PackageReference Include="RedNb.Nacos" />
+    <PackageReference Include="RedNb.Nacos.Grpc" />
+  </ItemGroup>
+
+</Project>

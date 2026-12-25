@@ -9,6 +9,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="SiNan.IntegrationTests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\SiNan.Application\SiNan.Application.csproj" />
     <ProjectReference Include="..\SiNan.Domain\SiNan.Domain.csproj" />
     <ProjectReference Include="..\SiNan.Shared\SiNan.Shared.csproj" />

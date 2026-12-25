@@ -37,6 +37,8 @@ internal sealed class ApprovalRequestConfiguration : IEntityTypeConfiguration<Ap
         builder.Property(request => request.ResourceType).HasConversion<string>().HasMaxLength(16).IsRequired();
         builder.Property(request => request.ResourceId).HasMaxLength(256).IsRequired();
         builder.Property(request => request.Status).HasConversion<string>().HasMaxLength(16).IsRequired();
+        builder.Property(request => request.RequiredApprovals).HasDefaultValue(1).IsRequired();
+        builder.OwnsMany(request => request.Decisions, decisions => decisions.ToJson());
         builder.Property(request => request.PayloadJson).IsRequired();
         builder.Property(request => request.RequestedByName).HasMaxLength(64);
         builder.Property(request => request.Reason).HasMaxLength(1024);

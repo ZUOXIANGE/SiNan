@@ -1,7 +1,7 @@
 # SiNan（司南）项目验收报告
 
 - 报告日期：2026-12-21
-- 需求来源：`司南.md`（设计文档）
+- 需求来源：初始设计文档（已移除；阶段范围与验收结论见本报告与 `docs/project/implementation-plan.md`）
 - 项目目标：打造一个基于现代 .NET 技术栈的统一配置管理和服务注册发现平台，兼容 Apollo 和 Nacos 生态，
   帮助企业逐步整合现有配置中心、服务注册发现系统以及相关基础设施。
 - 结论：**设计文档 Phase 0–9 全部交付，各阶段验收标准均已验证通过**；已知缺口与有意偏离见第 9 章。
@@ -309,9 +309,8 @@ powershell -File deploy/verify/cross-node.ps1
 | --- | --- |
 | HPA 自动扩缩未验证 | kind 集群无法拉取 metrics-server 镜像；Chart 中的 HPA 已渲染验证，手动扩缩容与故障恢复已实测 |
 | Prometheus 指标端点未提供 | **按用户明确要求**，指标、日志、Trace 统一进 OpenObserve（ADR-0012）；与设计文档 13.1 的 Prometheus/Grafana 有意偏离 |
-| 外部配置数据导入未实现 | 现有 Apollo / Nacos 配置需通过管理 API 或门户迁移 |
-| 镜像推送流水线未接入 | CI 只构建与测试，未推送镜像 |
-| 订阅关系视图未实现 | 注册中心订阅为连接绑定的内存状态，无对外 API；MCP 工具 `get_service_subscriptions` 显式返回不支持 |
+| 订阅关系视图按节点展示 | 订阅与连接绑定，门户可观测性页展示本节点 `GET /api/v1/registry/subscriptions` 快照；多节点部署需分别查看各节点 |
+| 性能基线为单机开发机实测 | 12.6 八场景（QPS/P50/P95/P99/CPU/Memory/GC/DB 连接/Redis 吞吐/错误率）基线见 [load-test-baseline.md](./load-test-baseline.md)；生产 SLA 需同规格隔离环境复测 |
 | Nacos Fuzzy Watch / Admin / Console / AI Registry / CAS / 加密 / tag-beta | 设计文档首版范围外，已在兼容性矩阵标注 |
 
 完整清单见 [known-issues.md](../project/known-issues.md) 与 [technical-debt.md](../project/technical-debt.md)。
@@ -327,6 +326,7 @@ powershell -File deploy/verify/cross-node.ps1
 | `screenshots/24-openobserve-db-span.png` | Npgsql 数据库 span 详情 |
 | `screenshots/25-openobserve-platform-spans.png` | 发布流程的完整 span 瀑布流 |
 | `evidence/test-results.txt` | 后端单元 / 架构 / 集成测试完整输出 |
+| `load-test-baseline.md` | 12.6 八场景压测基线（由 `tests/SiNan.LoadTests` 实测生成） |
 | `evidence/cross-node.txt` | 双节点长轮询（本节点与跨节点）验证输出 |
 | `evidence/kubernetes.txt` | kind 集群节点、Helm 发布、Deployment、Pod、故障恢复与就绪探针 |
 

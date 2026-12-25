@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Description>Configuration migration CLI for Apollo (MySQL) and Nacos (export) into SiNan.</Description>
+    <RootNamespace>SiNan.Migration</RootNamespace>
+    <AssemblyName>sinan-migrate</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MySqlConnector" />
+  </ItemGroup>
+
+</Project>

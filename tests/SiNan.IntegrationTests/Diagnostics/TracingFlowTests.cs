@@ -18,7 +18,9 @@ public class TracingFlowTests(PostgresIdentityFactory factory) : IClassFixture<P
     [RequiresPostgresFact]
     public async Task Configuration_operations_emit_tagged_spans_with_an_explicit_status()
     {
-        var sink = new List<Activity>();
+        // Other test classes emit spans concurrently through the global
+        // ActivitySource, so the sink must be safe for concurrent writers.
+        var sink = new System.Collections.Concurrent.ConcurrentBag<Activity>();
 
         using var listener = new ActivityListener
         {

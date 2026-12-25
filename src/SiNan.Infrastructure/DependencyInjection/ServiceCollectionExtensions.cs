@@ -41,6 +41,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IConfigChangeNotifier, InMemoryConfigChangeNotifier>();
         services.AddSingleton<IInstanceChangeNotifier, InMemoryInstanceChangeNotifier>();
         services.AddSingleton<IRecentInstanceActivity, InMemoryRecentInstanceActivity>();
+        services.AddSingleton<IFullResyncSignal, FullResyncSignal>();
         services.AddHostedService<InstanceActivityHostedService>();
         services.AddScoped<IInstanceChangePublisher, InstanceChangePublisher>();
 
@@ -86,7 +87,17 @@ public static class ServiceCollectionExtensions
             services.AddSingleton<IConnectionMultiplexer>(provider =>
                 provider.GetRequiredService<RedisConnectionProvider>().GetConnectionAsync().GetAwaiter().GetResult());
             services.AddSingleton<IEventBus, RedisEventBus>();
-            services.AddSingleton<IEphemeralInstanceStore, RedisEphemeralInstanceStore>();
+            services.AddSingleton<RedisEphemeralInstanceStore>();
+            services.AddSingleton<InMemoryEphemeralInstanceStore>();
+            services.AddSingleton<ResilientEphemeralInstanceStore>();
+            services.AddSingleton<IEphemeralInstanceStore>(provider =>
+                provider.GetRequiredService<ResilientEphemeralInstanceStore>());
+            services.AddScoped<IEphemeralSnapshotStore, PostgresEphemeralSnapshotStore>();
+            if (options.Database.Enabled)
+            {
+                services.AddHostedService<EphemeralInstancePersistenceHostedService>();
+            }
+
             services.AddHostedService<ConfigurationEventSubscriberHostedService>();
             services.AddHostedService<RegistryEventSubscriberHostedService>();
         }

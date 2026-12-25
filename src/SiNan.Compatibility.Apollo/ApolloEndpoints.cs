@@ -117,10 +117,17 @@ public static class ApolloEndpoints
             HttpContext context,
             ApolloConfigQueryService query,
             IConfigChangeNotifier notifier,
+            ApolloLongPollingLimiter limiter,
             IOptions<ApolloOptions> options,
             IServiceScopeFactory scopeFactory,
             CancellationToken cancellationToken) =>
         {
+            if (!limiter.TryAcquire())
+            {
+                SiNanMetrics.ConnectionLimitRejectedCount.Add(1);
+                return Results.StatusCode(StatusCodes.Status429TooManyRequests);
+            }
+
             var queryString = context.Request.Query;
             var appId = queryString["appId"].FirstOrDefault();
             var cluster = queryString["cluster"].FirstOrDefault();
@@ -244,6 +251,7 @@ public static class ApolloEndpoints
             finally
             {
                 SiNanMetrics.LongPollingActiveCount.Add(-1);
+                limiter.Release();
             }
         });
 

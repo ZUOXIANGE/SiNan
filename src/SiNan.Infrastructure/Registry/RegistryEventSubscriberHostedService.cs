@@ -18,6 +18,7 @@ namespace SiNan.Infrastructure.Registry;
 internal sealed class RegistryEventSubscriberHostedService(
     RedisConnectionProvider connectionProvider,
     IInstanceChangeNotifier notifier,
+    IFullResyncSignal resyncSignal,
     INodeIdentity nodeIdentity,
     ILogger<RegistryEventSubscriberHostedService> logger) : BackgroundService
 {
@@ -31,6 +32,7 @@ internal sealed class RegistryEventSubscriberHostedService(
 
         await subscriber.SubscribeAsync(RedisChannel.Literal(RedisEventBus.RegistryChannel), handler);
         logger.LogInformation("Subscribed to registry events as node {NodeId}.", nodeIdentity.NodeId);
+        resyncSignal.Request();
 
         try
         {

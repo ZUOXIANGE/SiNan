@@ -25,4 +25,7 @@ public sealed class ApolloOptions
     /// used for trusted automation.
     /// </summary>
     public IList<string> AdminTokens { get; set; } = [];
+
+    /// <summary>Long polling requests held open simultaneously per node (R11).</summary>
+    public int MaxLongPollingRequests { get; set; } = 2000;
 }

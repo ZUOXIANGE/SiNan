@@ -21,6 +21,10 @@
     <Project Path="tests/SiNan.UnitTests/SiNan.UnitTests.csproj" />
     <Project Path="tests/SiNan.IntegrationTests/SiNan.IntegrationTests.csproj" />
     <Project Path="tests/SiNan.ArchitectureTests/SiNan.ArchitectureTests.csproj" />
+    <Project Path="tests/SiNan.LoadTests/SiNan.LoadTests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/SiNan.Migration/SiNan.Migration.csproj" />
   </Folder>
   <Folder Name="/tests/verification/">
     <Project Path="tests/verification/apollo-net-probe/ApolloNetProbe.csproj" />

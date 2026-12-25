@@ -18,7 +18,9 @@ export default defineConfig({
   projects: [
     {
       name: 'chrome',
-      use: { ...devices['Desktop Chrome'], channel: 'chrome' }
+      // Local runs use the installed Chrome; CI sets PLAYWRIGHT_CHANNEL=chromium
+      // to use the browser provisioned by `playwright install chromium`.
+      use: { ...devices['Desktop Chrome'], channel: process.env.PLAYWRIGHT_CHANNEL ?? 'chrome' }
     }
   ]
 });

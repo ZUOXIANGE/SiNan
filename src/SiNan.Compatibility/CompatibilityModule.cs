@@ -10,7 +10,7 @@ namespace SiNan.Compatibility;
 /// </summary>
 public static class CompatibilityModule
 {
-    public static ModuleInfo Info { get; } = new("Compatibility", "Shared protocol compatibility infrastructure.", "scaffold");
+    public static ModuleInfo Info { get; } = new("Compatibility", "Shared tenant/format conventions for protocol adapters.", "implemented");
 
     public static IServiceCollection AddCompatibilityInfrastructure(
         this IServiceCollection services,

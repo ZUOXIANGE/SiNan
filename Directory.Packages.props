@@ -47,6 +47,7 @@
 
   <ItemGroup Label="API documentation">
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
+    <PackageVersion Include="Scalar.AspNetCore" Version="3.5.1" />
   </ItemGroup>
 
   <ItemGroup Label="Observability instrumentation">

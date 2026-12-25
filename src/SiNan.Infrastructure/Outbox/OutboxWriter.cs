@@ -1,3 +1,4 @@
+using Npgsql;
 using SiNan.Application.Abstractions;
 using SiNan.Infrastructure.Persistence;
 using SiNan.Infrastructure.Persistence.Entities;
@@ -23,5 +24,18 @@ internal sealed class OutboxWriter(SiNanDbContext dbContext, TimeProvider timePr
         {
             throw new ConcurrencyConflictException("The resource was modified concurrently.", exception);
         }
+        catch (DbUpdateException exception) when (IsVersionConflict(exception))
+        {
+            // Two nodes allocated the same config version; let the caller reload
+            // and retry inside its per-scope gate.
+            throw new ConcurrencyConflictException("The resource was modified concurrently.", exception);
+        }
     }
+
+    private static bool IsVersionConflict(DbUpdateException exception) =>
+        exception.InnerException is PostgresException
+        {
+            SqlState: "23505",
+            ConstraintName: "IX_versions_ScopeId_Version"
+        };
 }

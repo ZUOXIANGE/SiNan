@@ -18,6 +18,7 @@ internal sealed class ConfigurationEventSubscriberHostedService(
     RedisConnectionProvider connectionProvider,
     IConfigChangeNotifier notifier,
     IConfigCache cache,
+    IFullResyncSignal resyncSignal,
     INodeIdentity nodeIdentity,
     ILogger<ConfigurationEventSubscriberHostedService> logger) : BackgroundService
 {
@@ -32,6 +33,7 @@ internal sealed class ConfigurationEventSubscriberHostedService(
         await subscriber.SubscribeAsync(RedisChannel.Literal(RedisEventBus.ConfigurationChannel), handler);
 
         logger.LogInformation("Subscribed to configuration events as node {NodeId}.", nodeIdentity.NodeId);
+        resyncSignal.Request();
 
         try
         {

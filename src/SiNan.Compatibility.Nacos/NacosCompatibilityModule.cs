@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using SiNan.Application.Abstractions;
 using SiNan.Shared.Modules;
 
 namespace SiNan.Compatibility.Nacos;
@@ -17,8 +18,12 @@ public static class NacosCompatibilityModule
     {
         services.Configure<NacosOptions>(configuration.GetSection(NacosOptions.SectionName));
         services.AddSingleton<NacosConnectionRegistry>();
+        services.AddSingleton<ISubscriptionSnapshotProvider>(provider =>
+            provider.GetRequiredService<NacosConnectionRegistry>());
         services.AddSingleton<NacosClientAuthenticator>();
+        services.AddSingleton<NacosPushDispatcher>();
         services.AddHostedService<NacosPushHostedService>();
+        services.AddHostedService<NacosFullResyncHostedService>();
         return services;
     }
 }

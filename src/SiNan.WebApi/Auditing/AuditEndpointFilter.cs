@@ -77,6 +77,11 @@ internal sealed class AuditEndpointFilter : IEndpointFilter
             await auditStore.AddAsync(entry, httpContext.RequestAborted);
             await auditStore.SaveChangesAsync(httpContext.RequestAborted);
         }
+        catch (OperationCanceledException) when (httpContext.RequestAborted.IsCancellationRequested)
+        {
+            // The client went away during the audited operation; no audit entry
+            // is needed and this is not a server error.
+        }
         catch (Exception exception)
         {
             // Auditing must never break the operation it records.

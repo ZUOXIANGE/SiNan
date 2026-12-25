@@ -16,6 +16,17 @@
 | R12 | 指标标签高基数（AppId/DataId/ServiceName）导致 Prometheus 爆炸 | 可观测性 | 监控系统不可用 | 低 | 禁止高基数标签；用日志/追踪承载维度 | Phase 1 |
 | R13 | 文档与实现漂移（协议升级后未更新矩阵） | 流程 | 错误兼容声明 | 中 | 每次基线升级重跑探针并更新矩阵 | 持续 |
 
+## 缓解措施落地状态
+
+| 风险 | 落地状态与证据 |
+| --- | --- |
+| R5 | **已落地**：`EphemeralInstancePersistenceHostedService` 定时写入 PostgreSQL 快照，`ResilientEphemeralInstanceStore` 在 Redis 故障时降级到快照并在恢复后回放；`EphemeralInstancePersistenceTests` 覆盖降级/恢复 |
+| R6 | **已落地**：Outbox + Redis 广播 + `IFullResyncSignal` 全量重同步（通道重连后重放当前状态）；`CrossNodeNotificationTests`、`CrossNodeNacosPushTests`、`MultiNodeRecoveryTests` |
+| R8 | **已落地**：`tools/SiNan.Migration`（Apollo MySQL / Nacos 导出只读导入、幂等与报告）+ `docs/migration/configuration-migration.md` 映射文档 |
+| R10 | **已落地**：`RateLimitingSetup` 分区限流（认证 / 兼容流量 / 长连接各自配额），`RateLimitingTests` 覆盖 429；核心管理面不限流 |
+| R11 | **已落地**：`ApolloLongPollingLimiter` 限制长轮询并发，`NacosConnectionRegistry` 限制连接数/订阅数/监听数，每连接有界推送队列（DropOldest 背压）与 `SiNanMetrics` 拒绝/丢弃计数；`NacosConnectionQuotaTests` |
+| R12 | **已落地**：`SiNanMetrics` 仅使用低基数维度，`SiNanMetrics` 调用点覆盖配置发布、心跳、通知与连接拒绝（详见技术债 41） |
+
 ## 阻塞项（需要决策）
 
 - 无阻塞项。Phase 0 结论可支撑进入 Phase 1。

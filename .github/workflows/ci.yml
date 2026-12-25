@@ -62,12 +62,41 @@ jobs:
 
   portal:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    defaults:
-      run:
-        working-directory: web
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:19.0
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: sinan
+          POSTGRES_PASSWORD: sinan
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+      redis:
+        image: redis:8.12.2
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      PLAYWRIGHT_CHANNEL: chromium
+      PORTAL_URL: http://127.0.0.1:5173
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: "**/packages.lock.json"
 
       - uses: actions/setup-node@v4
         with:
@@ -76,8 +105,62 @@ jobs:
           cache-dependency-path: web/package-lock.json
 
       - name: Install
+        working-directory: web
         run: npm ci
 
       # The build runs the strict type check first, so a type error fails the job.
-      - name: Build
+      - name: Build portal
+        working-directory: web
         run: npm run build
+
+      - name: Install Playwright browser
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+
+      - name: Build host
+        run: dotnet build src/SiNan.WebApi/SiNan.WebApi.csproj -c Release
+
+      - name: Start SiNan host
+        env:
+          Infrastructure__Database__ConnectionString: Host=127.0.0.1;Port=5432;Database=postgres;Username=sinan;Password=sinan
+          Infrastructure__Database__MigrateOnStartup: "true"
+          Infrastructure__Redis__ConnectionString: 127.0.0.1:6379
+          Jwt__SigningKey: portal-e2e-signing-key-change-me-0123456789
+          Observability__TracingEnabled: "false"
+          Observability__MetricsEnabled: "false"
+          Observability__LogsEnabled: "false"
+        run: |
+          dotnet run --project src/SiNan.WebApi/SiNan.WebApi.csproj -c Release --no-build --urls http://127.0.0.1:5080 > /tmp/sinan-host.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:5080/health/live > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/sinan-host.log
+          exit 1
+
+      - name: Start portal preview
+        working-directory: web
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 5173 > /tmp/sinan-portal.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:5173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/sinan-portal.log
+          exit 1
+
+      - name: Portal e2e smoke
+        working-directory: web
+        run: npm run e2e
+
+      - name: Upload e2e artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portal-e2e-artifacts
+          path: |
+            web/test-results
+            /tmp/sinan-host.log
+            /tmp/sinan-portal.log
+          if-no-files-found: ignore
+          retention-days: 7

@@ -28,6 +28,12 @@ public interface IServiceStore
         Guid serviceId,
         CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Counts persistent instances across every service in one query, so that
+    /// the overview does not have to read them service by service.
+    /// </summary>
+    Task<(int Online, int Offline)> CountPersistentInstancesAsync(CancellationToken cancellationToken = default);
+
     Task<ServiceInstance?> FindPersistentInstanceAsync(
         Guid serviceId,
         string ip,

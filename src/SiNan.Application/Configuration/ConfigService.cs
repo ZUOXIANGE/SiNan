@@ -356,6 +356,14 @@ public sealed class ConfigService(
         return Result.Success();
     }
 
+    /// <summary>
+    /// Striped in-process gates serialise version allocation per scope; the retry
+    /// loop covers the remaining cross-node race when two hosts compute the same
+    /// NextVersion before either commits (load test: 12.6 Config Publish).
+    /// </summary>
+    private static readonly SemaphoreSlim[] PublishGates =
+        Enumerable.Range(0, 64).Select(_ => new SemaphoreSlim(1, 1)).ToArray();
+
     public Task<Result<ConfigReleaseSummary>> PublishAsync(
         Guid scopeId,
         string name,
@@ -367,14 +375,33 @@ public sealed class ConfigService(
             "config.publish",
             async () =>
             {
-                var result = await PublishCoreAsync(scopeId, name, comment, publishedBy, branchName, cancellationToken);
-
-                if (result.IsSuccess)
+                var gate = PublishGates[Math.Abs(scopeId.GetHashCode() % PublishGates.Length)];
+                for (var attempt = 0; attempt < 5; attempt++)
                 {
-                    SiNanMetrics.ConfigPublishCount.Add(1);
+                    await gate.WaitAsync(cancellationToken);
+                    try
+                    {
+                        var result = await PublishCoreAsync(
+                            scopeId, name, comment, publishedBy, branchName, cancellationToken);
+                        if (result.IsSuccess)
+                        {
+                            SiNanMetrics.ConfigPublishCount.Add(1);
+                            return result;
+                        }
+
+                        if (result.Error.Code != "config.concurrent_modification" || attempt == 4)
+                        {
+                            return result;
+                        }
+                    }
+                    finally
+                    {
+                        gate.Release();
+                    }
                 }
 
-                return result;
+                return Result<ConfigReleaseSummary>.Failure(
+                    Error.Conflict("config.concurrent_modification", "The configuration scope was modified concurrently."));
             },
             ("config.scope_id", scopeId),
             ("config.branch", branchName),
@@ -393,6 +420,11 @@ public sealed class ConfigService(
         {
             return Result<ConfigReleaseSummary>.Failure(Error.NotFound("config.scope_not_found", "The scope does not exist."));
         }
+
+        // The request's change tracker may already hold a stale scope loaded
+        // before the per-scope gate was acquired (for example by the authorization
+        // filter). Refresh LatestVersion and the concurrency token before allocating.
+        await store.ReloadScopeAsync(scope, cancellationToken);
 
         ConfigGrayRule? grayRule = null;
         if (!string.IsNullOrWhiteSpace(branchName))
@@ -560,6 +592,8 @@ public sealed class ConfigService(
         {
             return Result<ConfigReleaseSummary>.Failure(Error.NotFound("config.scope_not_found", "The scope does not exist."));
         }
+
+        await store.ReloadScopeAsync(scope, cancellationToken);
 
         var target = await store.FindVersionAsync(scopeId, targetVersion, cancellationToken);
         if (target is null)

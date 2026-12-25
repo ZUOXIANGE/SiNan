@@ -650,6 +650,12 @@
         "resolved": "16.3.0",
         "contentHash": "SgMOdxbz8X65z8hraIs6hOEdnkH6hESTAIUa7viEngHOYaH+6q5XJmwr1+yb9vJpNQ19hCQY69xbFsLtXpobQA=="
       },
+      "sinan-migrate": {
+        "type": "Project",
+        "dependencies": {
+          "MySqlConnector": "[2.6.2, )"
+        }
+      },
       "sinan.application": {
         "type": "Project",
         "dependencies": {
@@ -778,6 +784,7 @@
           "FluentValidation.DependencyInjectionExtensions": "[12.2.0, )",
           "Microsoft.AspNetCore.Authentication.JwtBearer": "[11.0.1, )",
           "Microsoft.AspNetCore.OpenApi": "[11.0.1, )",
+          "Scalar.AspNetCore": "[3.5.1, )",
           "Serilog.AspNetCore": "[11.0.1, )",
           "SiNan.Application": "[1.0.0, )",
           "SiNan.Audit": "[1.0.0, )",
@@ -876,6 +883,12 @@
         "dependencies": {
           "ModelContextProtocol": "[2.5.0]"
         }
+      },
+      "MySqlConnector": {
+        "type": "CentralTransitive",
+        "requested": "[2.6.2, )",
+        "resolved": "2.6.2",
+        "contentHash": "dlTc/tsBa42szdvpj4nrHvQVUb0gsMwR9HT6J0Zz2OSqfP0CdYlGw+qQPqCpbnO97idfvclSjKYtM6y5QaBQaQ=="
       },
       "Npgsql.EntityFrameworkCore.PostgreSQL": {
         "type": "CentralTransitive",
@@ -991,6 +1004,12 @@
           "Microsoft.Extensions.Http": "10.0.1",
           "RedNb.Nacos": "2.3.0"
         }
+      },
+      "Scalar.AspNetCore": {
+        "type": "CentralTransitive",
+        "requested": "[3.5.1, )",
+        "resolved": "3.5.1",
+        "contentHash": "XYrit+F3MaTv5krPI1jeUAJyn9gMLNux53tmcbJn+vEfFjA+Bhs6y1yGLGtrp6O898DOGfNtMv5d1GM32RbvQQ=="
       },
       "Serilog.AspNetCore": {
         "type": "CentralTransitive",

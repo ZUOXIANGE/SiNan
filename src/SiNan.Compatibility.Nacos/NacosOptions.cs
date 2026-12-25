@@ -16,4 +16,23 @@ public sealed class NacosOptions
     public bool AuthEnabled { get; set; } = true;
 
     public int GrpcPortOffset { get; set; } = 1000;
+
+    /// <summary>Maximum simultaneous gRPC client connections per node (R11).</summary>
+    public int MaxConnections { get; set; } = 10_000;
+
+    /// <summary>Maximum configuration listeners on one connection (R11).</summary>
+    public int MaxListenersPerConnection { get; set; } = 500;
+
+    /// <summary>Maximum service subscriptions on one connection (R11).</summary>
+    public int MaxSubscriptionsPerConnection { get; set; } = 500;
+
+    /// <summary>Maximum ephemeral instances registered by one connection (R11).</summary>
+    public int MaxRegisteredInstancesPerConnection { get; set; } = 5_000;
+
+    /// <summary>
+    /// Bounded push queue per connection. Pushes carry the current state, so a
+    /// full queue drops the oldest pending push rather than blocking the event
+    /// loop or growing memory without bound (R11).
+    /// </summary>
+    public int PushQueueCapacity { get; set; } = 64;
 }

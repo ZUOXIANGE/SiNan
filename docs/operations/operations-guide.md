@@ -22,6 +22,21 @@ docker build -f deploy/docker/Dockerfile.portal --target portal -t sinan-portal:
 
 镜像以非 root 用户（uid 1654）运行；Web/API 与 Worker 使用只读根文件系统，仅 `/tmp` 为 `emptyDir`。
 
+CI 通过 `.github/workflows/images.yml` 构建并推送 `ghcr.io/<owner>/<repo>/{webapi,worker,portal}`，同时上传 `digest-<name>` 制品。生产部署应使用固定的 `@sha256:...` digest（取制品中 `artifacts/digests.txt` 的值），避免标签漂移：
+
+```bash
+# 固定到 CI 推送的不可变 digest（示例：sha256:abcd...）
+helm upgrade --install sinan deploy/helm/sinan \
+  --set image.webapi.repository=ghcr.io/<owner>/<repo>/webapi \
+  --set image.worker.repository=ghcr.io/<owner>/<repo>/worker \
+  --set image.portal.repository=ghcr.io/<owner>/<repo>/portal \
+  --set image.webapi.tag="sha256:<digest>" \
+  --set image.worker.tag="sha256:<digest>" \
+  --set image.portal.tag="sha256:<digest>"
+```
+
+
+
 ## 2. 安装
 
 ### 2.1 Kubernetes（Helm）

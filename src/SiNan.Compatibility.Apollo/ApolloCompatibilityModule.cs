@@ -16,6 +16,7 @@ public static class ApolloCompatibilityModule
     public static IServiceCollection AddApolloCompatibility(this IServiceCollection services, IConfiguration configuration)
     {
         services.Configure<ApolloOptions>(configuration.GetSection(ApolloOptions.SectionName));
+        services.AddSingleton<ApolloLongPollingLimiter>();
         services.AddScoped<ApolloConfigQueryService>();
         return services;
     }
